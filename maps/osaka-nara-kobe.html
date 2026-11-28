@@ -43,7 +43,7 @@ html.has-map-gestures,html.has-map-gestures body{width:100%;height:100%;overflow
   const coverScale = () => Math.max(rect.width / posterWidth,rect.height / posterHeight)
   const maxScale = () => Math.max(2,coverScale()*3.5)
   const clamp = (value,low,high) => Math.max(low,Math.min(value,high))
-  const bound = (position,space,content) => content < space ? clamp(position,space-content,0) : clamp(position,space-content,0)
+  const bound = (position,space,content) => content < space ? clamp(position,0,space-content) : clamp(position,space-content,0)
   function paint() {
     frame = undefined
     view.x = bound(view.x,rect.width,posterWidth*view.scale)
