@@ -76,6 +76,14 @@ export function renderTranslation(phraseCount) {
   <section class="card translate-card">
     ${connectionButtons()}
     ${googleAccountRow()}
+    <div class="google-account" id="translate-safari" hidden>
+      <p class="small muted">En el ícono de inicio, iOS puede cerrar la ventana de Google al volver. Para usar Google dentro de la guía, copia este enlace y pégalo en Safari.</p>
+      <button class="btn" type="button" id="translate-copy-safari">Copiar enlace para Safari</button>
+      <label class="field small" id="translate-safari-address" hidden>Enlace de la guía
+        <input id="translate-safari-url" type="url" readonly>
+      </label>
+      <p class="small muted" id="translate-safari-status" role="status"></p>
+    </div>
     <label class="field">Idioma de entrada<select id="translate-language">
       <option value="es">Español → japonés</option><option value="ja">Japonés → español</option>
     </select></label>
@@ -111,6 +119,24 @@ export function mountTranslation(panel, phrases, initialMode) {
   const remove = $('translate-delete')
   const output = $('translate-output'), result = $('translation-result')
   const controller = new AbortController()
+  // iPad may present a desktop user agent. navigator.standalone also covers it.
+  const ios = typeof navigator.standalone === 'boolean' || /iPhone|iPad|iPod/.test(navigator.userAgent)
+  const installedOnIOS = ios && (navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches)
+  const safariPanel = $('translate-safari')
+  const safariUrl = $('translate-safari-url')
+  safariUrl.value = 'https://vicentesalinas1997.github.io/japon-2027/#traducir'
+  $('translate-copy-safari').addEventListener('click',async () => {
+    const status = $('translate-safari-status')
+    try {
+      await navigator.clipboard.writeText(safariUrl.value)
+      status.textContent = 'Enlace copiado. Pégalo en Safari, conecta Google y deja abierta su pestaña.'
+    } catch {
+      $('translate-safari-address').hidden = false
+      safariUrl.focus()
+      safariUrl.select()
+      status.textContent = 'Copia el enlace y pégalo en Safari.'
+    }
+  },{signal:controller.signal})
   let resumeTranslation = false
   const account = mountGoogleAccount(panel,controller.signal,() => {
     if (resumeTranslation && mode === 'online') $('translate-form').requestSubmit()
@@ -258,7 +284,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     if (mode === 'local') state.textContent = message
   }
 
-  connectionMode(panel,'traductor',controller.signal,next => {
+  connectionMode(panel,installedOnIOS ? 'traductor-ios' : 'traductor',controller.signal,next => {
     if (mode !== next) {
       onlineRequest?.abort()
       onlineRequest = undefined
@@ -268,12 +294,15 @@ export function mountTranslation(panel, phrases, initialMode) {
     }
     mode = next
     const local = mode === 'local'
-    account.hidden = local
+    const googleInSafari = installedOnIOS && !local
+    account.hidden = local || googleInSafari
+    safariPanel.hidden = !googleInSafari
+    submit.hidden = googleInSafari
     $('translate-download-row').hidden = !local
     $('translate-online').hidden = local
-    state.textContent = local ? localNotice : 'Al traducir se envía el texto a Google. La cuenta elegida se recordará en este dispositivo.'
+    state.textContent = local ? localNotice : googleInSafari ? '' : 'Al traducir se envía el texto a Google. La cuenta elegida se recordará en este dispositivo.'
     updateButtons()
-  },initialMode)
+  },initialMode,installedOnIOS ? 'local' : 'online')
 
   async function refresh() {
     if (!catalog || controller.signal.aborted) return
@@ -410,7 +439,10 @@ export function mountTranslation(panel, phrases, initialMode) {
     if (busy || dictation) return
     const text = input.value.trim()
     if (!text) return
-    if (mode === 'online') { await translateOnline(text); return }
+    if (mode === 'online') {
+      if (!installedOnIOS) await translateOnline(text)
+      return
+    }
     const source = direction() === 'es' ? 1 : 2
     const exact = phrases.find(phrase => comparable(phrase[source]) === comparable(text))
     if (!exact && !installed) {
