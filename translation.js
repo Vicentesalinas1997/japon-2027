@@ -138,7 +138,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     account.hidden = local
     $('translate-download-row').hidden = !local
     $('translate-online').hidden = local
-    state.textContent = local ? localNotice : 'Al traducir se envía el texto a Google. La primera vez se abre el inicio de sesión.'
+    state.textContent = local ? localNotice : 'Al traducir se envía el texto a Google. La cuenta elegida se recordará en este dispositivo.'
     updateButtons()
   },initialMode)
 
@@ -244,7 +244,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     busy = true
     updateButtons()
     result.hidden = true
-    state.textContent = 'Consultando a Google… Inicia sesión si se abre la ventana de Google.'
+    state.textContent = 'Consultando a Google con la cuenta guardada…'
     try {
       const reply = await consultGoogle({action:'translate',from:direction(),text},request.signal)
       if (request.signal.aborted) return

@@ -1,9 +1,17 @@
 const endpoint = 'https://script.google.com/macros/s/AKfycbxSl5YNoYgjhfBPQW43PgmiLPka9LnBVaUJ4HPNwCFoD7j-C9zLHCQ8TDlMAKctEPaREw/exec'
+const accountKey = 'japon-2027-google-account-v1'
 
 let connection
 const pending = new Map()
 const accounts = new EventTarget()
 const announceAccount = () => accounts.dispatchEvent(new Event('change'))
+function rememberedAccount() {
+  try { return localStorage.getItem(accountKey) || '' } catch { return '' }
+}
+function rememberAccount(email) {
+  if (typeof email !== 'string' || !email.includes('@')) return
+  try { localStorage.setItem(accountKey,email.slice(0,254)) } catch {}
+}
 
 function openGoogle(choose = false) {
   if (!choose && connection && !connection.popup.closed) {
@@ -13,8 +21,15 @@ function openGoogle(choose = false) {
   const session = crypto.randomUUID()
   const url = new URL(endpoint)
   url.search = new URLSearchParams({session,origin:location.origin})
+  const email = rememberedAccount()
+  if (email && !choose) {
+    // Let Google skip its account chooser when this device has already picked an account.
+    url.searchParams.set('authuser',email)
+    url.searchParams.set('login_hint',email)
+  }
   const chooser = new URL('https://accounts.google.com/AccountChooser')
   chooser.searchParams.set('continue',url.href)
+  if (choose && email) chooser.searchParams.set('login_hint',email)
   const popup = window.open(choose ? chooser.href : url.href,'japon-google','popup,width=450,height=640')
   if (!popup) throw Error('popup')
   connection?.ready.dispatchEvent(new Event('replaced'))
@@ -31,6 +46,7 @@ window.addEventListener('message',event => {
     connection.frame = source
     connection.origin = origin
     connection.email = typeof data.email === 'string' ? data.email.slice(0,254) : ''
+    rememberAccount(connection.email)
     connection.ready.dispatchEvent(new Event('connected'))
     announceAccount()
   } else if (source === connection.frame && origin === connection.origin && data.type === 'japon-google-reply') {
@@ -105,12 +121,13 @@ export function mountGoogleAccount(panel,signal) {
   const button = row.querySelector('button')
   function refresh() {
     const active = connection && !connection.popup.closed
+    const saved = rememberedAccount()
     status.textContent = active && connection.frame ?
-      connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : 'Cuenta de Google sin conectar'
-    button.textContent = active ? 'Cambiar cuenta' : 'Conectar cuenta'
+      connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : saved ? `Cuenta guardada en este dispositivo: ${saved}` : 'Cuenta de Google sin conectar'
+    button.textContent = saved || active ? 'Cambiar cuenta' : 'Conectar cuenta'
   }
   button.addEventListener('click',() => {
-    try {openGoogle(Boolean(connection))}
+    try {openGoogle(Boolean(connection || rememberedAccount()))}
     catch (error) {status.textContent=googleError(error)}
   },{signal})
   accounts.addEventListener('change',refresh,{signal})
