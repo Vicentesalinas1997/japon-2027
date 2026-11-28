@@ -114,7 +114,7 @@ export function mountTranslation(panel, phrases, initialMode) {
   const account = mountGoogleAccount(panel,controller.signal)
   let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
   let localNotice = 'Comprobando los idiomas guardados…'
-  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false
+  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false, dictationFailed = false
   const direction = () => lang.value
   const models = () => routes[direction()].map(pair => catalog.models[pair])
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
@@ -130,10 +130,17 @@ export function mountTranslation(panel, phrases, initialMode) {
 
   function stopDictation(abort = false) {
     if (!recognition) return
+    recognizing = false
     try { abort ? recognition.abort() : recognition.stop() } catch {}
+    dictate.textContent = '🎙 Dictar'
+    dictate.setAttribute('aria-pressed','false')
   }
   dictate.addEventListener('click',() => {
-    if (recognizing) { stopDictation(); return }
+    if (recognizing) {
+      stopDictation()
+      dictationStatus.textContent = input.value.trim() ? 'Dictado listo. Corrige el texto si quieres y toca Traducir.' : 'Dictado detenido. Puedes escribir o volver a tocar Dictar.'
+      return
+    }
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!SpeechRecognition) {
       dictationStatus.textContent = 'Este navegador no permite dictar aquí. En iPhone, toca el cuadro y usa el micrófono del teclado.'
@@ -142,11 +149,12 @@ export function mountTranslation(panel, phrases, initialMode) {
     }
     recognition = new SpeechRecognition()
     recognition.lang = direction() === 'es' ? 'es-CL' : 'ja-JP'
-    recognition.continuous = false
+    recognition.continuous = true
     recognition.interimResults = true
     recognition.maxAlternatives = 1
     dictatedBase = input.value.trim()
     hadDictationResult = false
+    dictationFailed = false
     recognizing = true
     dictate.textContent = '■ Detener'
     dictate.setAttribute('aria-pressed','true')
@@ -163,17 +171,38 @@ export function mountTranslation(panel, phrases, initialMode) {
       const messages = {
         'not-allowed':'Permite el micrófono para esta página y vuelve a tocar Dictar.',
         'service-not-allowed':'El servicio de reconocimiento está desactivado. En iPhone, revisa que Siri esté activado o usa el micrófono del teclado.',
-        'no-speech':'No alcancé a oír una frase. Inténtalo otra vez o dicta desde el teclado.',
+        'no-speech':'No alcancé a oír una frase; sigo escuchando. Toca Detener cuando termines.',
         'audio-capture':'No encontré un micrófono disponible. Puedes usar el micrófono del teclado.',
         'network':'El dictado necesita que el servicio de voz esté disponible. Revisa la conexión o usa el micrófono del teclado.'
       }
       dictationStatus.textContent = messages[event.error] || 'No pude reconocer la voz. Puedes corregir el texto o usar el micrófono del teclado.'
+      if (['not-allowed','service-not-allowed','audio-capture','network'].includes(event.error)) {
+        dictationFailed = true
+        recognizing = false
+        dictate.textContent = '🎙 Dictar'
+        dictate.setAttribute('aria-pressed','false')
+      }
     }
     recognition.onend = () => {
+      if (recognizing && !controller.signal.aborted) {
+        dictationStatus.textContent = 'Sigo escuchando… Toca Detener cuando termines.'
+        setTimeout(() => {
+          if (recognizing && !controller.signal.aborted) {
+            try { recognition.start() }
+            catch {
+              recognizing = false
+              dictate.textContent = '🎙 Dictar'
+              dictate.setAttribute('aria-pressed','false')
+              dictationStatus.textContent = 'El reconocimiento se detuvo. Corrige el texto o vuelve a tocar Dictar.'
+            }
+          }
+        },350)
+        return
+      }
       recognizing = false
       dictate.textContent = '🎙 Dictar'
       dictate.setAttribute('aria-pressed','false')
-      if (hadDictationResult) dictationStatus.textContent = 'Dictado listo. Corrige el texto si quieres y toca Traducir.'
+      if (hadDictationResult && !dictationFailed) dictationStatus.textContent = 'Dictado listo. Corrige el texto si quieres y toca Traducir.'
     }
     try { recognition.start() }
     catch {
@@ -390,7 +419,7 @@ export function mountTranslation(panel, phrases, initialMode) {
   })
   $('translate-listen').addEventListener('click',()=>speakLocally(output.textContent,targetLang(),$('translate-voice')))
   init()
-  return () => {controller.abort();stopDictation(true);onlineRequest?.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
+  return () => {stopDictation(true);controller.abort();onlineRequest?.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
 }
 
 function comparable(text) {
