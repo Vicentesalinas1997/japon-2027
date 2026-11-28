@@ -1,4 +1,4 @@
-importScripts('./offline.js?v=20')
+importScripts('./offline.js?v=21')
 
 const {cache, shell, extras} = JAPON_OFFLINE
 const resolve = path => new URL(path, self.registration.scope).href
