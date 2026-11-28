@@ -1188,7 +1188,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Barrios y paseos"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "10:00–22:30; última entrada 21:20. La azotea puede cerrar por clima.",
+        "booking": "Entrada con hora; cupos web salen 2 semanas antes. Para el viernes 29/01, revisar desde el 15/01 y reservar los 6 juntos, idealmente para el atardecer.",
+        "advice": "Dejen bolsos grandes en lockers cercanos: no se permiten en la azotea. Si se cierra por mal tiempo, el personal puede restringir el acceso."
+      }
     },
     {
       "id": "tokio-3-1",
@@ -1233,7 +1238,12 @@
           "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "La hora de cierre depende del día; última entrada 1 hora antes.",
+        "booking": "Entrada con hora y QR; comprar en la web oficial para los 6 en el mismo bloque. Precio adulto desde ¥3.800; tarifa exacta cambia por día.",
+        "advice": "Se camina descalzo y hay salas con agua; consideren pantalones que puedan arremangarse y una muda para niños."
+      }
     },
     {
       "id": "tokio-3-2",
@@ -1369,7 +1379,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Torres y miradores"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "Complejo de baños termales abierto 24 horas; algunos servicios y restaurantes tienen horarios propios.",
+        "booking": "La entrada general se compra en el recinto. Baño privado y salas requieren reserva según el tipo de membresía; revisen el coste antes de entrar.",
+        "advice": "Regla de tatuajes: deben cubrirse con hasta 2 parches oficiales (11 × 20 cm cada uno); si no se pueden cubrir, no permiten el acceso."
+      }
     },
     {
       "id": "tokio-4-2",
@@ -1392,12 +1407,11 @@
       "description": "Parque temático marítimo de Tokyo Disney Resort, con áreas ambientadas alrededor de puertos y paisajes de fantasía.",
       "tip": "Al entrar, elijan dos atracciones prioritarias. Para comer juntos, dejen algo de margen y revisen las opciones del parque.",
       "admission": {
-        "label": "Pase de un día de DisneySea",
-        "amount": 8900,
-        "from": true,
-        "note": "Referencia del calendario oficial. El valor final cambia con la fecha y la edad."
+        "label": "Pase de un día DisneySea (adulto)",
+        "amount": 10900,
+        "note": "Valor exacto del calendario oficial para el 31/01/2027; ¥65.400 para seis adultos."
       },
-      "infoSource": "https://www.tokyodisneyresort.jp/en/tds/ticket/index/",
+      "infoSource": "https://www.tokyodisneyresort.jp/en/tds/monthly/calendar/202701/",
       "photos": [
         {
           "file": "media/places/tokio-4-2-1.webp",
@@ -1416,7 +1430,12 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "Domingo 31/01/2027: 9:00–21:00 según el calendario publicado.",
+        "booking": "Las entradas de esa fecha salen el 30/11/2026 a las 14:00 JST (02:00 en Santiago). Comprar seis pases el mismo día; el límite de venta puede detenerse antes.",
+        "advice": "Adulto: ¥10.900 cada uno; ¥65.400 para 6 adultos (sin comida, transporte ni compras). Instalen la app oficial para Premier Access, pases, reservas y pedidos de comida."
+      }
     },
     {
       "id": "tokio-5-1",
@@ -1504,7 +1523,12 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "9:00–17:00; última entrada 16:30. Cierra del 29/12 al 1/1.",
+        "booking": "No requiere reserva; entrada adulta ¥300 (¥1.800 para seis).",
+        "advice": "Calculen 1–1,5 horas. Hay visitas guiadas gratuitas en japonés los fines de semana y festivos a las 11:00 y 14:00."
+      }
     },
     {
       "id": "tokio-5-3",
@@ -1637,7 +1661,12 @@
         "label": "Entrada general",
         "amount": 500
       },
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "En invierno (1/10–3/14): 9:00–16:30; última entrada 16:00. Cierra los lunes salvo excepciones festivas.",
+        "booking": "No se necesita reservar para la visita normal. Entrada adulta ¥500 (¥3.000 para seis); revisen el calendario oficial antes de salir.",
+        "advice": "El 11/02 cae jueves y el horario de invierno permite la visita hasta las 16:00 de última entrada."
+      }
     },
     {
       "id": "tokio-6-3",
@@ -1730,7 +1759,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Arquitectura y patrimonio"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "El edificio puede visitarse gratis; horarios, cierres y días de apertura cambian por exposición.",
+        "booking": "No hay entrada general al edificio. Cada exposición tiene su propia tarifa y puede requerir ticket con horario; comprobar la muestra activa en febrero de 2027.",
+        "advice": "Es buen plan flexible si la exposición que les interese está abierta; no den por hecho que una muestra actual seguirá en febrero."
+      }
     },
     {
       "id": "tokio-7-2",
@@ -1777,7 +1811,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Torres y miradores"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "Mori Art Museum y Tokyo City View tienen calendarios y horarios distintos.",
+        "booking": "Entradas y precios dependen de la exposición y de si agregan el mirador. Comprar solo cuando esté publicado el calendario de febrero de 2027.",
+        "advice": "Comprueben qué exposición estará montada y el horario de puesta de sol antes de elegirlo como plan principal."
+      }
     },
     {
       "id": "tokio-7-3",
@@ -1822,7 +1861,12 @@
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "La última entrada suele ser 1 hora antes del cierre; confirmar calendario del día.",
+        "booking": "Entrada con fecha y hora; puede agotarse. Adultos desde ¥3.400, precio variable; compra oficial en línea recomendada para seis.",
+        "advice": "Una vez dentro se explora sin ruta fija; reserven varias horas y zapatos cómodos."
+      }
     },
     {
       "id": "tokio-8-1",
@@ -1866,7 +1910,12 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "10:00–18:00; entradas por franjas de 10:00 a 16:00. Se entra dentro de la hora reservada.",
+        "booking": "Solo venta anticipada y con hora. Para el sábado 13/02, la venta abre el 10/01/2027 a las 10:00 JST (09/01 a las 22:00 en Santiago). Adulto ¥1.000; comprar seis en un mismo horario.",
+        "advice": "No venden entradas en el museo. Tener cuenta en Lawson Ticket preparada y comprar apenas abra la venta: la disponibilidad puede acabarse."
+      }
     },
     {
       "id": "tokio-8-2",
@@ -1939,7 +1988,7 @@
         "amount": 1000,
         "note": "El parque es de acceso libre. Las exposiciones especiales y los otros museos pueden tener tarifas propias."
       },
-      "infoSource": "https://www.tnm.jp/modules/r_free_page/index.php?id=113",
+      "infoSource": "https://www.tnm.jp/modules/r_free_page/index.php?id=113-0&lang=en",
       "photos": [
         {
           "file": "media/places/tokio-9-1-1.webp",
@@ -1961,7 +2010,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Parques y naturaleza"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "9:30–17:00; viernes y sábado hasta las 20:00; última entrada 30 minutos antes. Cierra lunes, salvo feriados.",
+        "booking": "Colección regular ¥1.000 adulto; cada exposición especial puede cobrar aparte. Comprar online es recomendable, pero no obligatorio para la colección regular.",
+        "advice": "Durante febrero 2027 estarán cerradas las salas 2–4 del Honkan por mantención; escojan museo según las salas/exposición disponibles ese día."
+      }
     },
     {
       "id": "tokio-9-2",
@@ -2103,7 +2157,12 @@
       "streetRegion": "tokio",
       "otherCategories": [
         "Compras"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "El horario de invierno suele ser 10:00–18:00 entre semana; última entrada 30 minutos antes. Revisar calendario del 15/02.",
+        "booking": "Acuario ¥2.600–¥3.200 adulto según fecha; algunas jornadas requieren elegir franja de entrada. El Pokémon Center no cobra entrada.",
+        "advice": "Comprueben el horario de alimentación de animales y reserven la franja si el calendario oficial la exige."
+      }
     },
     {
       "id": "tokio-11-2",
@@ -2215,12 +2274,12 @@
       "description": "Recorrido interior en Toshimaen con decorados y utilería de las películas de Harry Potter.",
       "tip": "Es una visita larga. Dejen la Tokyo Tower como opcional hasta saber a qué hora salen y consideren pausas para el grupo.",
       "admission": {
-        "label": "Entrada estándar al Studio Tour",
+        "label": "Entrada estándar adulta Studio Tour",
         "amount": 6600,
-        "max": 7300,
-        "note": "Rango de adulto para fechas desde julio de 2026. Comprueben el horario y el valor de su visita."
+        "from": true,
+        "note": "Tarifa desde; el precio exacto cambia según fecha y hora."
       },
-      "infoSource": "https://www.wbstudiotour.jp/en/ticket-information/price/",
+      "infoSource": "https://www.wbstudiotour.jp/en/tickets/",
       "photos": [
         {
           "file": "media/places/tokio-12-2-1.webp",
@@ -2239,7 +2298,12 @@
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "visitInfo": {
+        "hours": "Los horarios de apertura y cierre cambian según la fecha; revisar el calendario antes de comprar.",
+        "booking": "Entradas por fecha y hora. Adultos desde ¥6.600; comprar cuanto antes para asegurar seis entradas juntas. La tarifa exacta del 17/02 se muestra en el calendario oficial.",
+        "advice": "La visita toma varias horas; mantengan ese día liviano. La tarjeta puede requerir autenticación 3-D Secure."
+      }
     },
     {
       "id": "tokio-12-3",
@@ -2369,7 +2433,12 @@
         34.9875,
         135.759167
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "10:00–21:00; última entrada 20:30.",
+        "booking": "Adulto ¥1.000; se puede comprar en el lugar. No hace falta reservar para seis.",
+        "advice": "Entrada más sencilla al llegar a Kyoto Station; confirmar horario del día por posibles cambios."
+      }
     },
     {
       "id": "kioto-station",
@@ -2436,7 +2505,7 @@
         "amount": 3300,
         "note": "La referencia corresponde a adultos de 18 años o más."
       },
-      "infoSource": "https://museum.nintendo.com/en/guide/index.html",
+      "infoSource": "https://museum.nintendo.com/en/guide/visit-flow/index.html",
       "photos": [
         {
           "file": "media/places/kioto-nintendo-1.webp",
@@ -2459,7 +2528,12 @@
         34.892778,
         135.784167
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "10:00–20:00; cierra los martes (si es feriado, cierra el miércoles siguiente).",
+        "booking": "Adulto ¥3.300. Venta mediante sorteo desde 3 meses antes; requiere cuenta Nintendo gratis. Para cupos por cancelación, vigilar ahora el portal oficial: puede aparecer venta directa hasta 2 meses antes.",
+        "advice": "Llevar identificación que coincida con los nombres registrados. El taller Craft & Play se reserva y paga aparte el mismo día."
+      }
     },
     {
       "id": "kioto-kiyomizu",
@@ -2502,7 +2576,12 @@
         34.995,
         135.785
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "Abre a las 6:00; el cierre cambia según temporada y puede extenderse en visitas nocturnas especiales.",
+        "booking": "Entrada general adulto ¥500; no suele requerir reserva. Revisar avisos oficiales para horario de febrero y posibles eventos nocturnos.",
+        "advice": "La ruta tiene cuestas y escaleras; dejen margen para fotos y para bajar hacia Yasaka/Gion."
+      }
     },
     {
       "id": "kioto-yasaka",
@@ -2683,7 +2762,12 @@
         34.980556,
         135.747778
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "El recinto abre 5:00–17:00. Salas Kondo/Kodo: 8:00–17:00, última recepción 16:30.",
+        "booking": "El recinto principal es gratuito; salas interiores y aperturas especiales son pagadas. El programa y tarifa de la pagoda para febrero de 2027 deben confirmarse cuando publiquen el calendario.",
+        "advice": "La visita general no exige reserva. El mercado Kōbō-ichi se hace el día 21 de cada mes, no el 4/02."
+      }
     },
     {
       "id": "kioto-arashiyama",
@@ -2772,7 +2856,12 @@
         35.0395,
         135.7285
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "9:00–17:00 todo el año.",
+        "booking": "Entrada adulto ¥500; no hay descuento de grupo. No se suele reservar.",
+        "advice": "La visita sigue un sendero de sentido único y suele ser breve; combínenlo con Arashiyama solo contando el traslado en bus."
+      }
     },
     {
       "id": "kioto-sanjusangen",
@@ -2815,7 +2904,12 @@
         34.987778,
         135.771667
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "En invierno (16/11–31/03): 9:00–16:00; última entrada 15:30.",
+        "booking": "Adulto ¥600; no se aceptan reservas para grupos y no hace falta reservar para seis.",
+        "advice": "No se permite fotografiar el interior; reservar unos 45–60 minutos para recorrerlo."
+      }
     },
     {
       "id": "kioto-nishiki",
@@ -2902,7 +2996,12 @@
         35.025278,
         135.762222
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "Abierto todo el año excepto lunes (con ajuste por feriado) y del 28/12 al 4/1; revisar calendario oficial por cierres extraordinarios.",
+        "booking": "Gratis y sin reserva. Tours guiados en inglés a las 10:00 y 14:00, gratuitos; presentarse en la sala de visitantes antes del inicio.",
+        "advice": "Revisión de seguridad en el acceso, edificios interiores no visitables y camino de grava: usar calzado cómodo."
+      }
     },
     {
       "id": "kioto-nijo",
@@ -2946,7 +3045,12 @@
         35.014167,
         135.7475
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "Castillo 8:45–16:00 (cierre 17:00); recepción de Ninomaru hasta 16:10.",
+        "booking": "Castillo + Ninomaru ¥1.300 adulto. Honmaru requiere reserva web con horario; solo añádanlo tras confirmar cupos.",
+        "advice": "El 05/02 es viernes. Revisar cierres parciales de palacios y jardines en calendario oficial."
+      }
     },
     {
       "id": "kioto-ginkaku",
@@ -2990,7 +3094,12 @@
         35.026667,
         135.798333
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "visitInfo": {
+        "hours": "Horario de invierno (1/12–28/02): 9:00–16:30.",
+        "booking": "Entrada adulto ¥1.000; sin descuento por grupo y normalmente sin reserva.",
+        "advice": "El sendero del jardín incluye subida y escalones; reservar 30–45 minutos."
+      }
     },
     {
       "id": "kioto-filosofo",
@@ -3124,7 +3233,12 @@
         34.689167,
         135.839722
       ],
-      "streetRegion": "nara"
+      "streetRegion": "nara",
+      "visitInfo": {
+        "hours": "En invierno (noviembre–marzo), Gran Salón del Buda 8:00–17:00.",
+        "booking": "Gran Salón ¥800 adulto; pase combinado con Museo Tōdai-ji ¥1.200. Sin reserva; audioguía ¥500 y grupos de 10+ deben reservarla.",
+        "advice": "El parque es gratis; compra las galletas shika senbei solo si quieren dar de comer a los ciervos y sigan las indicaciones locales."
+      }
     },
     {
       "id": "kansai-kuromon",
@@ -3336,7 +3450,7 @@
         }
       ],
       "tip": "El parque y los fosos ofrecen un paseo útil aunque solo algunos quieran entrar a la torre.",
-      "infoSource": "https://www.osakacastle.net/guide/?lang=ja",
+      "infoSource": "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf",
       "admission": {
         "label": "Museo de la torre de Osaka",
         "amount": 1200,
@@ -3349,7 +3463,12 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Museos y arte"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "Museo de la torre 9:00–18:00; última entrada 17:30; cerrado 28/12–1/1.",
+        "booking": "Adulto ¥1.200. El parque exterior se recorre gratis; el museo no requiere reserva normal.",
+        "advice": "El acceso desde estación incluye bastante caminata por el parque; dejar margen antes del cierre del museo."
+      }
     },
     {
       "id": "kansai-nakazakicho",
@@ -3442,7 +3561,12 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Arquitectura y patrimonio"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "Mirador Kuchu Teien suele abrir 9:30–22:30; última entrada 22:00. Confirmar calendario.",
+        "booking": "Adulto alrededor de ¥2.000; tarifa y disponibilidad exactas se revisan en el sitio oficial. Reservar solo si el día/paquete elegido lo exige.",
+        "advice": "La hora de puesta de sol puede tener más demanda; consideren llegar con margen."
+      }
     },
     {
       "id": "kansai-tenmangu",
@@ -3578,7 +3702,12 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Compras"
-      ]
+      ],
+      "visitInfo": {
+        "hours": "Mirador Harukas 300: normalmente 9:00–22:00; última entrada 21:30. Revisar horarios del día.",
+        "booking": "Tarifa adulto cambia según modalidad y fecha; comprobar valor vigente en la web oficial antes de fijar presupuesto.",
+        "advice": "No confundir la entrada al mirador con el acceso a tiendas/restaurantes del edificio."
+      }
     },
     {
       "id": "kansai-katsuo",
@@ -3622,7 +3751,12 @@
         34.865833,
         135.491111
       ],
-      "streetRegion": "minoh"
+      "streetRegion": "minoh",
+      "visitInfo": {
+        "hours": "Horario y días de apertura varían; última entrada 30 minutos antes del cierre. Revisar el día elegido.",
+        "booking": "Adulto ¥500. El templo recomienda comprar ticket web para evitar la fila de boletería. La reserva de estacionamiento es solo relevante si van en bus/auto.",
+        "advice": "Está fuera del centro de Osaka; antes de combinarlo con Kobe, comprueben tiempos del transporte público y clima."
+      }
     },
     {
       "id": "kansai-minoh",
@@ -3817,10 +3951,12 @@
       "when": "Día 4",
       "tip": "Antes de entrar, pónganse de acuerdo sobre dos prioridades. Dejen tiempo para comer y revisar la forma de acceso a cada área.",
       "admission": {
-        "label": "Universal Studios Japan",
-        "note": "El Studio Pass cambia de precio con la fecha y demanda. El Express Pass se cobra aparte."
+        "label": "Studio Pass de un día adulto",
+        "amount": 8400,
+        "from": true,
+        "note": "Precio dinámico: la entrada del 2027 puede costar más. Express Pass no incluido."
       },
-      "infoSource": "https://www.usj.co.jp/web/en/us/news/2026/0630",
+      "infoSource": "https://www.usj.co.jp/web/en/us/tickets?lang=en",
       "photos": [
         {
           "file": "media/places/kansai-usj-1.webp",
@@ -3843,7 +3979,12 @@
         34.664722,
         135.433056
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "visitInfo": {
+        "hours": "Horario cambia por fecha; consultar calendario del día en la web oficial.",
+        "booking": "Pase de un día adulto desde ¥8.400, con precio dinámico; fecha de visita obligatoria. Express Pass se paga aparte. Comprar con anticipación: la venta abre aproximadamente 3 meses antes.",
+        "advice": "Instalen la app oficial antes de entrar; registren las entradas para pedir área temporizada (p. ej. Super Nintendo World) si se usa ese día."
+      }
     },
     {
       "id": "kansai-aquarium",
@@ -3888,7 +4029,12 @@
         34.654472,
         135.428889
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "visitInfo": {
+        "hours": "Horario de apertura cambia por fecha; verificar el calendario del acuario antes de ir.",
+        "booking": "La tarifa del Kaiyukan cambia según el día; consultar calendario oficial para el valor del grupo y comprar online si hay franja de entrada disponible.",
+        "advice": "Una visita completa suele llevar varias horas; la noria Tempozan se paga aparte."
+      }
     },
     {
       "id": "kansai-tempozan",
@@ -4108,7 +4254,12 @@
         34.652222,
         135.506111
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "visitInfo": {
+        "hours": "El observatorio tiene horarios que pueden cambiar según temporada; verificar la web oficial el mismo día.",
+        "booking": "Entrada al mirador general adulto desde ¥1.500; experiencias adicionales como Tower Slider tienen tarifa separada.",
+        "advice": "En Shinsekai hay filas en horario de cena; si el mirador es prioridad, suban antes de sentarse a comer."
+      }
     }
   ],
   "maps": [

@@ -145,6 +145,8 @@ input,select { min-height:44px; padding:.4rem .54rem; background:var(--paper); c
 .star[aria-pressed="true"] { color:var(--accent); }
 progress { width:100%; height:.8rem; border-radius:1rem; }
 details.drawer { background:var(--paper); border:1px solid var(--line); border-radius:11px; padding:.68rem .95rem; }
+details.practical-details { margin:.7rem 0; font-size:.9rem; line-height:1.5; }
+details.practical-details p { margin:.55rem 0; }
 summary { cursor:pointer; min-height:32px; font-weight:740; }
 details p + p { margin-top:.55rem; }
 .phrase { border:1px solid var(--line); color:var(--ink); border-radius:10px; background:var(--wash); text-align:left; padding:.63rem .7rem; }

@@ -293,6 +293,11 @@ function openPlace(place, restore) {
       ${place.tip ? `<p class="muted small"><b>Para la visita.</b> ${safe(place.tip)}</p>` : ''}
       ${admissionHTML(place)}
       ${place.infoSource ? `<a class="small" href="${safe(place.infoSource)}" target="_blank" rel="noopener noreferrer">Información oficial del lugar ↗</a>` : ''}
+      ${place.visitInfo ? `<details class="drawer practical-details"><summary>Horario, reserva y consejos</summary>
+        ${place.visitInfo.hours ? `<p><b>Horario.</b> ${safe(place.visitInfo.hours)}</p>` : ''}
+        ${place.visitInfo.booking ? `<p><b>Reserva.</b> ${safe(place.visitInfo.booking)}</p>` : ''}
+        ${place.visitInfo.advice ? `<p><b>Ten en cuenta.</b> ${safe(place.visitInfo.advice)}</p>` : ''}
+      </details>` : ''}
       ${blocks.length || place.note ? `<details class="drawer"><summary>Horario y plan familiar</summary>
          ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
          ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
