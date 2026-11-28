@@ -191,7 +191,7 @@ export function connectionButtons() {
   </div>`
 }
 
-export function connectionMode(panel, feature, signal, onMode, initialMode) {
+export function connectionMode(panel, feature, signal, onMode, initialMode, defaultMode = 'online') {
   const buttons = [...panel.querySelectorAll('.tool-mode button')]
   const key = 'japon-2027-modo-' + feature
   let preferred, current
@@ -212,5 +212,5 @@ export function connectionMode(panel, feature, signal, onMode, initialMode) {
   },{signal})
   window.addEventListener('offline',() => choose('local'),{signal})
   window.addEventListener('online',() => choose(current,true),{signal})
-  choose(initialMode ?? (preferred === 'local' ? 'local' : 'online'))
+  choose(initialMode ?? (['local','online'].includes(preferred) ? preferred : defaultMode))
 }
