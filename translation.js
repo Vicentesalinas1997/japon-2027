@@ -1,5 +1,5 @@
 import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
-import { connectionButtons, connectionMode, consultGoogle, googleAccountRow, googleError, googleIsConnected, mountGoogleAccount } from './google-online.js'
+import { connectionButtons, connectionMode, consultGoogle, googleAccountRow, googleError, googleCanConsult, mountGoogleAccount } from './google-online.js'
 
 const languageNames = {es:'español', ja:'japonés'}
 const routes = {es:['es-en','en-ja'], ja:['ja-en','en-es']}
@@ -111,10 +111,13 @@ export function mountTranslation(panel, phrases, initialMode) {
   const remove = $('translate-delete')
   const output = $('translate-output'), result = $('translation-result')
   const controller = new AbortController()
-  const account = mountGoogleAccount(panel,controller.signal)
+  let resumeTranslation = false
+  const account = mountGoogleAccount(panel,controller.signal,() => {
+    if (resumeTranslation && mode === 'online') $('translate-form').requestSubmit()
+  })
   let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
   let localNotice = 'Comprobando los idiomas guardados…'
-  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false, dictationFailed = false, recognitionRetries = 0
+  let dictation
   const direction = () => lang.value
   const models = () => routes[direction()].map(pair => catalog.models[pair])
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
@@ -126,113 +129,128 @@ export function mountTranslation(panel, phrases, initialMode) {
     url.search = new URLSearchParams({sl:direction(),tl:targetLang(),text:input.value.trim(),op:'translate'})
     $('translate-online').href = url.href
   }
-  input.addEventListener('input',updateGoogleLink)
+  input.addEventListener('input',() => {
+    resumeTranslation = false
+    updateGoogleLink()
+  })
 
-  function stopDictation(abort = false) {
-    if (!recognition) return
-    recognizing = false
-    try { abort ? recognition.abort() : recognition.stop() } catch {}
+  function finishDictation(session, message, abort = false) {
+    if (dictation !== session) return
+    dictation = undefined
+    clearTimeout(session.timer)
+    if (abort) {
+      try { session.recognizer?.abort() } catch {}
+    }
+    input.readOnly = false
     dictate.textContent = '🎙 Dictar'
     dictate.setAttribute('aria-pressed','false')
+    dictationStatus.textContent = message ?? (input.value.trim()
+      ? 'Dictado listo. Revisa o corrige el texto y toca Traducir.'
+      : 'Dictado detenido. Puedes escribir o volver a dictar.')
+    updateButtons()
   }
-  dictate.addEventListener('click',() => {
-    if (recognizing) {
-      stopDictation()
-      dictationStatus.textContent = input.value.trim() ? 'Dictado listo. Corrige el texto si quieres y toca Traducir.' : 'Dictado detenido. Puedes escribir o volver a tocar Dictar.'
+
+  function stopDictation() {
+    const session = dictation
+    session.stopping = true
+    clearTimeout(session.timer)
+    if (!session.recognizer) {
+      finishDictation(session)
       return
     }
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
-    if (!SpeechRecognition) {
-      dictationStatus.textContent = 'Este navegador no permite dictar aquí. En iPhone, toca el cuadro y usa el micrófono del teclado.'
+    dictate.textContent = 'Terminando…'
+    dictationStatus.textContent = 'Preparando el texto para que puedas editarlo…'
+    updateButtons()
+    session.timer = setTimeout(() => finishDictation(session,undefined,true),2200)
+    try { session.recognizer.stop() }
+    catch { finishDictation(session,undefined,true) }
+  }
+
+  function listen(session) {
+    if (dictation !== session || session.stopping) return
+    const recognizer = new session.Recognizer()
+    session.recognizer = recognizer
+    recognizer.lang = session.language
+    recognizer.continuous = true
+    recognizer.interimResults = true
+    const active = () => dictation === session && session.recognizer === recognizer
+    let retryDelay = 350
+    let preview = ''
+    session.timer = setTimeout(() => finishDictation(session,
+      'El micrófono no se pudo iniciar. Usa el dictado del teclado o vuelve a intentarlo.',true),15000)
+    recognizer.onaudiostart = () => {
+      if (!active() || session.stopping) return
+      clearTimeout(session.timer)
+      dictationStatus.textContent = 'Escuchando… Toca Detener cuando termines.'
+    }
+    recognizer.onresult = event => {
+      if (!active()) return
+      const words = Array.from(event.results,result => result[0].transcript.trim()).filter(Boolean)
+      preview = words.join(session.language === 'ja-JP' ? '' : ' ')
+      input.value = [session.text,preview].filter(Boolean).join(session.language === 'ja-JP' ? '' : ' ').slice(0,input.maxLength)
+      updateGoogleLink()
+      session.retries = 0
+      if (input.value.length === input.maxLength && !session.stopping) stopDictation()
+    }
+    recognizer.onerror = event => {
+      if (!active() || session.stopping) return
+      if (event.error === 'no-speech' || event.error === 'aborted') return
+      if (event.error === 'network' && session.retries < 3) {
+        retryDelay = 1000 * 2 ** session.retries++
+        dictationStatus.textContent = 'Reconectando el dictado… Puedes tocar Detener.'
+        return
+      }
+      const messages = {
+        'not-allowed':'Permite el micrófono para esta página o usa el dictado del teclado.',
+        'service-not-allowed':'El navegador bloqueó el dictado. En iPhone, revisa Siri o usa el micrófono del teclado.',
+        'audio-capture':'No hay un micrófono disponible para el navegador.',
+        'network':'El servicio de voz no está disponible. Puedes usar el dictado del teclado.'
+      }
+      finishDictation(session,messages[event.error] || 'El dictado se interrumpió. Puedes editar el texto o volver a dictar.',true)
+    }
+    recognizer.onend = () => {
+      if (!active()) return
+      clearTimeout(session.timer)
+      session.recognizer = undefined
+      session.text = input.value
+      if (session.stopping) {
+        finishDictation(session)
+      } else {
+        if (retryDelay === 350) dictationStatus.textContent = 'Reanudando el micrófono… Puedes tocar Detener.'
+        session.timer = setTimeout(() => listen(session),retryDelay)
+      }
+    }
+    try { recognizer.start() }
+    catch { finishDictation(session,'No se pudo iniciar el micrófono. Usa el dictado del teclado o vuelve a intentarlo.',true) }
+  }
+
+  dictate.addEventListener('click',() => {
+    if (dictation) {
+      stopDictation()
+      return
+    }
+    const Recognizer = window.SpeechRecognition || window.webkitSpeechRecognition
+    if (!Recognizer) {
+      dictationStatus.textContent = 'Este navegador no ofrece dictado en la guía. Puedes usar el micrófono del teclado.'
       input.focus()
       return
     }
-    recognition = new SpeechRecognition()
-    recognition.lang = direction() === 'es' ? 'es-CL' : 'ja-JP'
-    recognition.continuous = true
-    recognition.interimResults = true
-    recognition.maxAlternatives = 1
-    dictatedBase = input.value.trim()
-    hadDictationResult = false
-    dictationFailed = false
-    recognitionRetries = 0
-    recognizing = true
+    resumeTranslation = false
+    dictation = {Recognizer, language:direction() === 'es' ? 'es-CL' : 'ja-JP', text:input.value.trim(), retries:0}
+    input.readOnly = true
     dictate.textContent = '■ Detener'
     dictate.setAttribute('aria-pressed','true')
-    dictationStatus.textContent = 'Te escucho… Puedes editar el texto antes de traducirlo.'
-    recognition.onresult = event => {
-      hadDictationResult = true
-      recognitionRetries = 0
-      let transcript = ''
-      for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript
-      input.value = [dictatedBase,transcript.trim()].filter(Boolean).join(dictatedBase ? ' ' : '')
-      updateGoogleLink()
-      input.dispatchEvent(new Event('input',{bubbles:true}))
-    }
-    recognition.onerror = event => {
-      const messages = {
-        'not-allowed':'Permite el micrófono para esta página y vuelve a tocar Dictar.',
-        'service-not-allowed':'El servicio de reconocimiento está desactivado. En iPhone, revisa que Siri esté activado o usa el micrófono del teclado.',
-        'no-speech':'No alcancé a oír una frase; sigo escuchando. Toca Detener cuando termines.',
-        'audio-capture':'No encontré un micrófono disponible. Puedes usar el micrófono del teclado.',
-        'network':'El dictado necesita que el servicio de voz esté disponible. Revisa la conexión o usa el micrófono del teclado.'
-      }
-      dictationStatus.textContent = messages[event.error] || 'No pude reconocer la voz. Puedes corregir el texto o usar el micrófono del teclado.'
-      if (event.error === 'network') {
-        recognitionRetries++
-        if (recognitionRetries <= 4) {
-          dictationStatus.textContent = `El servicio de voz no respondió; reintentando (${recognitionRetries}/4)…`
-        } else {
-          dictationFailed = true
-          recognizing = false
-          dictate.textContent = '🎙 Dictar'
-          dictate.setAttribute('aria-pressed','false')
-          dictationStatus.textContent = 'El servicio de voz no respondió. Revisa la conexión o usa el micrófono del teclado.'
-        }
-      }
-      if (['not-allowed','service-not-allowed','audio-capture'].includes(event.error)) {
-        dictationFailed = true
-        recognizing = false
-        dictate.textContent = '🎙 Dictar'
-        dictate.setAttribute('aria-pressed','false')
-      }
-    }
-    recognition.onend = () => {
-      if (recognizing && !controller.signal.aborted) {
-        dictationStatus.textContent = 'Sigo escuchando… Toca Detener cuando termines.'
-        const retryDelay = recognitionRetries ? Math.min(1000 * 2 ** (recognitionRetries - 1),8000) : 350
-        setTimeout(() => {
-          if (recognizing && !controller.signal.aborted) {
-            try { recognition.start() }
-            catch {
-              recognizing = false
-              dictate.textContent = '🎙 Dictar'
-              dictate.setAttribute('aria-pressed','false')
-              dictationStatus.textContent = 'El reconocimiento se detuvo. Corrige el texto o vuelve a tocar Dictar.'
-            }
-          }
-        },retryDelay)
-        return
-      }
-      recognizing = false
-      dictate.textContent = '🎙 Dictar'
-      dictate.setAttribute('aria-pressed','false')
-      if (hadDictationResult && !dictationFailed) dictationStatus.textContent = 'Dictado listo. Corrige el texto si quieres y toca Traducir.'
-    }
-    try { recognition.start() }
-    catch {
-      recognizing = false
-      dictate.textContent = '🎙 Dictar'
-      dictate.setAttribute('aria-pressed','false')
-      dictationStatus.textContent = 'No se pudo iniciar el micrófono. Inténtalo otra vez o usa el micrófono del teclado.'
-    }
+    dictationStatus.textContent = 'Abriendo el micrófono…'
+    updateButtons()
+    listen(dictation)
   },{signal:controller.signal})
 
   function updateButtons() {
     download.disabled = !catalog || busy || installed || !navigator.onLine
     remove.disabled = busy
-    submit.disabled = busy
-    lang.disabled = busy
+    submit.disabled = busy || Boolean(dictation)
+    lang.disabled = busy || Boolean(dictation)
+    dictate.disabled = busy || Boolean(dictation?.stopping)
   }
 
   function localStatus(message) {
@@ -244,6 +262,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     if (mode !== next) {
       onlineRequest?.abort()
       onlineRequest = undefined
+      resumeTranslation = false
       if (busy) busy = false
       result.hidden = true
     }
@@ -354,29 +373,30 @@ export function mountTranslation(panel, phrases, initialMode) {
   }
 
   async function translateOnline(text) {
-    if (!googleIsConnected()) {
-      state.textContent = 'Conecta Google con el botón de arriba y vuelve a tocar Traducir. Una cuenta guardada no siempre significa que la sesión siga abierta.'
+    if (!googleCanConsult()) {
+      resumeTranslation = true
+      state.textContent = 'Toca Conectar Google. La frase se traducirá cuando la conexión esté lista.'
       return
     }
     const request = new AbortController()
     onlineRequest = request
-    let timedOut = false
-    const timeout = setTimeout(() => { timedOut = true; request.abort() },45000)
+    resumeTranslation = false
     busy = true
     updateButtons()
     result.hidden = true
-    state.textContent = 'Consultando a Google con la cuenta guardada…'
+    state.textContent = 'Consultando a Google…'
     try {
       const reply = await consultGoogle({action:'translate',from:direction(),text},request.signal)
       if (request.signal.aborted) return
-      if (typeof reply.text !== 'string' || !reply.text.trim()) throw Error('unavailable')
+      if (typeof reply?.text !== 'string' || !reply.text.trim()) throw Error('unavailable')
       showTranslation(reply.text)
       state.textContent = 'Traducción de Google.'
     } catch (error) {
-      if (timedOut) state.textContent = 'Google tardó más de 45 segundos. La consulta se canceló y ya puedes volver a intentarlo. Si sigue fallando, revisa la pestaña de Google o cambia a Local.'
-      else if (!request.signal.aborted) state.textContent = googleError(error) || 'Google no respondió. Prueba de nuevo, abre Google Traductor o cambia a Local.'
+      if (!request.signal.aborted) {
+        resumeTranslation = !googleCanConsult() && input.value.trim() === text
+        state.textContent = googleError(error) || 'Google no respondió. Puedes volver a intentarlo.'
+      }
     } finally {
-      clearTimeout(timeout)
       if (onlineRequest === request) {
         onlineRequest = undefined
         busy = false
@@ -387,7 +407,7 @@ export function mountTranslation(panel, phrases, initialMode) {
 
   $('translate-form').addEventListener('submit',async event=>{
     event.preventDefault()
-    if (busy) return
+    if (busy || dictation) return
     const text = input.value.trim()
     if (!text) return
     if (mode === 'online') { await translateOnline(text); return }
@@ -434,7 +454,7 @@ export function mountTranslation(panel, phrases, initialMode) {
   })
   $('translate-listen').addEventListener('click',()=>speakLocally(output.textContent,targetLang(),$('translate-voice')))
   init()
-  return () => {stopDictation(true);controller.abort();onlineRequest?.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
+  return () => {if (dictation) finishDictation(dictation,'',true);controller.abort();onlineRequest?.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
 }
 
 function comparable(text) {
