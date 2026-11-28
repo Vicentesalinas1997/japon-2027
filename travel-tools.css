@@ -81,6 +81,8 @@ body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
 .route-result ol { margin:.45rem 0 0; padding-left:1.3rem; }
 .route-result li { margin:.24rem 0; }
 .route-credit { margin-top:0 !important; }
+.route-online-stage { min-height:320px; height:min(55dvh,560px); border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#dfe9e5; }
+#route-online-stage[hidden] { display:none; }
 .calculator-keys { display:flex; gap:.35rem; flex-wrap:wrap; }
 .calculator-keys .btn { min-width:40px; padding:.36rem .53rem; }
 .calc-result-yen { margin:.05rem 0; }
@@ -116,6 +118,7 @@ body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
   .flight-ref-grid { grid-template-columns:minmax(0,1fr); }
   .street-card { padding:.7rem; }
   .street-stage { min-height:280px; height:52dvh; }
+  .route-online-stage { min-height:280px; height:48dvh; }
   .street-controls .field { min-width:100%; }
   .street-controls .btn { width:auto; flex:1; }
   .street-online-panel form { grid-template-columns:minmax(0,1fr); }

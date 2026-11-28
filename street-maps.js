@@ -60,8 +60,9 @@ export function renderStreetMap() {
           <label class="field">Cómo viajar<select id="route-mode"><option value="foot">A pie</option><option value="bike">En bicicleta</option><option value="car">En auto</option></select></label>
         </div>
         <button class="btn primary-button" id="route-open" type="button">Calcular y ver en este mapa</button>
+        <div class="route-online-stage" id="route-online-stage" aria-label="Mapa online con la ruta calculada" hidden></div>
         <div id="route-result" class="route-result small" role="status" aria-live="polite"><p id="route-message" class="muted">Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.</p><details id="route-instructions" hidden></details></div>
-        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. No hay rutas de tren ni datos de tráfico. Para ver el trazado, descarga la zona y cambia a Local. FOSSGIS recibe las ubicaciones y las guarda en registros del servidor.</p>
+        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. En Online se dibujan aquí mismo; en Local se muestran sobre el mapa descargado. No hay rutas de tren ni datos de tráfico. FOSSGIS recibe las ubicaciones y las guarda en registros del servidor.</p>
         <p class="small muted route-credit">Rutas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar un error del mapa</a></p>
       </div>
     </section>
@@ -121,7 +122,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   const controller=new AbortController()
   mountGoogleAccount(panel,controller.signal).hidden = false
   const dayNumber=new Map(trip.days.map((d,i)=>[d.id,i]))
-  let regions, cache, map, mode, markers = [], myLocation, mapReady, activePlace, busy=false, viewToken=0
+  let regions, cache, map, routeMap, mode, markers = [], myLocation, mapReady, routeMapReady=false, activePlace, busy=false, viewToken=0
   let customPoints=loadCustomPoints(), editingPointId='', placingPoint=false, selectedPointCoords
   let activeRoute, routeBusy=false, lastRouteRequest=0
   const current=()=>regions?.find(r=>r.id===select.value)
@@ -243,33 +244,62 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   function routeStatus(message) {
     $('route-message').textContent=message
   }
-  function clearRouteOverlay() {
-    if (!map || !mapReady) return
-    for (const id of ['route-line','route-casing','route-endpoints']) if(map.getLayer(id)) map.removeLayer(id)
-    if(map.getSource('active-route')) map.removeSource('active-route')
+  function clearRouteOverlay(target) {
+    if (!target) return
+    for (const id of ['route-line','route-casing','route-endpoints']) if(target.getLayer(id)) target.removeLayer(id)
+    if(target.getSource('active-route')) target.removeSource('active-route')
   }
-  function drawRoute() {
-    if (!activeRoute || !map || !mapReady || mode!=='local') return false
+  function showOnlineRouteMap() {
+    const stage=$('route-online-stage')
+    stage.hidden=false
+    if(!globalThis.maplibregl?.Map) {routeStatus('Este navegador no pudo abrir el mapa online. La distancia y las instrucciones siguen disponibles.');return}
+    if(routeMap) {
+      if(routeMapReady) drawRouteOn(routeMap,false)
+      return
+    }
+    const b=current()?.bounds || [139.535,35.6,139.924,35.771]
+    routeMap=new maplibregl.Map({
+      container:stage,
+      style:{version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm'}]},
+      center:[(b[0]+b[2])/2,(b[1]+b[3])/2],zoom:11,
+      attributionControl:true,dragRotate:false,pitchWithRotate:false,
+    })
+    routeMap.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right')
+    routeMap.on('load',()=>{
+      routeMapReady=true
+      if(activeRoute) drawRouteOn(routeMap,false)
+    })
+    routeMap.on('error',()=>{if(!routeMapReady)routeStatus('No se pudo cargar el mapa online. Revisa la conexión; la ruta calculada sigue disponible.')})
+  }
+  function drawRouteOn(target,confined) {
+    if(!activeRoute || !target) return false
     const points=activeRoute.geometry.coordinates
-    if (!points.length || points.some(([lng,lat])=>!closeTo([lat,lng],current().bounds))) {
+    if (!points.length) return false
+    if(confined && points.some(([lng,lat])=>!closeTo([lat,lng],current().bounds))) {
       routeStatus(`${activeRoute.summary} · El recorrido sale del área del mapa local. Selecciona una zona que incluya ambos lugares.`)
       return false
     }
-    clearRouteOverlay()
+    clearRouteOverlay(target)
     const features=[
       {type:'Feature',properties:{kind:'route'},geometry:activeRoute.geometry},
       {type:'Feature',properties:{kind:'start'},geometry:{type:'Point',coordinates:points[0]}},
       {type:'Feature',properties:{kind:'end'},geometry:{type:'Point',coordinates:points.at(-1)}},
     ]
-    map.addSource('active-route',{type:'geojson',data:{type:'FeatureCollection',features}})
-    const before=map.getLayer('places-symbol') ? 'places-symbol' : undefined
-    map.addLayer({id:'route-casing',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff9ef','line-width':9,'line-opacity':.95}},before)
-    map.addLayer({id:'route-line',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#bd4d70','line-width':5,'line-opacity':.95}},before)
-    map.addLayer({id:'route-endpoints',type:'circle',source:'active-route',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':['match',['get','kind'],'start','#237b65','#bd4d70'],'circle-stroke-color':'#fff9ef','circle-stroke-width':2}},before)
+    target.addSource('active-route',{type:'geojson',data:{type:'FeatureCollection',features}})
+    target.addLayer({id:'route-casing',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff9ef','line-width':9,'line-opacity':.95}})
+    target.addLayer({id:'route-line',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#bd4d70','line-width':5,'line-opacity':.95}})
+    target.addLayer({id:'route-endpoints',type:'circle',source:'active-route',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':['match',['get','kind'],'start','#237b65','#bd4d70'],'circle-stroke-color':'#fff9ef','circle-stroke-width':2}})
     const lngs=points.map(point=>point[0]), lats=points.map(point=>point[1])
-    map.fitBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],{padding:54,maxZoom:16,duration:700})
+    target.fitBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],{padding:54,maxZoom:16,duration:700})
     routeStatus(activeRoute.summary+' · Trazado rosa en el mapa.')
     return true
+  }
+  function drawRoute() {
+    if(!activeRoute) return false
+    if(mode==='local' && map && mapReady) return drawRouteOn(map,true)
+    if(routeMapReady) return drawRouteOn(routeMap,false)
+    showOnlineRouteMap()
+    return false
   }
   async function currentCoordinates() {
     if(!navigator.geolocation) throw Error('location')
@@ -329,13 +359,9 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       const instructions=$('route-instructions')
       instructions.replaceChildren(...details.childNodes)
       instructions.hidden=false
-      if(mode!=='local') panel.querySelector('[data-mode="local"]')?.click()
-      if(mode==='local' && current()) {
-        const saved=await packageStatus(cache,current().files)
-        if(saved!==current().bytes) routeStatus(activeRoute.summary+'. Descarga esta zona en Local para ver el trazo aquí.')
-        else if(mapReady) drawRoute()
-        else routeStatus(activeRoute.summary+'. Abriendo el mapa local…')
-      }
+      $('route-online-stage').hidden=true
+      if(mode==='local' && mapReady) drawRoute()
+      else {showOnlineRouteMap();routeStatus(activeRoute.summary+'. Abriendo el mapa online…')}
     } catch(error) {
       if(!controller.signal.aborted) routeStatus(error.message==='location' ? 'No pude obtener tu ubicación.' : 'No se pudo calcular ahora. Revisa la conexión e inténtalo más tarde.')
     } finally {
@@ -346,7 +372,9 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   }
   function updateRouteLink() {
     activeRoute=undefined
-    clearRouteOverlay()
+    clearRouteOverlay(mapReady ? map : null)
+    clearRouteOverlay(routeMapReady ? routeMap : null)
+    $('route-online-stage').hidden=true
     routeOpen.disabled=false
     $('route-instructions').hidden=true
     routeStatus('Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.')
@@ -458,7 +486,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       status.textContent=`${region.label} disponible sin señal · ${megabytes(region.bytes)}`
       locate.disabled=!navigator.geolocation
       addMarkers()
-      if(activeRoute) drawRoute()
+      if(activeRoute) {drawRoute();$('route-online-stage').hidden=true}
       poiPlace.hidden=mode!=='local'
       if(activePlace?.streetRegion===region.id || activePlace?.region===region.id) activePlace.custom ? showCustomPoint(activePlace) : showSpot(activePlace)
     })
@@ -492,7 +520,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       fullscreenGoogle(false)
       googleMap.removeAttribute('src')
       googleShell.hidden = true
-    } else {viewToken++;stopMap()}
+    } else {viewToken++;stopMap();$('route-online-stage').hidden=!activeRoute;if(activeRoute&&routeMapReady)drawRouteOn(routeMap,false)}
     refreshRegion()
   },requestedId === 'local' ? 'local' : undefined)
   googleForm.addEventListener('submit',event => {
@@ -645,5 +673,5 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       if(!controller.signal.aborted) status.textContent='No se pudo preparar el mapa de calles.'
     }
   })()
-  return ()=>{controller.abort();viewToken++;stopMap()}
+  return ()=>{controller.abort();viewToken++;stopMap();routeMap?.remove();routeMap=undefined;routeMapReady=false}
 }

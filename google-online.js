@@ -85,9 +85,8 @@ function waitForGoogle(active, signal) {
 export async function consultGoogle(request, signal) {
   const hasLiveFrame = connection?.frame && !connection.frame.closed
   const hasPendingLogin = connection && !connection.popup.closed && !connection.frame
-  // Never launch the Apps Script tab as a side effect of every translation.
-  // After a full app reload, ask for one deliberate reconnection instead.
-  if (!hasLiveFrame && !hasPendingLogin && rememberedAccount()) throw Error('reconnect')
+  // Reuse an authenticated frame for every request in this app session. If
+  // iOS discarded the page context, resume once with the stored account hint.
   const active = hasLiveFrame || hasPendingLogin ? connection : openGoogle()
   await waitForGoogle(active,signal)
   if (signal.aborted) throw Error('cancelled')
@@ -117,7 +116,6 @@ export async function consultGoogle(request, signal) {
 export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
-  if (error.message === 'reconnect') return 'La sesión de Google se perdió al volver a abrir la app. Toca “Cambiar cuenta” una vez para reconectarla y luego vuelve a traducir.'
   if (error.message === 'sign-in') return 'Inicia sesión en la ventana de Google. Si la cerraste, vuelve a tocar el botón de consulta.'
   if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
   return ''
