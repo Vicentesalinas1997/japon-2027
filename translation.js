@@ -180,8 +180,8 @@ export function mountTranslation(panel, phrases, initialMode) {
       dictationStatus.textContent = messages[event.error] || 'No pude reconocer la voz. Puedes corregir el texto o usar el micrófono del teclado.'
       if (event.error === 'network') {
         recognitionRetries++
-        if (recognitionRetries <= 3) {
-          dictationStatus.textContent = `El servicio de voz no respondió; reintentando (${recognitionRetries}/3)…`
+        if (recognitionRetries <= 4) {
+          dictationStatus.textContent = `El servicio de voz no respondió; reintentando (${recognitionRetries}/4)…`
         } else {
           dictationFailed = true
           recognizing = false
@@ -200,6 +200,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     recognition.onend = () => {
       if (recognizing && !controller.signal.aborted) {
         dictationStatus.textContent = 'Sigo escuchando… Toca Detener cuando termines.'
+        const retryDelay = recognitionRetries ? Math.min(1000 * 2 ** (recognitionRetries - 1),8000) : 350
         setTimeout(() => {
           if (recognizing && !controller.signal.aborted) {
             try { recognition.start() }
@@ -210,7 +211,7 @@ export function mountTranslation(panel, phrases, initialMode) {
               dictationStatus.textContent = 'El reconocimiento se detuvo. Corrige el texto o vuelve a tocar Dictar.'
             }
           }
-        },350)
+        },retryDelay)
         return
       }
       recognizing = false
