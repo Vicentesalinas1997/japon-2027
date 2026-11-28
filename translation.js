@@ -1,5 +1,5 @@
-import { megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
-import { connectionButtons, connectionMode, consultGoogle, googleError } from './google-online.js'
+import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
+import { connectionButtons, connectionMode, consultGoogle, googleAccountRow, googleError, mountGoogleAccount } from './google-online.js'
 
 const languageNames = {es:'español', ja:'japonés'}
 const routes = {es:['es-en','en-ja'], ja:['ja-en','en-es']}
@@ -67,12 +67,15 @@ export function renderTranslation(phraseCount) {
   </header>
   <section class="card translate-card">
     ${connectionButtons()}
+    ${googleAccountRow()}
     <label class="field">Idioma de entrada<select id="translate-language">
       <option value="es">Español → japonés</option><option value="ja">Japonés → español</option>
     </select></label>
     <p class="small muted" id="translate-status" role="status">Comprobando los archivos de traducción…</p>
     <progress id="translate-progress" aria-label="Descarga de idiomas" hidden></progress>
-    <div id="translate-download-row" hidden><button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button></div>
+    <div class="actions" id="translate-download-row" hidden>
+      <button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button>
+      <button type="button" class="btn" id="translate-delete" hidden>Quitar descarga</button></div>
     <form id="translate-form">
       <label class="field">Texto a traducir<textarea id="translate-input" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea></label>
       <div class="actions"><button class="btn primary-button" id="translate-submit" type="submit" disabled>Traducir</button>
@@ -94,8 +97,10 @@ export function mountTranslation(panel, phrases, initialMode) {
   const $ = id => panel.querySelector('#'+id)
   const state = $('translate-status'), meter = $('translate-progress'), input = $('translate-input')
   const lang = $('translate-language'), download = $('translate-download'), submit = $('translate-submit')
+  const remove = $('translate-delete')
   const output = $('translate-output'), result = $('translation-result')
   const controller = new AbortController()
+  const account = mountGoogleAccount(panel,controller.signal)
   let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
   let localNotice = 'Comprobando los idiomas guardados…'
   const direction = () => lang.value
@@ -113,6 +118,7 @@ export function mountTranslation(panel, phrases, initialMode) {
 
   function updateButtons() {
     download.disabled = !catalog || busy || installed || !navigator.onLine
+    remove.disabled = busy
     submit.disabled = busy
     lang.disabled = busy
   }
@@ -129,6 +135,7 @@ export function mountTranslation(panel, phrases, initialMode) {
     }
     mode = next
     const local = mode === 'local'
+    account.hidden = local
     $('translate-download-row').hidden = !local
     $('translate-online').hidden = local
     state.textContent = local ? localNotice : 'Al traducir se envía el texto a Google. La primera vez se abre el inicio de sesión.'
@@ -142,6 +149,9 @@ export function mountTranslation(panel, phrases, initialMode) {
     const saved = await packageStatus(cache,files())
     if (observed !== direction() || controller.signal.aborted) return
     installed = saved === bytes
+    const modelBytes = await packageStatus(cache,models().flatMap(model=>model.files))
+    if (observed !== direction() || controller.signal.aborted) return
+    remove.hidden = !modelBytes
     download.textContent = installed ? 'Idiomas guardados' : `Descargar este sentido · ${megabytes(bytes)}`
     localStatus(installed ? 'Listo para traducir sin señal.' : 'Descarga los idiomas de este sentido con conexión. Las frases guardadas ya funcionan.')
     updateButtons()
@@ -185,6 +195,29 @@ export function mountTranslation(panel, phrases, initialMode) {
         updateButtons()
       }
     } finally { meter.hidden = true }
+  })
+
+  remove.addEventListener('click',async () => {
+    if (!catalog || busy || !window.confirm('¿Quitar esta descarga de idiomas de este dispositivo?')) return
+    busy = true
+    updateButtons()
+    currentWorker?.close()
+    currentWorker = undefined
+    loadedDirection = undefined
+    result.hidden = true
+    try {
+      const otherDirection = targetLang()
+      const other = routes[otherDirection].flatMap(pair=>catalog.models[pair].files)
+      const otherPaths = new Set(other.map(file=>file.path ?? file.url))
+      const keepRuntime = await packageStatus(cache,other) > 0
+      const runtimePaths = new Set(catalog.runtime.map(file=>file.path ?? file.url))
+      await deletePackage(cache,files().filter(file=>{
+        const path = file.path ?? file.url
+        return !otherPaths.has(path) && (!keepRuntime || !runtimePaths.has(path))
+      }))
+      await refresh()
+    } catch {localStatus('No se pudo quitar la descarga. Intenta de nuevo.')}
+    finally {busy = false;updateButtons()}
   })
 
   lang.addEventListener('change',() => {

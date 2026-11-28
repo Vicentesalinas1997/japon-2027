@@ -20,15 +20,14 @@
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="#inicio"><img src="icons/icon-192.png" width="36" height="36" alt=""><span>Japón <b>2027</b></span></a>
+      <a class="brand" href="#inicio" data-nav="inicio"><img src="icons/icon-192.png" width="36" height="36" alt=""><span>Japón <b>2027</b></span></a>
       <nav class="primary" aria-label="Navegación principal">
-        <a href="#inicio" data-nav="inicio">Inicio</a>
         <a href="#itinerario" data-nav="itinerario">Itinerario</a>
         <a href="#mapas" data-nav="mapas">Mapas</a>
         <a href="#traducir" data-nav="traducir">Traducir</a>
-        <a href="#preparar" data-nav="preparar">Preparar</a>
+        <a class="nav-settings" href="#preparar" data-nav="preparar" aria-label="Ajustes" title="Ajustes">⚙</a>
       </nav>
-      <a class="offline-chip" id="offline-chip" href="#preparar/sin-conexion"><span aria-hidden="true"></span> Sin conexión</a>
+      <a class="offline-chip" id="offline-chip" href="#preparar/sin-conexion"><span aria-hidden="true"></span> Offline</a>
     </div>
   </header>
   <aside id="guide-update" class="update-notice" hidden aria-label="Actualización de la guía">
@@ -37,11 +36,10 @@
   </aside>
   <main id="contenido" tabindex="-1"><p class="loading">Cargando la guía…</p></main>
   <nav class="mobile-nav" aria-label="Navegación principal">
-    <a href="#inicio" data-nav="inicio"><span aria-hidden="true">⌂</span>Inicio</a>
     <a href="#itinerario" data-nav="itinerario"><span aria-hidden="true">▤</span>Itinerario</a>
     <a href="#mapas" data-nav="mapas"><span aria-hidden="true">◇</span>Mapas</a>
     <a href="#traducir" data-nav="traducir"><span aria-hidden="true">文</span>Traducir</a>
-    <a href="#preparar" data-nav="preparar"><span aria-hidden="true">↓</span>Preparar</a>
+    <a class="nav-settings" href="#preparar" data-nav="preparar" aria-label="Ajustes" title="Ajustes"><span aria-hidden="true">⚙</span></a>
   </nav>
   <dialog id="detalle" aria-labelledby="ficha-titulo"></dialog>
   <p id="mensaje" role="status" aria-live="polite" class="toast" hidden></p>

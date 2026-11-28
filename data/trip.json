@@ -832,7 +832,7 @@
       "day": "tokio-1",
       "map": "tokio-1",
       "title": "Sensō-ji · Kaminarimon y Nakamise",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "🏯",
       "coords": [
         35.71477,
@@ -869,7 +869,10 @@
         "amount": 0,
         "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
       },
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Compras"
+      ]
     },
     {
       "id": "tokio-1-2",
@@ -877,7 +880,7 @@
       "day": "tokio-1",
       "map": "tokio-1",
       "title": "Kappabashi Kitchen Town",
-      "category": "Comida y mercados",
+      "category": "Compras",
       "icon": "🍵",
       "coords": [
         35.7147,
@@ -920,7 +923,7 @@
       "day": "tokio-1",
       "map": "tokio-1",
       "title": "Samurai Ninja Museum Asakusa",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "⚔️",
       "coords": [
         35.71153,
@@ -1008,7 +1011,7 @@
       "day": "tokio-2",
       "map": "tokio-1",
       "title": "Santuario Meiji y Parque Yoyogi",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "coords": [
         35.6764,
@@ -1043,7 +1046,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Parques y naturaleza"
+      ]
     },
     {
       "id": "tokio-2-2",
@@ -1051,7 +1057,7 @@
       "day": "tokio-2",
       "map": "tokio-1",
       "title": "Takeshita-dori",
-      "category": "Barrios y panoramas",
+      "category": "Compras",
       "icon": "🛍️",
       "coords": [
         35.67103,
@@ -1086,7 +1092,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "tokio-2-3",
@@ -1094,7 +1103,7 @@
       "day": "tokio-2",
       "map": "tokio-1",
       "title": "Omotesando y Cat Street",
-      "category": "Barrios y panoramas",
+      "category": "Compras",
       "icon": "👟",
       "coords": [
         35.66703,
@@ -1129,7 +1138,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "tokio-2-4",
@@ -1137,7 +1149,7 @@
       "day": "tokio-2",
       "map": "tokio-1",
       "title": "Shibuya Sky y cruce de Shibuya",
-      "category": "Barrios y panoramas",
+      "category": "Torres y miradores",
       "icon": "🌇",
       "coords": [
         35.65867,
@@ -1173,7 +1185,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "tokio-3-1",
@@ -1181,7 +1196,7 @@
       "day": "tokio-3",
       "map": "tokio-1",
       "title": "teamLab Planets",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "✨",
       "coords": [
         35.6491,
@@ -1269,7 +1284,7 @@
       "day": "tokio-3",
       "map": "tokio-1",
       "title": "DiverCity · Gundam y paseo por Odaiba",
-      "category": "Barrios y panoramas",
+      "category": "Compras",
       "icon": "🤖",
       "coords": [
         35.62416,
@@ -1305,7 +1320,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "tokio-3-4",
@@ -1313,7 +1331,7 @@
       "day": "tokio-3",
       "map": "tokio-1",
       "title": "Tokyo Toyosu Manyo Club",
-      "category": "Barrios y panoramas",
+      "category": "Onsen y descanso",
       "icon": "♨️",
       "coords": [
         35.6457,
@@ -1348,7 +1366,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Torres y miradores"
+      ]
     },
     {
       "id": "tokio-4-2",
@@ -1356,7 +1377,7 @@
       "day": "tokio-4",
       "map": "tokio-1",
       "title": "Tokyo DisneySea",
-      "category": "Barrios y panoramas",
+      "category": "Parques temáticos y estudios",
       "icon": "🎡",
       "coords": [
         35.6267,
@@ -1491,7 +1512,7 @@
       "day": "tokio-5",
       "map": "tokio-1",
       "title": "Ginza · GINZA SIX como referencia",
-      "category": "Barrios y panoramas",
+      "category": "Compras",
       "icon": "🏙️",
       "coords": [
         35.66977,
@@ -1526,7 +1547,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "tokio-6-1",
@@ -1621,7 +1645,7 @@
       "day": "tokio-6",
       "map": "tokio-2",
       "title": "Golden Gai u Omoide Yokocho",
-      "category": "Comida y mercados",
+      "category": "Bares y noche",
       "icon": "🏮",
       "coords": [
         35.6939,
@@ -1655,7 +1679,10 @@
           "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Comida y mercados"
+      ]
     },
     {
       "id": "tokio-7-1",
@@ -1663,7 +1690,7 @@
       "day": "tokio-7",
       "map": "tokio-2",
       "title": "The National Art Center, Tokyo",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "🎨",
       "coords": [
         35.6653,
@@ -1700,7 +1727,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "tokio-7-2",
@@ -1708,7 +1738,7 @@
       "day": "tokio-7",
       "map": "tokio-2",
       "title": "Mori Art Museum y Tokyo City View",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "🖼️",
       "coords": [
         35.66046,
@@ -1744,7 +1774,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Torres y miradores"
+      ]
     },
     {
       "id": "tokio-7-3",
@@ -1752,8 +1785,8 @@
       "day": "tokio-7",
       "map": "tokio-2",
       "title": "teamLab Borderless · Azabudai Hills",
-      "category": "Museos",
-      "icon": "✨",
+      "category": "Museos y arte",
+      "icon": "🌈",
       "coords": [
         35.6628,
         139.7409
@@ -1797,7 +1830,7 @@
       "day": "tokio-8",
       "map": "tokio-2",
       "title": "Museo Ghibli",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "🐈",
       "coords": [
         35.69624,
@@ -1842,7 +1875,7 @@
       "map": "tokio-2",
       "title": "Parque Inokashira y centro de Kichijoji",
       "category": "Parques y naturaleza",
-      "icon": "🌳",
+      "icon": "🦆",
       "coords": [
         35.703,
         139.5797
@@ -1877,7 +1910,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "tokio-9-1",
@@ -1885,7 +1921,7 @@
       "day": "tokio-9",
       "map": "tokio-2",
       "title": "Parque de Ueno y sus museos",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "🏛️",
       "coords": [
         35.71476,
@@ -1922,7 +1958,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Parques y naturaleza"
+      ]
     },
     {
       "id": "tokio-9-2",
@@ -1965,7 +2004,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Compras"
+      ]
     },
     {
       "id": "tokio-9-3",
@@ -1973,8 +2015,8 @@
       "day": "tokio-9",
       "map": "tokio-2",
       "title": "Akihabara · zona de la estación",
-      "category": "Barrios y panoramas",
-      "icon": "🎮",
+      "category": "Compras",
+      "icon": "🕹️",
       "coords": [
         35.69838,
         139.77307
@@ -2008,7 +2050,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "tokio-10-2",
@@ -2016,7 +2061,7 @@
       "day": "tokio-10",
       "map": "tokio-2",
       "title": "Sunshine City · Pokémon Center y acuario",
-      "category": "Barrios y panoramas",
+      "category": "Acuarios",
       "icon": "🐠",
       "coords": [
         35.7289,
@@ -2055,7 +2100,10 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
         }
       ],
-      "streetRegion": "tokio"
+      "streetRegion": "tokio",
+      "otherCategories": [
+        "Compras"
+      ]
     },
     {
       "id": "tokio-11-2",
@@ -2063,7 +2111,7 @@
       "day": "tokio-11",
       "map": "tokio-2",
       "title": "Estación Kawaguchiko",
-      "category": "Barrios y panoramas",
+      "category": "Estaciones y transporte",
       "icon": "🚉",
       "coords": [
         35.49825,
@@ -2151,7 +2199,7 @@
       "day": "tokio-12",
       "map": "tokio-2",
       "title": "Warner Bros. Studio Tour Tokyo",
-      "category": "Barrios y panoramas",
+      "category": "Parques temáticos y estudios",
       "icon": "🪄",
       "coords": [
         35.74397,
@@ -2199,7 +2247,7 @@
       "day": "tokio-12",
       "map": "tokio-2",
       "title": "Tokyo Tower · exterior opcional",
-      "category": "Barrios y panoramas",
+      "category": "Torres y miradores",
       "icon": "🗼",
       "coords": [
         35.65858,
@@ -2243,7 +2291,7 @@
       "day": "kioto-2",
       "map": "kioto",
       "title": "Fushimi Inari",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Santuario al pie del monte Inari, conocido por los senderos entre puertas torii bermellón.",
       "note": "Martes 2 al atardecer, después de dejar las maletas.",
@@ -2286,8 +2334,8 @@
       "day": "kioto-2",
       "map": "kioto",
       "title": "Kyoto Tower",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Torres y miradores",
+      "icon": "🗼",
       "description": "Torre panorámica frente a la estación de Kioto, con un mirador circular sobre los barrios cercanos.",
       "note": "Martes 2 por la noche.",
       "anchor": "tower",
@@ -2329,8 +2377,8 @@
       "day": "kioto-2",
       "map": "kioto",
       "title": "Estación de Kioto",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Estaciones y transporte",
+      "icon": "🚉",
       "description": "Estación principal de la ciudad y edificio con varios niveles, grandes escalinatas, servicios y restaurantes.",
       "note": "Martes 2: Nozomi desde Tokio, 10:00–12:00 según el mapa. Sábado 6: JR Special Rapid a Osaka (~30 min según el mapa).",
       "anchor": "station",
@@ -2364,7 +2412,10 @@
         34.985556,
         135.758611
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "kioto-nintendo",
@@ -2372,7 +2423,7 @@
       "day": "kioto-3",
       "map": "kioto",
       "title": "Nintendo Museum (Ogura)",
-      "category": "Museos",
+      "category": "Museos y arte",
       "icon": "🎮",
       "description": "Museo en Uji dedicado a la historia de Nintendo, con consolas, juegos y actividades interactivas.",
       "note": "Miércoles 3 a las 10:00, sujeto al sorteo. El mapa indica resultado el 1 de diciembre y pago hasta el 7 de diciembre a las 23:59 JST; si toca el 4 o 5, reordenar.",
@@ -2416,7 +2467,7 @@
       "day": "kioto-3",
       "map": "kioto",
       "title": "Kiyomizu-dera",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Templo de Higashiyama conocido por la terraza de madera que asoma sobre la ladera.",
       "note": "Miércoles 3 por la tarde; combinar con la pagoda Yasaka y Gion.",
@@ -2459,8 +2510,8 @@
       "day": "kioto-3",
       "map": "kioto",
       "title": "Pagoda Yasaka",
-      "category": "Templos",
-      "icon": "⛩️",
+      "category": "Templos y santuarios",
+      "icon": "🏯",
       "description": "La pagoda de cinco pisos del templo Hōkan-ji se ve desde las calles estrechas de Higashiyama.",
       "note": "Miércoles 3 por la tarde, junto con Kiyomizu-dera y Gion.",
       "anchor": "yasaka",
@@ -2494,7 +2545,10 @@
         34.99855,
         135.779242
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "kioto-gion",
@@ -2502,8 +2556,8 @@
       "day": "kioto-3",
       "map": "kioto",
       "title": "Gion",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Barrios y paseos",
+      "icon": "🏮",
       "description": "Barrio histórico con casas tradicionales y calles que llevan a Hanamikoji, Shirakawa y Yasaka.",
       "note": "Miércoles 3 por la tarde, después del Nintendo Museum.",
       "anchor": "gion",
@@ -2537,7 +2591,10 @@
         35.003496,
         135.775051
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "kioto-pontocho",
@@ -2546,7 +2603,7 @@
       "map": "kioto",
       "title": "Pontochō",
       "category": "Comida y mercados",
-      "icon": "🍜",
+      "icon": "🏮",
       "description": "Callejón de restaurantes paralelo al río Kamo, entre Shijō y Sanjō.",
       "note": "Miércoles 3: cena en Pontochō, después de Higashiyama y Gion.",
       "anchor": "pontocho",
@@ -2580,7 +2637,10 @@
         35.007969,
         135.771111
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Bares y noche"
+      ]
     },
     {
       "id": "kioto-toji",
@@ -2588,8 +2648,8 @@
       "day": "kioto-4",
       "map": "kioto",
       "title": "Tō-ji",
-      "category": "Templos",
-      "icon": "⛩️",
+      "category": "Templos y santuarios",
+      "icon": "🏯",
       "description": "Templo budista al sur de la estación, reconocido por su pagoda de cinco pisos y sus pabellones.",
       "note": "Jueves 4 a las 8:30, antes de Arashiyama.",
       "anchor": "toji",
@@ -2632,7 +2692,7 @@
       "map": "kioto",
       "title": "Arashiyama",
       "category": "Parques y naturaleza",
-      "icon": "🌿",
+      "icon": "🎋",
       "description": "Zona de montaña y río en el oeste de Kioto, con el bosque de bambú y el puente Togetsukyō.",
       "note": "Jueves 4, alrededor de las 10:30, después de Tō-ji.",
       "anchor": "arashiyama",
@@ -2666,7 +2726,10 @@
         35.017009,
         135.671808
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "kioto-kinkaku",
@@ -2674,8 +2737,8 @@
       "day": "kioto-4",
       "map": "kioto",
       "title": "Kinkaku-ji",
-      "category": "Templos",
-      "icon": "⛩️",
+      "category": "Templos y santuarios",
+      "icon": "🏯",
       "description": "Templo zen cuyo Pabellón Dorado se refleja en el estanque. La visita normalmente sigue un circuito señalizado.",
       "note": "Jueves 4 por la tarde, alrededor de las 15:00.",
       "anchor": "kinkaku",
@@ -2717,7 +2780,7 @@
       "day": "kioto-5",
       "map": "kioto",
       "title": "Sanjūsangen-dō",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Templo de Kioto conocido por su largo salón con numerosas figuras de Kannon.",
       "note": "Viernes 5 a las 9:00.",
@@ -2761,7 +2824,7 @@
       "map": "kioto",
       "title": "Mercado Nishiki",
       "category": "Comida y mercados",
-      "icon": "🍜",
+      "icon": "🍱",
       "description": "Mercado cubierto del centro de Kioto donde se venden alimentos, ingredientes y especialidades locales.",
       "note": "Viernes 5, después de Sanjūsangen-dō.",
       "anchor": "nishiki",
@@ -2803,8 +2866,8 @@
       "day": "kioto-5",
       "map": "kioto",
       "title": "Palacio Imperial",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Arquitectura y patrimonio",
+      "icon": "🏛️",
       "description": "Antiguo palacio imperial dentro del parque Kyoto Gyoen, con recintos, puertas y jardines palaciegos.",
       "note": "Viernes 5 por la tarde, como alternativa al Castillo Nijō.",
       "anchor": "imperial",
@@ -2847,8 +2910,8 @@
       "day": "kioto-5",
       "map": "kioto",
       "title": "Castillo Nijō",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Arquitectura y patrimonio",
+      "icon": "🏯",
       "description": "Castillo relacionado con los shogunes Tokugawa, con el palacio Ninomaru, jardines y fortificaciones.",
       "note": "Viernes 5: Palacio Imperial o Castillo Nijō.",
       "anchor": "nijo",
@@ -2891,7 +2954,7 @@
       "day": "kioto-6",
       "map": "kioto",
       "title": "Ginkaku-ji",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Templo zen llamado Pabellón de Plata, con jardines de arena y un sendero elevado.",
       "note": "Sábado 6 temprano, junto al Camino del Filósofo, antes de viajar a Osaka.",
@@ -2936,7 +2999,7 @@
       "map": "kioto",
       "title": "Camino del Filósofo",
       "category": "Parques y naturaleza",
-      "icon": "🌿",
+      "icon": "🌸",
       "description": "Sendero a pie junto a un canal en Higashiyama, cerca del templo Ginkaku-ji.",
       "note": "Sábado 6 temprano, junto a Ginkaku-ji.",
       "anchor": "filosofo",
@@ -2970,7 +3033,10 @@
         35.025128,
         135.796167
       ],
-      "streetRegion": "kioto"
+      "streetRegion": "kioto",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "kansai-nara",
@@ -2979,7 +3045,7 @@
       "map": "kansai",
       "title": "Parque de Nara",
       "category": "Parques y naturaleza",
-      "icon": "🌿",
+      "icon": "🦌",
       "description": "Parque de Nara con senderos y ciervos que se mueven libremente por la zona.",
       "note": "Día 1: Nara y Minami. También aparece en el pequeño mapa inferior izquierdo.",
       "anchor": "nara",
@@ -3022,7 +3088,7 @@
       "day": "kansai-1",
       "map": "kansai",
       "title": "Tōdai-ji",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Templo de Nara donde el Gran Salón del Buda alberga una gran estatua de bronce.",
       "note": "Día 1, antes de Minami.",
@@ -3067,7 +3133,7 @@
       "map": "kansai",
       "title": "Mercado Kuromon",
       "category": "Comida y mercados",
-      "icon": "🍜",
+      "icon": "🍣",
       "description": "Mercado cubierto de Minami con pescados, mariscos, frutas y preparaciones listas para comer.",
       "note": "Día 1, sector Minami.",
       "anchor": "kuromon",
@@ -3109,8 +3175,8 @@
       "day": "kansai-1",
       "map": "kansai",
       "title": "Shinsaibashi",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Compras",
+      "icon": "🛍️",
       "description": "Galería comercial peatonal cubierta entre Shinsaibashi y Dōtonbori, rodeada de calles de compras.",
       "note": "Día 1, junto a Kuromon y Dōtonbori.",
       "anchor": "shinsaibashi",
@@ -3152,8 +3218,8 @@
       "day": "kansai-1",
       "map": "kansai",
       "title": "Orange Street",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Compras",
+      "icon": "👟",
       "description": "Calle de Horie con tiendas de ropa, muebles, diseño y cafés.",
       "note": "Día 1, marcada en la ruta de Minami.",
       "anchor": "orange",
@@ -3187,7 +3253,10 @@
         34.6709,
         135.4948
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "kansai-dotonbori",
@@ -3230,7 +3299,10 @@
         34.668708,
         135.501308
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Bares y noche"
+      ]
     },
     {
       "id": "kansai-castle",
@@ -3238,8 +3310,8 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Castillo de Osaka",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Arquitectura y patrimonio",
+      "icon": "🏯",
       "description": "Castillo de Osaka con fosos, murallas y un museo dentro de la torre principal.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "castle",
@@ -3274,7 +3346,10 @@
         34.687222,
         135.525833
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Museos y arte"
+      ]
     },
     {
       "id": "kansai-nakazakicho",
@@ -3282,8 +3357,8 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Nakazakichō",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Barrios y paseos",
+      "icon": "☕",
       "description": "Barrio de calles pequeñas con cafés, tiendas independientes y casas de baja altura.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "nakazakicho",
@@ -3317,7 +3392,10 @@
         34.7068,
         135.5053
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Comida y mercados"
+      ]
     },
     {
       "id": "kansai-umeda",
@@ -3325,8 +3403,8 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Umeda Sky Building",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Torres y miradores",
+      "icon": "🌇",
       "description": "Dos torres unidas en altura con el observatorio Kuchu Teien y vistas hacia Umeda.",
       "note": "Día 2, según el resumen de Kita y Osaka Sur.",
       "anchor": "umeda",
@@ -3361,7 +3439,10 @@
         34.705278,
         135.489722
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "kansai-tenmangu",
@@ -3369,7 +3450,7 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Osaka Tenmangū",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Santuario de Osaka dedicado a Sugawara no Michizane y vinculado a la festividad Tenjin Matsuri.",
       "note": "Día 2, marcado en la ruta azul central.",
@@ -3412,8 +3493,8 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Shinsekai",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Barrios y paseos",
+      "icon": "🏮",
       "description": "Distrito de Osaka sur con restaurantes de kushikatsu y vistas de la torre Tsūtenkaku.",
       "note": "El resumen lo incluye en el día 2; confirmar el orden de Osaka Sur.",
       "anchor": "shinsekai",
@@ -3447,7 +3528,10 @@
         34.652222,
         135.506111
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Comida y mercados"
+      ]
     },
     {
       "id": "kansai-abeno",
@@ -3455,8 +3539,8 @@
       "day": "kansai-2",
       "map": "kansai",
       "title": "Abeno Harukas",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Torres y miradores",
+      "icon": "🏙️",
       "description": "Rascacielos de Tennoji con el mirador Harukas 300, comercio y accesos próximos a la estación.",
       "note": "El resumen lo incluye en el día 2; el mapa usa otros colores para Osaka Sur.",
       "anchor": "abeno",
@@ -3491,7 +3575,10 @@
         34.646,
         135.513389
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Compras"
+      ]
     },
     {
       "id": "kansai-katsuo",
@@ -3499,7 +3586,7 @@
       "day": "kansai-3",
       "map": "kansai",
       "title": "Katsuo-ji",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Templo de Minoh conocido por los daruma rojos asociados al esfuerzo y la buena fortuna.",
       "note": "Día 3: templo, cascadas de Minoh y Kobe.",
@@ -3544,7 +3631,7 @@
       "map": "kansai",
       "title": "Cascadas de Minoh",
       "category": "Parques y naturaleza",
-      "icon": "🌿",
+      "icon": "💧",
       "description": "Cascada al final de un paseo por el valle arbolado de Minoh.",
       "note": "Día 3, junto a Katsuo-ji; considerar las condiciones de invierno.",
       "anchor": "minoh",
@@ -3586,8 +3673,8 @@
       "day": "kansai-3",
       "map": "kansai",
       "title": "Kobe Harborland",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Barrios y paseos",
+      "icon": "⚓",
       "description": "Sector comercial junto al puerto de Kobe con terrazas, paseo costero y vistas hacia Meriken Park.",
       "note": "Día 3; la visita figura en el resumen de la derecha.",
       "anchor": "harborland",
@@ -3621,7 +3708,10 @@
         34.679056,
         135.181806
       ],
-      "streetRegion": "kobe"
+      "streetRegion": "kobe",
+      "otherCategories": [
+        "Compras"
+      ]
     },
     {
       "id": "kansai-chinatown",
@@ -3630,7 +3720,7 @@
       "map": "kansai",
       "title": "Chinatown de Kobe (Nankinmachi)",
       "category": "Comida y mercados",
-      "icon": "🍜",
+      "icon": "🥟",
       "description": "Nankinmachi es el barrio chino de Kobe, con puestos y restaurantes alrededor de una plaza pequeña.",
       "note": "Día 3; figura en el resumen de la derecha.",
       "anchor": "chinatown",
@@ -3664,7 +3754,10 @@
         34.688056,
         135.188056
       ],
-      "streetRegion": "kobe"
+      "streetRegion": "kobe",
+      "otherCategories": [
+        "Barrios y paseos"
+      ]
     },
     {
       "id": "kansai-kobe",
@@ -3672,8 +3765,8 @@
       "day": "kansai-3",
       "map": "kansai",
       "title": "Kobe",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Barrios y paseos",
+      "icon": "⚓",
       "description": "Kobe tiene un centro transitable entre Nankinmachi y la bahía, con vistas a la torre del puerto.",
       "note": "Día 3: Harborland y Chinatown según el recuadro.",
       "anchor": "kobe",
@@ -3715,8 +3808,8 @@
       "day": "kansai-4",
       "map": "kansai",
       "title": "Universal Studios Japan (USJ)",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Parques temáticos y estudios",
+      "icon": "🎢",
       "description": "Parque temático de Osaka con áreas de videojuegos, cine y distintas atracciones.",
       "note": "El resumen de la derecha reserva el día 4 para USJ. La ilustración es esquemática: el parque está en Osaka, no en Kobe.",
       "anchor": "usj",
@@ -3758,8 +3851,8 @@
       "day": "kansai-5",
       "map": "kansai",
       "title": "Acuario Kaiyukan",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Acuarios",
+      "icon": "🦈",
       "description": "Acuario de la bahía de Osaka con un recorrido que baja alrededor de grandes tanques.",
       "note": "Día 5: zona de la bahía y templos.",
       "anchor": "aquarium",
@@ -3803,8 +3896,8 @@
       "day": "kansai-5",
       "map": "kansai",
       "title": "Noria Tempozan",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Torres y miradores",
+      "icon": "🎡",
       "description": "Noria frente al puerto junto al acuario y al mercado de Tempozan.",
       "note": "Día 5, junto al acuario.",
       "anchor": "tempozan",
@@ -3847,7 +3940,7 @@
       "day": "kansai-5",
       "map": "kansai",
       "title": "Sumiyoshi Taisha",
-      "category": "Templos",
+      "category": "Templos y santuarios",
       "icon": "⛩️",
       "description": "Santuario sintoísta de Osaka conocido por el estilo de sus pabellones y su puente arqueado de entrada.",
       "note": "Día 5, según la ruta naranja y el resumen de la bahía.",
@@ -3890,8 +3983,8 @@
       "day": "kansai-5",
       "map": "kansai",
       "title": "Puente de Sumiyoshi",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Arquitectura y patrimonio",
+      "icon": "🌉",
       "description": "El puente rojo Sorihashi cruza el estanque en la entrada de Sumiyoshi Taisha.",
       "note": "Día 5, como parte de la visita al santuario.",
       "anchor": "bridge",
@@ -3933,8 +4026,8 @@
       "day": "",
       "map": "kansai",
       "title": "Nakanoshima",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
       "description": "Isla fluvial del centro de Osaka con edificios históricos, jardines y paseos al borde del río.",
       "note": "Figura en el mapa central; el día exacto no queda claro en la ilustración.",
       "anchor": "nakanoshima",
@@ -3968,7 +4061,10 @@
         34.693528,
         135.504
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "otherCategories": [
+        "Arquitectura y patrimonio"
+      ]
     },
     {
       "id": "kansai-tsutenkaku",
@@ -3976,8 +4072,8 @@
       "day": "",
       "map": "kansai",
       "title": "Torre Tsūtenkaku",
-      "category": "Barrios y panoramas",
-      "icon": "📍",
+      "category": "Torres y miradores",
+      "icon": "🗼",
       "description": "Torre emblemática de Shinsekai, rodeada por restaurantes y calles con carteles tradicionales.",
       "note": "Figura en Osaka Sur; confirmar el día junto a Shinsekai.",
       "anchor": "tsutenkaku",

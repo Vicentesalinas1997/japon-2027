@@ -2,18 +2,24 @@ const endpoint = 'https://script.google.com/macros/s/AKfycbxSl5YNoYgjhfBPQW43Pgm
 
 let connection
 const pending = new Map()
+const accounts = new EventTarget()
+const announceAccount = () => accounts.dispatchEvent(new Event('change'))
 
-function openGoogle() {
-  if (connection && !connection.popup.closed) {
+function openGoogle(choose = false) {
+  if (!choose && connection && !connection.popup.closed) {
     if (!connection.frame) connection.popup.focus()
     return connection
   }
   const session = crypto.randomUUID()
   const url = new URL(endpoint)
   url.search = new URLSearchParams({session,origin:location.origin})
-  const popup = window.open(url.href,'japon-google','popup,width=450,height=640')
+  const chooser = new URL('https://accounts.google.com/AccountChooser')
+  chooser.searchParams.set('continue',url.href)
+  const popup = window.open(choose ? chooser.href : url.href,'japon-google','popup,width=450,height=640')
   if (!popup) throw Error('popup')
-  connection = {popup,session,ready:new EventTarget(),frame:null,origin:null}
+  connection?.ready.dispatchEvent(new Event('replaced'))
+  connection = {popup,session,ready:new EventTarget(),frame:null,origin:null,email:''}
+  announceAccount()
   return connection
 }
 
@@ -24,7 +30,9 @@ window.addEventListener('message',event => {
   if (data.type === 'japon-google-ready') {
     connection.frame = source
     connection.origin = origin
+    connection.email = typeof data.email === 'string' ? data.email.slice(0,254) : ''
     connection.ready.dispatchEvent(new Event('connected'))
+    announceAccount()
   } else if (source === connection.frame && origin === connection.origin && data.type === 'japon-google-reply') {
     pending.get(data.id)?.(data.result)
   }
@@ -37,6 +45,7 @@ function waitForGoogle(active, signal) {
       clearInterval(interval)
       clearTimeout(timeout)
       active.ready.removeEventListener('connected',onConnected)
+      active.ready.removeEventListener('replaced',onAbort)
       signal.removeEventListener('abort',onAbort)
       if (error) reject(error)
       else resolve()
@@ -47,6 +56,7 @@ function waitForGoogle(active, signal) {
     const timeout = setTimeout(() => finish(Error('sign-in')),120000)
     if (signal.aborted) {onAbort();return}
     active.ready.addEventListener('connected',onConnected,{once:true})
+    active.ready.addEventListener('replaced',onAbort,{once:true})
     signal.addEventListener('abort',onAbort,{once:true})
   })
 }
@@ -60,6 +70,7 @@ export async function consultGoogle(request, signal) {
     function finish(error,result) {
       pending.delete(id)
       clearTimeout(timeout)
+      active.ready.removeEventListener('replaced',onAbort)
       signal.removeEventListener('abort',onAbort)
       if (error) reject(Error(error))
       else resolve(result)
@@ -67,6 +78,7 @@ export async function consultGoogle(request, signal) {
     const onAbort = () => finish('cancelled')
     const timeout = setTimeout(() => finish('unavailable'),25000)
     pending.set(id,result => finish(result?.error,result))
+    active.ready.addEventListener('replaced',onAbort,{once:true})
     signal.addEventListener('abort',onAbort,{once:true})
     active.frame.postMessage({type:'japon-google-request',session:active.session,id,request},active.origin)
   })
@@ -76,7 +88,35 @@ export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
   if (error.message === 'sign-in') return 'Inicia sesión en la ventana de Google. Si la cerraste, vuelve a tocar el botón de consulta.'
+  if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
   return ''
+}
+
+export function googleAccountRow() {
+  return `<div class="google-account" data-google-account hidden>
+    <p class="small muted" data-google-identity aria-live="polite"></p>
+    <button class="btn" type="button">Conectar cuenta</button>
+  </div>`
+}
+
+export function mountGoogleAccount(panel,signal) {
+  const row = panel.querySelector('[data-google-account]')
+  const status = row.querySelector('[data-google-identity]')
+  const button = row.querySelector('button')
+  function refresh() {
+    const active = connection && !connection.popup.closed
+    status.textContent = active && connection.frame ?
+      connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : 'Cuenta de Google sin conectar'
+    button.textContent = active ? 'Cambiar cuenta' : 'Conectar cuenta'
+  }
+  button.addEventListener('click',() => {
+    try {openGoogle(Boolean(connection))}
+    catch (error) {status.textContent=googleError(error)}
+  },{signal})
+  accounts.addEventListener('change',refresh,{signal})
+  window.addEventListener('focus',refresh,{signal})
+  refresh()
+  return row
 }
 
 export function connectionButtons() {

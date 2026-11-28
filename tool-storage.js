@@ -39,3 +39,7 @@ export async function readPackageFile(cache, record) {
   if (!data) throw new Error('Faltan archivos en la descarga')
   return data
 }
+
+export async function deletePackage(cache, files) {
+  await Promise.all(files.map(file => cache.delete(packageUrl(file))))
+}

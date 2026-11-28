@@ -46,6 +46,7 @@ const dayLabel = day => day.date ? dateLabel(day.date) : day.label
 const currentDay = day => day?.date === japanDate()
 const mapHref = (map, anchor) => '#plano/' + map.id + (anchor ? '/' + anchor : '')
 const placesOf = day => day.places.map(id => byPlace.get(id))
+const placeCategories = place => [place.category,...(place.otherCategories ?? [])]
 const statusOf = place => state.marks[place.id] ?? 'pending'
 const favorite = place => state.favorites.includes(place.id)
 const btn = (label, href, style = '') => `<a class="btn ${style}" href="${safe(href)}">${safe(label)}</a>`
@@ -210,7 +211,7 @@ function mapPage(id) {
       <div class="filters" role="search" aria-label="Buscar lugares">
         <label>Nombre<input id="f-query" type="search" placeholder="Asakusa, Nintendo…" value="${safe(filters.query)}"></label>
         <label>Día<select id="f-day">${options([['','Todos los días'],...dayOptions.map(day => [day.id,dayLabel(day)+' · '+day.title])],filters.day)}</select></label>
-        <label>Categoría<select id="f-category">${options([['','Todas'],...[...new Set(trip.places.map(place => place.category))].sort().map(value => [value,value])],filters.category)}</select></label>
+        <label>Categoría<select id="f-category">${options([['','Todas'],...[...new Set(trip.places.filter(place => !city || place.dest === city.id).flatMap(placeCategories))].sort((a,b) => a.localeCompare(b,'es')).map(value => [value,value])],filters.category)}</select></label>
         <label>Estado<select id="f-status">${options([['','Todos'],...Object.entries(statusText),['favorite','Favoritos']],filters.status)}</select></label>
       </div>
       <p id="results-count" class="muted small" role="status"></p>
@@ -227,7 +228,7 @@ function renderPlaces() {
     const day = byDay.get(place.day)
     const matchesStatus = filters.status === 'favorite' ? favorite(place) : !filters.status || statusOf(place) === filters.status
     return cities.includes(place.dest) && (!filters.day || place.day === filters.day) &&
-      (!filters.category || place.category === filters.category) && matchesStatus &&
+      (!filters.category || placeCategories(place).includes(filters.category)) && matchesStatus &&
       (!term || keyFor([place.title,place.description,day?.title,byCity.get(place.dest).name].join(' ')).includes(term))
   })
   document.querySelector('#results-count').textContent = `${items.length} ${items.length === 1 ? 'lugar' : 'lugares'}`
@@ -264,10 +265,11 @@ function openPlace(place, restore) {
   const photos = place.photos ?? []
   const section = [byCity.get(place.dest).name,day ? dayLabel(day) : place.when,place.category].filter(Boolean).join(' · ')
   dialog.innerHTML = `<div class="dialog-head">
-    <div><p class="kicker">${safe(section)}</p><h2 id="ficha-titulo">${safe(place.title)}</h2></div>
+    <div><p class="kicker">${safe(section)}</p><h2 id="ficha-titulo">${tag(place.icon)} ${safe(place.title)}</h2></div>
     <form method="dialog"><button class="btn close" aria-label="Cerrar ficha" autofocus>×</button></form>
     </div><div class="dialog-body">
       ${place.optional ? '<p class="small muted">Alternativa del itinerario</p>' : ''}
+      ${place.otherCategories?.length ? `<p class="small muted">${safe(place.otherCategories.join(' · '))}</p>` : ''}
       ${photos.length ? `<div class="place-photos" aria-label="Fotos del lugar">${photos.map(photo => `<figure>
         <a href="${safe(photo.file)}" target="_blank" rel="noopener"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></a>
         <figcaption>${safe(photo.caption)}</figcaption>
@@ -336,7 +338,7 @@ const setting = (id, title, content) => `<details class="drawer setting" name="a
 
 function preparePage() {
   return `<div class="wrap tools-page">
-    ${pageHead('Japón 2027','Preparar','Configura la guía en cada teléfono antes del viaje.')}
+    ${pageHead('Japón 2027','Ajustes','Configura la guía en cada teléfono antes del viaje.')}
     <div class="settings-list">
       ${setting('sin-conexion','Guía sin conexión',`
         <p id="offline-status" class="small" role="status"></p>
@@ -347,7 +349,7 @@ function preparePage() {
       ${setting('instalar','Instalar en el celular',`<ol>
         <li><b>iPhone.</b> Abre el enlace en Safari y toca <b>Compartir → Agregar a inicio</b>. Activa <b>Abrir como app web</b> si aparece.</li>
         <li><b>Android.</b> En Chrome, toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
-        <li>Abre la guía desde el ícono y descárgala desde <b>Preparar → Guía sin conexión</b>.</li>
+        <li>Abre la guía desde el ícono y descárgala desde <b>Ajustes → Guía sin conexión</b>.</li>
       </ol><div><button ${installPrompt ? '' : 'hidden'} class="btn" type="button" data-action="install">Instalar guía</button></div>`)}
       ${setting('mapas-offline','Descargar mapas de calles',`
         <p>En la guía puedes guardar solo las zonas del viaje que necesites.</p>
@@ -435,7 +437,7 @@ function render(fromNavigation = false) {
 function updateOffline() {
   const ready = offline.total > 0 && offline.count === offline.total && offline.available
   chip.dataset.ready = String(ready)
-  chip.innerHTML = `<span aria-hidden="true"></span> ${ready ? 'Lista sin señal' : 'Descarga offline'}`
+  chip.setAttribute('aria-label',ready ? 'Offline, guía guardada' : 'Offline, descarga de la guía')
   const status = document.querySelector('#offline-status')
   if (!status) return
   status.textContent = offline.message || (ready ? 'Lista sin conexión. Puedes probarla en modo avión.' :

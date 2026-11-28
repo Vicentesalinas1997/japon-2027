@@ -16,10 +16,17 @@
 .tool-mode { display:flex; flex-wrap:wrap; gap:.3rem; padding:.23rem; justify-self:start; align-items:center; border:1px solid var(--line); border-radius:999px; background:var(--wash); }
 .tool-mode .btn { min-width:5.8rem; justify-content:center; border-color:transparent; background:transparent; }
 .tool-mode .btn[aria-pressed="true"] { background:var(--paper); border-color:var(--accent); color:var(--accent); }
+.google-account { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:.55rem; }
+.google-account p { overflow-wrap:anywhere; }
+.google-account .btn { min-height:40px; font-size:.82rem; }
 .street-local-panel,.street-online-panel,.street-online-panel form { display:grid; gap:.7rem; }
 .street-online-panel form { grid-template-columns:minmax(0,1fr) auto; align-items:end; }
-.street-online-panel #street-google-status:empty { display:none; }
-.street-online-preview { width:100%; max-width:640px; border:1px solid var(--line); border-radius:8px; }
+.google-map-shell { display:grid; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--wash); }
+.google-map-toolbar { display:flex; justify-content:flex-end; padding:.38rem .5rem; }
+.google-map-shell iframe { display:block; border:0; width:100%; height:clamp(320px,62dvh,660px); background:#dfe9e5; }
+.google-map-shell.is-fullscreen { position:fixed; z-index:9; inset:0; grid-template-rows:auto minmax(0,1fr); border:0; border-radius:0; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
+.google-map-shell.is-fullscreen iframe { height:100%; }
+body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
 .street-card { display:grid; gap:.75rem; }
 .street-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem; }
 .street-controls .field { flex:1; min-width:170px; }
@@ -61,7 +68,6 @@
 #pocket-preview-title { min-width:0; overflow-wrap:anywhere; }
 #pocket-status:empty { display:none; }
 @media(max-width:650px) {
-  .mobile-nav { grid-template-columns:repeat(5,1fr); }
   .home-tools-grid { gap:.4rem; }
   .home-tool { flex-direction:column; padding:.75rem .5rem; }
   .home-tool h3 { font-size:.88rem; }
