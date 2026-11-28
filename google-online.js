@@ -29,7 +29,6 @@ function openGoogle(choose = false) {
   }
   const chooser = new URL('https://accounts.google.com/AccountChooser')
   chooser.searchParams.set('continue',url.href)
-  if (choose && email) chooser.searchParams.set('login_hint',email)
   const popup = window.open(choose ? chooser.href : url.href,'japon-google','popup,width=450,height=640')
   if (!popup) throw Error('popup')
   connection?.ready.dispatchEvent(new Event('replaced'))
