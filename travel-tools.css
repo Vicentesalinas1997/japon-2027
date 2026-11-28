@@ -45,12 +45,10 @@
 .google-account .btn { min-height:40px; font-size:.82rem; }
 .street-local-panel,.street-online-panel,.street-online-panel form { display:grid; gap:.7rem; }
 .street-online-panel form { grid-template-columns:minmax(0,1fr) auto; align-items:end; }
-.google-map-shell { display:grid; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--wash); }
+.route-map-shell { display:grid; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--wash); }
 .google-map-toolbar { display:flex; justify-content:flex-end; padding:.38rem .5rem; }
-.google-map-shell iframe { display:block; border:0; width:100%; height:clamp(320px,62dvh,660px); background:#dfe9e5; }
-.google-map-shell.is-fullscreen { position:fixed; z-index:9; inset:0; grid-template-rows:auto minmax(0,1fr); border:0; border-radius:0; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
-.google-map-shell.is-fullscreen iframe { height:100%; }
-body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
+.route-map-shell.is-fullscreen { position:fixed; z-index:9; inset:0; grid-template-rows:auto minmax(0,1fr) auto; border:0; border-radius:0; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
+body:has(.route-map-shell.is-fullscreen) { overflow:hidden; }
 .street-card { display:grid; gap:.75rem; }
 .street-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem; }
 .street-controls .field { flex:1; min-width:170px; }
@@ -81,8 +79,13 @@ body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
 .route-result ol { margin:.45rem 0 0; padding-left:1.3rem; }
 .route-result li { margin:.24rem 0; }
 .route-credit { margin-top:0 !important; }
-.route-online-stage { min-height:320px; height:min(55dvh,560px); border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#dfe9e5; }
+.route-online-stage { min-height:330px; height:min(62dvh,600px); overflow:hidden; background:#dfe9e5; position:relative; }
 #route-online-stage[hidden] { display:none; }
+.route-map-shell.is-fullscreen .route-online-stage { min-height:0; height:100%; }
+.street-place-results:empty { display:none; }
+.street-place-results p { margin:.25rem 0; }
+.place-search-options { display:grid; gap:.35rem; max-height:220px; overflow:auto; }
+.place-search-options .btn { min-height:42px; text-align:left; }
 .calculator-keys { display:flex; gap:.35rem; flex-wrap:wrap; }
 .calculator-keys .btn { min-width:40px; padding:.36rem .53rem; }
 .calc-result-yen { margin:.05rem 0; }
@@ -118,7 +121,7 @@ body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
   .flight-ref-grid { grid-template-columns:minmax(0,1fr); }
   .street-card { padding:.7rem; }
   .street-stage { min-height:280px; height:52dvh; }
-  .route-online-stage { min-height:280px; height:48dvh; }
+  .route-online-stage { min-height:280px; height:56dvh; }
   .street-controls .field { min-width:100%; }
   .street-controls .btn { width:auto; flex:1; }
   .street-online-panel form { grid-template-columns:minmax(0,1fr); }

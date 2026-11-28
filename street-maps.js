@@ -1,5 +1,5 @@
 import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
-import { connectionButtons, connectionMode, googleAccountRow, mountGoogleAccount } from './google-online.js'
+import { connectionButtons, connectionMode } from './google-online.js'
 
 let mapProtocol
 const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#547130']
@@ -7,24 +7,21 @@ const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#54
 export function renderStreetMap() {
   return `<div class="wrap tools-page street-page"><header class="page-head">
     <p class="kicker">Calles y lugares del itinerario</p><h1>Mapa de calles</h1>
-    <p class="muted">Consulta Google Maps o guarda las calles de una zona para usarlas sin señal.</p>
+    <p class="muted">Busca lugares y calcula rutas en un solo mapa, o descarga las calles para usarlas sin señal.</p>
   </header><section class="card street-card">
     ${connectionButtons()}
     <label class="field">Zona del viaje<select id="street-region" disabled></select></label>
     <div class="street-online-panel" id="street-online-panel" hidden>
-      ${googleAccountRow()}
-      <form id="street-google-form" action="https://www.google.com/maps/search/" method="get" target="_blank" rel="noopener noreferrer">
-        <input type="hidden" name="api" value="1">
-        <label class="field">Buscar en Google Maps<input type="search" name="query" id="street-google-query" maxlength="180" placeholder="Ej. estación de Tokio o una dirección" required></label>
-        <button class="btn primary-button" type="submit">Buscar</button>
+      <form id="street-place-form">
+        <label class="field">Buscar lugar o dirección<input type="search" id="street-place-query" maxlength="180" placeholder="Ej. cafetería, museo o estación" required></label>
+        <button class="btn primary-button" type="submit">Buscar en el mapa</button>
       </form>
-      <div class="google-map-shell" id="street-google-shell" hidden>
-        <div class="google-map-toolbar"><button class="btn" id="street-google-full" type="button" aria-pressed="false">Pantalla completa</button></div>
-        <iframe id="street-google-map" title="Mapa interactivo de Google" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="actions">
-        <button class="btn" id="street-show-google" type="button" hidden>Volver a la zona</button>
-        <a class="btn" id="street-google" href="https://www.google.com/maps/search/?api=1&amp;query=Jap%C3%B3n" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+      <p class="small muted">La búsqueda manual consulta OpenStreetMap. Elige un resultado para guardarlo como punto y agregarlo a las rutas.</p>
+      <div id="street-place-results" class="street-place-results small" role="status" aria-live="polite"></div>
+      <div class="route-map-shell" id="route-map-shell">
+        <div class="google-map-toolbar"><button class="btn" id="street-map-full" type="button" aria-pressed="false">Pantalla completa</button></div>
+        <div class="route-online-stage" id="route-online-stage" aria-label="Mapa online interactivo"></div>
+        <p class="small muted street-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> · Lugares: Nominatim · Rutas: FOSSGIS</p>
       </div>
     </div>
     <div class="street-local-panel" id="street-local-panel" hidden>
@@ -43,9 +40,9 @@ export function renderStreetMap() {
       <div class="street-list" id="street-list"></div>
       <details class="drawer personal-point">
         <summary>Agregar un punto de interés</summary>
-        <p class="small muted">Busca el lugar en Google Maps, copia su nombre o dirección aquí y guárdalo. En el mapa offline puedes marcarlo para que aparezca como pin.</p>
+        <p class="small muted">Busca arriba en el mismo mapa para encontrar un lugar y guardarlo como pin. En Local también puedes marcarlo manualmente.</p>
         <label class="field">Nombre del lugar<input id="poi-title" maxlength="100" placeholder="Ej. cafetería o mirador"></label>
-        <label class="field">Búsqueda/dirección de Google Maps<input id="poi-query" maxlength="180" placeholder="Nombre exacto o dirección"></label>
+        <label class="field">Búsqueda o dirección<input id="poi-query" maxlength="180" placeholder="Nombre exacto o dirección"></label>
         <div class="actions"><button class="btn" id="poi-save" type="button">Guardar punto</button>
           <button class="btn" id="poi-place" type="button" hidden>Marcar en mapa offline</button>
           <button class="btn" id="poi-confirm" type="button" hidden>Guardar pin en esta zona</button>
@@ -60,9 +57,8 @@ export function renderStreetMap() {
           <label class="field">Cómo viajar<select id="route-mode"><option value="foot">A pie</option><option value="bike">En bicicleta</option><option value="car">En auto</option></select></label>
         </div>
         <button class="btn primary-button" id="route-open" type="button">Calcular y ver en este mapa</button>
-        <div class="route-online-stage" id="route-online-stage" aria-label="Mapa online con la ruta calculada" hidden></div>
         <div id="route-result" class="route-result small" role="status" aria-live="polite"><p id="route-message" class="muted">Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.</p><details id="route-instructions" hidden></details></div>
-        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. En Online se dibujan aquí mismo; en Local se muestran sobre el mapa descargado. No hay rutas de tren ni datos de tráfico. FOSSGIS recibe las ubicaciones y las guarda en registros del servidor.</p>
+        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse y se dibujan en el mapa de arriba. No hay rutas de tren ni datos de tráfico. Las búsquedas envían el texto a Nominatim; el servidor FOSSGIS recibe y guarda las ubicaciones consultadas en sus registros.</p>
         <p class="small muted route-credit">Rutas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar un error del mapa</a></p>
       </div>
     </section>
@@ -115,16 +111,15 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   const $ = id => panel.querySelector('#'+id)
   const select=$('street-region'), download=$('street-download'), locate=$('street-locate'), remove=$('street-delete')
   const stage=$('street-stage'), status=$('street-status'), progress=$('street-progress'), search=$('street-search')
-  const googleForm=$('street-google-form'), googleQuery=$('street-google-query')
-  const googleLink=$('street-google'), googleMap=$('street-google-map'), googleShell=$('street-google-shell'), googleFull=$('street-google-full')
+  const placeForm=$('street-place-form'), placeQuery=$('street-place-query'), placeResults=$('street-place-results')
+  const routeStage=$('route-online-stage'), routeShell=$('route-map-shell'), mapFull=$('street-map-full')
   const poiTitle=$('poi-title'), poiQuery=$('poi-query'), poiStatus=$('poi-status'), poiSave=$('poi-save'), poiPlace=$('poi-place'), poiConfirm=$('poi-confirm')
   const routeFrom=$('route-from'), routeTo=$('route-to'), routeMode=$('route-mode'), routeOpen=$('route-open')
   const controller=new AbortController()
-  mountGoogleAccount(panel,controller.signal).hidden = false
   const dayNumber=new Map(trip.days.map((d,i)=>[d.id,i]))
-  let regions, cache, map, routeMap, mode, markers = [], myLocation, mapReady, routeMapReady=false, activePlace, busy=false, viewToken=0
+  let regions, cache, map, routeMap, mode, markers = [], routeMarkers=[], myLocation, mapReady, routeMapReady=false, activePlace, busy=false, viewToken=0
   let customPoints=loadCustomPoints(), editingPointId='', placingPoint=false, selectedPointCoords
-  let activeRoute, routeBusy=false, lastRouteRequest=0
+  let activeRoute, routeBusy=false, lastRouteRequest=0, lastPlaceSearch=0, placeBusy=false
   const current=()=>regions?.find(r=>r.id===select.value)
   const spots=()=>trip.places.filter(p=>p.coords && p.streetRegion===current()?.id)
   const customSpots=()=>customPoints.filter(p=>p.region===current()?.id)
@@ -167,11 +162,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     activePlace=point
     updateRouteOptions(point.id)
     if (mode==='online') {
-      const query=pointQuery(point)
-      openGoogleMap({query})
-      embedGoogleMap({q:query,z:'15'})
-      googleShell.hidden=false
-      $('street-show-google').hidden=false
+      showOnlineSpot(point)
       return
     }
     if (!point.coords || !map || !mapReady) {
@@ -187,10 +178,10 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     const popup=document.createElement('div')
     const title=document.createElement('strong')
     title.textContent=point.title
-    const link=document.createElement('a')
-    link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(pointQuery(point))
-    link.target='_blank';link.rel='noopener noreferrer';link.className='small';link.textContent='Buscar en Google Maps'
-    popup.append(title,document.createElement('br'),link)
+    const use=document.createElement('button')
+    use.type='button';use.className='btn';use.textContent='Usar para una ruta'
+    use.addEventListener('click',()=>updateRouteOptions(point.id))
+    popup.append(title,use)
     openPopup=new maplibregl.Popup({offset:22}).setLngLat([point.coords[1],point.coords[0]]).setDOMContent(popup).addTo(map)
   }
   function renderList() {
@@ -223,23 +214,96 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       return new maplibregl.Marker({element:icon,anchor:'center'}).setLngLat([place.coords[1],place.coords[0]]).addTo(map)
     })
   }
+  function addOnlineMarkers() {
+    for(const marker of routeMarkers) marker.remove()
+    routeMarkers=[]
+    if(!routeMap || !routeMapReady) return
+    routeMarkers=allSpots().filter(place=>place.coords).map(place=>{
+      const icon=document.createElement('button')
+      icon.type='button';icon.className='street-pin online-street-pin'
+      icon.textContent=place.custom?'＋':place.icon||'•'
+      icon.setAttribute('aria-label',place.title);icon.title=place.title
+      icon.style.setProperty('--pin-color',colors[(dayNumber.get(place.day)||0)%colors.length])
+      icon.addEventListener('click',event=>{event.stopPropagation();showOnlineSpot(place)})
+      return new maplibregl.Marker({element:icon,anchor:'center'}).setLngLat([place.coords[1],place.coords[0]]).addTo(routeMap)
+    })
+  }
   function showOnlineSpot(place) {
     activePlace=place
     updateRouteOptions(place.id)
-    const query=place.coords ? `${place.coords[0]},${place.coords[1]}` : pointQuery(place)
-    openGoogleMap({query})
-    embedGoogleMap({q:query,z:'15'})
-    googleShell.hidden=false
-    $('street-show-google').hidden=false
+    if(!place.coords) return
+    showOnlineRouteMap()
+    if(!routeMapReady) return
+    openPopup?.remove()
+    routeMap.easeTo({center:[place.coords[1],place.coords[0]],zoom:Math.max(routeMap.getZoom(),15)})
+    const content=document.createElement('div')
+    const title=document.createElement('strong');title.textContent=place.title
+    const use=document.createElement('button');use.type='button';use.className='btn';use.textContent='Usar como destino'
+    use.addEventListener('click',()=>updateRouteOptions(place.id))
+    content.append(title,use)
+    openPopup=new maplibregl.Popup({offset:22}).setLngLat([place.coords[1],place.coords[0]]).setDOMContent(content).addTo(routeMap)
+  }
+
+  function saveSearchResult(result) {
+    const title=(result.name || result.display_name.split(',')[0] || placeQuery.value.trim()).trim()
+    const id=`osm-${result.osm_type||'place'}-${result.osm_id||result.place_id}`
+    const previous=customPoints.find(point=>point.id===id)
+    const point={...(previous||{}),id,title,query:result.display_name,coords:[Number(result.lat),Number(result.lon)],region:current().id,custom:true}
+    customPoints=previous ? customPoints.map(item=>item.id===id?point:item) : [...customPoints,point]
+    storeCustomPoints(customPoints)
+    activePlace=point
+    editingPointId=point.id
+    poiTitle.value=point.title
+    poiQuery.value=point.query
+    poiStatus.textContent='Lugar guardado en este dispositivo y listo para usar en una ruta.'
+    renderList()
+    updateRouteOptions(point.id)
+    addOnlineMarkers()
+    routeMap?.easeTo({center:[point.coords[1],point.coords[0]],zoom:16})
+    placeResults.replaceChildren()
+    showOnlineSpot(point)
+  }
+
+  async function searchOnlinePlace(event) {
+    event.preventDefault()
+    const query=placeQuery.value.trim()
+    if(!query || placeBusy) return
+    const wait=Math.max(0,1100-(Date.now()-lastPlaceSearch))
+    if(wait) await new Promise(resolve=>setTimeout(resolve,wait))
+    lastPlaceSearch=Date.now()
+    placeBusy=true
+    const button=placeForm.querySelector('button[type="submit"]')
+    button.disabled=true
+    placeResults.textContent='Buscando en OpenStreetMap…'
+    try {
+      const region=current(), [west,south,east,north]=region.bounds
+      const url=new URL('https://nominatim.openstreetmap.org/search')
+      url.search=new URLSearchParams({format:'jsonv2',limit:'6',countrycodes:'jp','accept-language':'es',q:query,viewbox:`${west},${north},${east},${south}`,bounded:'1'})
+      const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}})
+      if(!response.ok) throw Error('search')
+      const results=await response.json()
+      placeResults.replaceChildren()
+      if(!results.length) {placeResults.textContent='No encontré coincidencias en esta zona. Prueba con otro nombre o cambia de zona.';return}
+      const hint=document.createElement('p');hint.textContent='Toca el resultado correcto para agregarlo al mapa y a la lista de rutas.'
+      const list=document.createElement('div');list.className='place-search-options'
+      for(const result of results) {
+        const choice=document.createElement('button');choice.type='button';choice.className='btn'
+        choice.textContent=`${result.name || result.display_name.split(',')[0]} · ${result.display_name}`
+        choice.addEventListener('click',()=>saveSearchResult(result))
+        list.append(choice)
+      }
+      placeResults.append(hint,list)
+    } catch {
+      if(!controller.signal.aborted) placeResults.textContent='No se pudo buscar ahora. Revisa la conexión e inténtalo más tarde.'
+    } finally {
+      placeBusy=false
+      button.disabled=false
+    }
   }
 
   function routePoint(value) {
     if (value==='@current') return null
     return allSpots().find(point=>point.id===value)
-  }
-  function routeAddress(point) {
-    if (!point) return ''
-    return point.query?.trim() || (point.coords ? `${point.coords[0]},${point.coords[1]}` : `${point.title}, Japón`)
   }
   function routeStatus(message) {
     $('route-message').textContent=message
@@ -254,7 +318,8 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     stage.hidden=false
     if(!globalThis.maplibregl?.Map) {routeStatus('Este navegador no pudo abrir el mapa online. La distancia y las instrucciones siguen disponibles.');return}
     if(routeMap) {
-      if(routeMapReady) drawRouteOn(routeMap,false)
+      routeMap.resize()
+      if(routeMapReady) {addOnlineMarkers();if(activeRoute)drawRouteOn(routeMap,false)}
       return
     }
     const b=current()?.bounds || [139.535,35.6,139.924,35.771]
@@ -267,7 +332,13 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     routeMap.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right')
     routeMap.on('load',()=>{
       routeMapReady=true
+      addOnlineMarkers()
+      if(activePlace?.coords) routeMap.easeTo({center:[activePlace.coords[1],activePlace.coords[0]],zoom:15})
       if(activeRoute) drawRouteOn(routeMap,false)
+      else if(current()) {
+        const [west,south,east,north]=current().bounds
+        routeMap.fitBounds([[west,south],[east,north]],{padding:32,maxZoom:13,duration:400})
+      }
     })
     routeMap.on('error',()=>{if(!routeMapReady)routeStatus('No se pudo cargar el mapa online. Revisa la conexión; la ruta calculada sigue disponible.')})
   }
@@ -359,9 +430,13 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       const instructions=$('route-instructions')
       instructions.replaceChildren(...details.childNodes)
       instructions.hidden=false
-      $('route-online-stage').hidden=true
       if(mode==='local' && mapReady) drawRoute()
-      else {showOnlineRouteMap();routeStatus(activeRoute.summary+'. Abriendo el mapa online…')}
+      else if(mode==='online') {
+        showOnlineRouteMap()
+        if(routeMapReady) drawRouteOn(routeMap,false)
+        else routeStatus(activeRoute.summary+' · Cargando el mapa y el recorrido…')
+      }
+      else routeStatus(activeRoute.summary+'. Abre Online para ver el trazado o descarga la zona para verlo sin señal.')
     } catch(error) {
       if(!controller.signal.aborted) routeStatus(error.message==='location' ? 'No pude obtener tu ubicación.' : 'No se pudo calcular ahora. Revisa la conexión e inténtalo más tarde.')
     } finally {
@@ -374,7 +449,6 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     activeRoute=undefined
     clearRouteOverlay(mapReady ? map : null)
     clearRouteOverlay(routeMapReady ? routeMap : null)
-    $('route-online-stage').hidden=true
     routeOpen.disabled=false
     $('route-instructions').hidden=true
     routeStatus('Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.')
@@ -389,46 +463,27 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     routeTo.value=points.some(p=>p.id===choice)?choice:(points[0]?.id||'')
     updateRouteLink()
   }
-  function openGoogleMap(params) {
-    const isSearch = Boolean(params.query)
-    const url = new URL(isSearch ? 'https://www.google.com/maps/search/' : 'https://www.google.com/maps/@')
-    url.search = new URLSearchParams(isSearch ? {api:'1',...params} : {api:'1',map_action:'map',...params})
-    googleLink.href = url.href
-  }
-
-  function embedGoogleMap(params) {
-    const url = new URL('https://maps.google.com/maps')
-    url.search = new URLSearchParams({hl:'es',output:'embed',...params})
-    if (googleMap.src !== url.href) googleMap.src = url.href
-    googleShell.hidden = false
-  }
-
-  function showGoogleRegion(region) {
-    const [west,south,east,north] = region.bounds
-    const point = activePlace?.coords
-    if (activePlace && !point) {
-      const query=pointQuery(activePlace)
-      openGoogleMap({query})
-      embedGoogleMap({q:query,z:'15'})
-      $('street-show-google').hidden=false
-      return
+  function showOnlineRegion(region) {
+    routeStage.hidden=false
+    const [west,south,east,north]=region.bounds
+    showOnlineRouteMap()
+    if(routeMapReady) {
+      addOnlineMarkers()
+      if(activePlace?.coords) routeMap.easeTo({center:[activePlace.coords[1],activePlace.coords[0]],zoom:15})
+      else if(!activeRoute) routeMap.fitBounds([[west,south],[east,north]],{padding:32,maxZoom:13,duration:400})
     }
-    const [lat,lng] = point ?? [(south+north)/2,(west+east)/2]
-    const center = [lat,lng].map(coordinate=>coordinate.toFixed(5)).join(',')
-    openGoogleMap(point ? {query:center} : {center,zoom:'12'})
-    embedGoogleMap(point ? {q:center,z:'15'} : {ll:center,z:'12'})
-    $('street-show-google').hidden = true
   }
 
-  function fullscreenGoogle(expanded) {
-    googleShell.classList.toggle('is-fullscreen',expanded)
-    googleFull.setAttribute('aria-pressed',String(expanded))
-    googleFull.textContent = expanded ? 'Salir de pantalla completa' : 'Pantalla completa'
+  function fullscreenMap(expanded) {
+    routeShell.classList.toggle('is-fullscreen',expanded)
+    mapFull.setAttribute('aria-pressed',String(expanded))
+    mapFull.textContent=expanded?'Salir de pantalla completa':'Pantalla completa'
+    requestAnimationFrame(()=>routeMap?.resize())
   }
   async function showRegion() {
     const region = current()
     if(!region) return
-    if (mode === 'online') return showGoogleRegion(region)
+    if (mode === 'online') return showOnlineRegion(region)
     const turn=++viewToken
     stopMap()
     remove.hidden = true
@@ -517,33 +572,21 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       return
     }
     if (mode === 'local') {
-      fullscreenGoogle(false)
-      googleMap.removeAttribute('src')
-      googleShell.hidden = true
-    } else {viewToken++;stopMap();$('route-online-stage').hidden=!activeRoute;if(activeRoute&&routeMapReady)drawRouteOn(routeMap,false)}
+      fullscreenMap(false)
+      routeStage.hidden=true
+    } else {viewToken++;stopMap();routeStage.hidden=false;if(activeRoute&&routeMapReady)drawRouteOn(routeMap,false)}
     refreshRegion()
   },requestedId === 'local' ? 'local' : undefined)
-  googleForm.addEventListener('submit',event => {
-    event.preventDefault()
-    const query = googleQuery.value.trim()
-    if (!query) return
-    const place = query+', Japón'
-    openGoogleMap({query:place})
-    embedGoogleMap({q:place,z:'15'})
-    $('street-show-google').hidden = false
-  })
-  $('street-show-google').addEventListener('click',() => {
-    googleQuery.value = ''
-    if (current()) showGoogleRegion(current())
-  })
-  googleFull.addEventListener('click',() => fullscreenGoogle(googleFull.getAttribute('aria-pressed') !== 'true'))
+  placeForm.addEventListener('submit',searchOnlinePlace)
+  mapFull.addEventListener('click',() => fullscreenMap(mapFull.getAttribute('aria-pressed') !== 'true'))
   window.addEventListener('keydown',event => {
-    if (event.key === 'Escape' && googleShell.classList.contains('is-fullscreen')) fullscreenGoogle(false)
+    if (event.key === 'Escape' && routeShell.classList.contains('is-fullscreen')) fullscreenMap(false)
   },{signal:controller.signal})
   select.addEventListener('change',()=>{
     activePlace = undefined
     search.value=''
-    googleQuery.value=''
+    placeQuery.value=''
+    placeResults.replaceChildren()
     poiTitle.value=''
     poiQuery.value=''
     poiStatus.textContent=''
@@ -555,9 +598,9 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   for(const selectElement of [routeFrom,routeTo,routeMode]) selectElement.addEventListener('change',updateRouteLink)
   routeOpen.addEventListener('click',calculateRoute)
   poiSave.addEventListener('click',()=>{
-    const title=poiTitle.value.trim() || googleQuery.value.trim()
-    const query=poiQuery.value.trim() || googleQuery.value.trim()
-    if (!title || !current()) {poiStatus.textContent='Escribe el nombre del lugar o búscalo primero en Google Maps.';return}
+    const title=poiTitle.value.trim() || placeQuery.value.trim()
+    const query=poiQuery.value.trim() || placeQuery.value.trim()
+    if (!title || !current()) {poiStatus.textContent='Busca o escribe un nombre de lugar primero.';return}
     const existing=customPoints.find(point=>point.id===editingPointId)
     const point={...(existing||{}),id:editingPointId || crypto.randomUUID(),title,query,region:current().id,custom:true}
     customPoints=existing ? customPoints.map(p=>p.id===point.id?point:p) : [...customPoints,point]
@@ -673,5 +716,5 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       if(!controller.signal.aborted) status.textContent='No se pudo preparar el mapa de calles.'
     }
   })()
-  return ()=>{controller.abort();viewToken++;stopMap();routeMap?.remove();routeMap=undefined;routeMapReady=false}
+  return ()=>{controller.abort();viewToken++;stopMap();for(const marker of routeMarkers)marker.remove();routeMarkers=[];routeMap?.remove();routeMap=undefined;routeMapReady=false}
 }

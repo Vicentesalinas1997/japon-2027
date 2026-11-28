@@ -17,7 +17,9 @@ function openGoogle(choose = false) {
   // On iOS, Safari may report the opener as closed after focus returns to the
   // installed app even though the authenticated Apps Script frame is alive.
   // The frame handshake is the reliable signal for reusing that session.
-  if (!choose && connection?.frame && !connection.frame.closed) return connection
+  // A cross-origin WindowProxy can report `closed` incorrectly on iOS/PWA.
+  // Once the authenticated frame has answered its handshake, keep reusing it.
+  if (!choose && connection?.frame) return connection
   if (!choose && connection && !connection.popup.closed) {
     if (!connection.frame) connection.popup.focus()
     return connection
@@ -44,7 +46,7 @@ function openGoogle(choose = false) {
 window.addEventListener('message',event => {
   const {data,source,origin} = event
   if (!connection || !data || data.session !== connection.session) return
-  if (source?.top !== connection.popup || !/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$/.test(origin)) return
+  if (!source || !/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$/.test(origin)) return
   if (data.type === 'japon-google-ready') {
     connection.frame = source
     connection.origin = origin
@@ -58,7 +60,7 @@ window.addEventListener('message',event => {
 })
 
 function waitForGoogle(active, signal) {
-  if (active.frame && !active.frame.closed) return Promise.resolve()
+  if (active.frame) return Promise.resolve()
   return new Promise((resolve,reject) => {
     function finish(error) {
       clearInterval(interval)
@@ -83,7 +85,7 @@ function waitForGoogle(active, signal) {
 }
 
 export async function consultGoogle(request, signal) {
-  const hasLiveFrame = connection?.frame && !connection.frame.closed
+  const hasLiveFrame = Boolean(connection?.frame)
   const hasPendingLogin = connection && !connection.popup.closed && !connection.frame
   // Reuse an authenticated frame for every request in this app session. If
   // iOS discarded the page context, resume once with the stored account hint.
@@ -133,7 +135,7 @@ export function mountGoogleAccount(panel,signal) {
   const status = row.querySelector('[data-google-identity]')
   const button = row.querySelector('button')
   function refresh() {
-    const active = connection && (connection.frame ? !connection.frame.closed : !connection.popup.closed)
+    const active = connection && (connection.frame || !connection.popup.closed)
     const saved = rememberedAccount()
     status.textContent = active && connection.frame ?
       connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : saved ? `Cuenta guardada en este dispositivo: ${saved}` : 'Cuenta de Google sin conectar'
