@@ -351,11 +351,11 @@ function preparePage() {
       </ol><div><button ${installPrompt ? '' : 'hidden'} class="btn" type="button" data-action="install">Instalar guía</button></div>`)}
       ${setting('mapas-offline','Descargar mapas de calles',`
         <p>En la guía puedes guardar solo las zonas del viaje que necesites.</p>
-        <div class="actions">${btn('Abrir mapa de calles','#mapa-calles','primary-button')}
+        <div class="actions">${btn('Abrir mapa de calles','#mapa-calles/local','primary-button')}
         ${out('Instrucciones para Google Maps','https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=es')}</div>`)}
       ${setting('idiomas','Idiomas y voz',`
         <p>Descarga español → japonés, japonés → español o ambos. La lectura usa una voz local del teléfono.</p>
-        <div class="actions">${btn('Abrir traductor','#traducir','primary-button')}
+        <div class="actions">${btn('Abrir traductor','#traducir/local','primary-button')}
         ${out('Descargar idiomas en Google Traductor','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
         ${out('Traducir en iPhone','https://support.apple.com/es-cl/guide/iphone/-iphd74cb450f/ios')}</div>`)}
       ${setting('tipo-cambio','Tipo de cambio',`${rateField()}
@@ -403,7 +403,7 @@ function render(fromNavigation = false) {
     traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,creditos:creditsPage,'a-mano':renderPocket}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
   if (section === 'mapa-calles') cleanPage = mountStreetMap(root,trip,id,openPlace)
-  if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases)
+  if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases,id === 'local' ? 'local' : undefined)
   if (section === 'a-mano') cleanPage = mountPocket(root,id,anchor,trip.days,dayLabel)
   const dayTickets = root.querySelector('[data-day-tickets]')
   if (dayTickets) showDayTickets(dayTickets,dayTickets.dataset.dayTickets)

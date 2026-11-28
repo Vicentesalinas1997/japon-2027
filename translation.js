@@ -1,4 +1,5 @@
 import { megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
+import { connectionButtons, connectionMode, consultGoogle, googleError } from './google-online.js'
 
 const languageNames = {es:'español', ja:'japonés'}
 const routes = {es:['es-en','en-ja'], ja:['ja-en','en-es']}
@@ -62,19 +63,20 @@ function translationWorker() {
 export function renderTranslation(phraseCount) {
   return `<div class="wrap tools-page"><header class="page-head">
     <p class="kicker">Español y japonés</p><h1>Traductor</h1>
-    <p class="muted">Traduce en tu teléfono o abre Google Traductor con conexión.</p>
+    <p class="muted">Español y japonés, con y sin señal.</p>
   </header>
   <section class="card translate-card">
+    ${connectionButtons()}
     <label class="field">Idioma de entrada<select id="translate-language">
       <option value="es">Español → japonés</option><option value="ja">Japonés → español</option>
     </select></label>
     <p class="small muted" id="translate-status" role="status">Comprobando los archivos de traducción…</p>
     <progress id="translate-progress" aria-label="Descarga de idiomas" hidden></progress>
-    <div><button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button></div>
+    <div id="translate-download-row" hidden><button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button></div>
     <form id="translate-form">
       <label class="field">Texto a traducir<textarea id="translate-input" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea></label>
       <div class="actions"><button class="btn primary-button" id="translate-submit" type="submit" disabled>Traducir</button>
-        <a class="btn" id="translate-online" href="https://translate.google.com/?sl=es&amp;tl=ja&amp;op=translate" target="_blank" rel="noopener noreferrer">Google Traductor ↗</a></div>
+        <a class="btn" id="translate-online" href="https://translate.google.com/?sl=es&amp;tl=ja&amp;op=translate" target="_blank" rel="noopener noreferrer">Abrir en Google Traductor ↗</a></div>
     </form>
     <div class="translation-result" id="translation-result" hidden>
       <p class="kicker">Traducción</p><output id="translate-output" aria-live="polite"></output>
@@ -88,13 +90,14 @@ export function renderTranslation(phraseCount) {
   </div></details></div>`
 }
 
-export function mountTranslation(panel, phrases) {
+export function mountTranslation(panel, phrases, initialMode) {
   const $ = id => panel.querySelector('#'+id)
   const state = $('translate-status'), meter = $('translate-progress'), input = $('translate-input')
   const lang = $('translate-language'), download = $('translate-download'), submit = $('translate-submit')
   const output = $('translate-output'), result = $('translation-result')
   const controller = new AbortController()
-  let cache, catalog, currentWorker, loadedDirection, busy = false, installed = false
+  let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
+  let localNotice = 'Comprobando los idiomas guardados…'
   const direction = () => lang.value
   const models = () => routes[direction()].map(pair => catalog.models[pair])
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
@@ -109,10 +112,28 @@ export function mountTranslation(panel, phrases) {
   input.addEventListener('input',updateGoogleLink)
 
   function updateButtons() {
-    download.disabled = !catalog || busy || installed
+    download.disabled = !catalog || busy || installed || !navigator.onLine
     submit.disabled = busy
     lang.disabled = busy
   }
+
+  function localStatus(message) {
+    localNotice = message
+    if (mode === 'local') state.textContent = message
+  }
+
+  connectionMode(panel,'traductor',controller.signal,next => {
+    if (mode !== next) {
+      onlineRequest?.abort()
+      result.hidden = true
+    }
+    mode = next
+    const local = mode === 'local'
+    $('translate-download-row').hidden = !local
+    $('translate-online').hidden = local
+    state.textContent = local ? localNotice : 'Al traducir se envía el texto a Google. La primera vez se abre el inicio de sesión.'
+    updateButtons()
+  },initialMode)
 
   async function refresh() {
     if (!catalog || controller.signal.aborted) return
@@ -122,7 +143,7 @@ export function mountTranslation(panel, phrases) {
     if (observed !== direction() || controller.signal.aborted) return
     installed = saved === bytes
     download.textContent = installed ? 'Idiomas guardados' : `Descargar este sentido · ${megabytes(bytes)}`
-    state.textContent = installed ? 'Listo para traducir sin señal.' : 'Descarga los idiomas de este sentido antes de viajar. Las frases guardadas ya funcionan.'
+    localStatus(installed ? 'Listo para traducir sin señal.' : 'Descarga los idiomas de este sentido con conexión. Las frases guardadas ya funcionan.')
     updateButtons()
   }
 
@@ -136,7 +157,7 @@ export function mountTranslation(panel, phrases) {
       await refresh()
     } catch {
       if (!controller.signal.aborted) {
-        state.textContent = 'No se pudo preparar la descarga. Las frases guardadas siguen disponibles.'
+        localStatus('No se pudo preparar la descarga. Las frases guardadas siguen disponibles.')
         updateButtons()
       }
     }
@@ -149,18 +170,18 @@ export function mountTranslation(panel, phrases) {
     meter.hidden = false
     meter.max = total()
     meter.value = 0
-    state.textContent = 'Descargando los idiomas…'
+    localStatus('Descargando los idiomas…')
     try {
       await savePackage(cache,files(),controller.signal,(loaded,size)=>{
         meter.value = loaded
-        state.textContent = `${megabytes(loaded)} de ${megabytes(size)} guardados.`
+        localStatus(`${megabytes(loaded)} de ${megabytes(size)} guardados.`)
       })
       busy = false
       await refresh()
     } catch (error) {
       if (!controller.signal.aborted) {
         busy = false
-        state.textContent = 'La descarga quedó incompleta. Vuelve a intentarlo con Wi-Fi y espacio disponible.'
+        localStatus('La descarga quedó incompleta. Vuelve a intentarlo con Wi-Fi y espacio disponible.')
         updateButtons()
       }
     } finally { meter.hidden = true }
@@ -174,18 +195,48 @@ export function mountTranslation(panel, phrases) {
     installed = false
     result.hidden = true
     input.placeholder = direction() === 'es' ? 'Ej. ¿Tiene una mesa para seis?' : '例：駅はどこですか？'
-    refresh().catch(()=>{ state.textContent = 'No se pudo comprobar la descarga.' })
+    refresh().catch(()=>localStatus('No se pudo comprobar la descarga.'))
   })
+
+  function showTranslation(text) {
+    output.textContent = text
+    output.lang = targetLang()
+    result.hidden = false
+    $('translate-voice').textContent = ''
+  }
+
+  async function translateOnline(text) {
+    const request = new AbortController()
+    onlineRequest = request
+    busy = true
+    updateButtons()
+    result.hidden = true
+    state.textContent = 'Consultando a Google… Inicia sesión si se abre la ventana de Google.'
+    try {
+      const reply = await consultGoogle({action:'translate',from:direction(),text},request.signal)
+      if (request.signal.aborted) return
+      if (typeof reply.text !== 'string' || !reply.text.trim()) throw Error('unavailable')
+      showTranslation(reply.text)
+      state.textContent = 'Traducción de Google.'
+    } catch (error) {
+      if (!request.signal.aborted) state.textContent = googleError(error) || 'Google no respondió. Prueba de nuevo, abre Google Traductor o cambia a Local.'
+    } finally {
+      onlineRequest = undefined
+      busy = false
+      updateButtons()
+    }
+  }
 
   $('translate-form').addEventListener('submit',async event=>{
     event.preventDefault()
     if (busy) return
     const text = input.value.trim()
     if (!text) return
+    if (mode === 'online') { await translateOnline(text); return }
     const source = direction() === 'es' ? 1 : 2
     const exact = phrases.find(phrase => comparable(phrase[source]) === comparable(text))
     if (!exact && !installed) {
-      state.textContent = 'Descarga este sentido para traducir texto libre. Puedes usar las frases guardadas mientras tanto.'
+      localStatus('Descarga este sentido para traducir texto libre. Puedes usar las frases guardadas mientras tanto.')
       return
     }
     busy = true
@@ -194,7 +245,7 @@ export function mountTranslation(panel, phrases) {
     try {
       let translated = exact?.[source === 1 ? 2 : 1]
       if (!translated) {
-        state.textContent = 'Traduciendo en este teléfono…'
+        localStatus('Traduciendo en este teléfono…')
         if (loadedDirection !== direction()) {
           currentWorker?.close()
           currentWorker = translationWorker()
@@ -211,16 +262,13 @@ export function mountTranslation(panel, phrases) {
         }
         ;[translated] = await currentWorker.call('translate',{route:routes[direction()],texts:[text],html:false})
       }
-      output.textContent = translated
-      output.lang = targetLang()
-      result.hidden = false
-      $('translate-voice').textContent = ''
-      state.textContent = installed ? 'Listo para traducir sin señal.' : 'Frase encontrada en las frases guardadas.'
+      if (mode === 'local') showTranslation(translated)
+      localStatus(installed ? 'Listo para traducir sin señal.' : 'Frase encontrada en las frases guardadas.')
     } catch (error) {
       currentWorker?.close()
       currentWorker = undefined
       loadedDirection = undefined
-      if (!controller.signal.aborted) state.textContent = 'El navegador no pudo traducir el texto. Prueba una frase más corta o usa las frases guardadas.'
+      if (!controller.signal.aborted) localStatus('El navegador no pudo traducir el texto. Prueba una frase más corta o usa las frases guardadas.')
     } finally {
       busy = false
       updateButtons()
@@ -228,7 +276,7 @@ export function mountTranslation(panel, phrases) {
   })
   $('translate-listen').addEventListener('click',()=>speakLocally(output.textContent,targetLang(),$('translate-voice')))
   init()
-  return () => {controller.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
+  return () => {controller.abort();onlineRequest?.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
 }
 
 function comparable(text) {

@@ -13,6 +13,13 @@
 .translation-result { background:var(--wash); border-radius:10px; display:grid; gap:.55rem; padding:.8rem; }
 .translation-result output { display:block; font-size:1.25rem; line-height:1.4; word-break:break-word; white-space:pre-wrap; }
 .tool-link-row { margin:.4rem 0 1.1rem; }
+.tool-mode { display:flex; flex-wrap:wrap; gap:.3rem; padding:.23rem; justify-self:start; align-items:center; border:1px solid var(--line); border-radius:999px; background:var(--wash); }
+.tool-mode .btn { min-width:5.8rem; justify-content:center; border-color:transparent; background:transparent; }
+.tool-mode .btn[aria-pressed="true"] { background:var(--paper); border-color:var(--accent); color:var(--accent); }
+.street-local-panel,.street-online-panel,.street-online-panel form { display:grid; gap:.7rem; }
+.street-online-panel form { grid-template-columns:minmax(0,1fr) auto; align-items:end; }
+.street-online-panel #street-google-status:empty { display:none; }
+.street-online-preview { width:100%; max-width:640px; border:1px solid var(--line); border-radius:8px; }
 .street-card { display:grid; gap:.75rem; }
 .street-controls { display:flex; align-items:end; flex-wrap:wrap; gap:.65rem; }
 .street-controls .field { flex:1; min-width:170px; }
@@ -63,4 +70,6 @@
   .street-stage { min-height:280px; height:52dvh; }
   .street-controls .field { min-width:100%; }
   .street-controls .btn { width:auto; flex:1; }
+  .street-online-panel form { grid-template-columns:minmax(0,1fr); }
+  .street-online-panel form .btn { justify-self:start; }
 }

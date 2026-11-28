@@ -1,4 +1,5 @@
 import { megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
+import { connectionButtons, connectionMode, consultGoogle, googleError } from './google-online.js'
 
 let mapProtocol
 const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#547130']
@@ -6,12 +7,25 @@ const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#54
 export function renderStreetMap() {
   return `<div class="wrap tools-page street-page"><header class="page-head">
     <p class="kicker">Calles y lugares del itinerario</p><h1>Mapa de calles</h1>
-    <p class="muted">Descarga la zona que quieras llevar. Toca un marcador para ver el lugar y su ficha.</p>
+    <p class="muted">Consulta Google Maps o guarda las calles de una zona para usarlas sin señal.</p>
   </header><section class="card street-card">
-    <div class="street-controls"><label class="field">Zona del viaje<select id="street-region" disabled></select></label>
+    ${connectionButtons()}
+    <label class="field">Zona del viaje<select id="street-region" disabled></select></label>
+    <div class="street-online-panel" id="street-online-panel" hidden>
+      <form id="street-google-form" action="https://www.google.com/maps/search/" method="get" target="_blank" rel="noopener noreferrer">
+        <input type="hidden" name="api" value="1">
+        <label class="field">Buscar en Google Maps<input type="search" name="query" id="street-google-query" maxlength="180" placeholder="Ej. estación de Tokio o una dirección" required></label>
+        <button class="btn primary-button" type="submit">Buscar</button>
+      </form>
+      <p class="small muted" id="street-google-status" role="status"></p>
+      <img class="street-online-preview" id="street-google-preview" alt="Vista previa de Google Maps" hidden>
+      <div class="actions"><button class="btn" id="street-show-google" type="button">Ver mapa de la zona</button>
+        <a class="btn" id="street-google" href="https://www.google.com/maps/search/?api=1&amp;query=Jap%C3%B3n" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a></div>
+    </div>
+    <div class="street-local-panel" id="street-local-panel" hidden>
+    <div class="street-controls">
     <button type="button" id="street-download" class="btn primary-button" disabled>Descargar zona</button>
     <button type="button" id="street-locate" class="btn" disabled>Mi ubicación</button></div>
-    <div><a class="btn" id="street-google" href="https://www.google.com/maps/search/?api=1&amp;query=Jap%C3%B3n" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
     <p id="street-status" class="small muted" role="status">Comprobando zonas guardadas…</p>
     <progress id="street-progress" aria-label="Descarga de zona" hidden></progress>
     <div class="street-stage" id="street-stage" aria-label="Mapa interactivo"></div>
@@ -19,6 +33,7 @@ export function renderStreetMap() {
     <div class="street-list-head"><label class="field">Buscar en la zona<input type="search" id="street-search" placeholder="Ej. Shibuya, templo o museo"></label>
     <a class="btn" href="#mapas">Mapas ilustrados</a></div>
     <div class="street-list" id="street-list"></div>
+    </div>
   </section></div>`
 }
 
@@ -58,9 +73,11 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   const $ = id => panel.querySelector('#'+id)
   const select=$('street-region'), download=$('street-download'), locate=$('street-locate')
   const stage=$('street-stage'), status=$('street-status'), progress=$('street-progress'), search=$('street-search')
+  const googleForm=$('street-google-form'), googleQuery=$('street-google-query'), googleStatus=$('street-google-status')
+  const googleLink=$('street-google'), googlePreview=$('street-google-preview')
   const controller=new AbortController()
   const dayNumber=new Map(trip.days.map((d,i)=>[d.id,i]))
-  let regions, cache, map, markers = [], myLocation, mapReady, activePlace, busy=false, viewToken=0
+  let regions, cache, map, mode, mapRequest, markers = [], myLocation, mapReady, activePlace, busy=false, viewToken=0
   const current=()=>regions?.find(r=>r.id===select.value)
   const spots=()=>trip.places.filter(p=>p.coords && p.streetRegion===current()?.id)
   let openPopup
@@ -123,15 +140,51 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       return new maplibregl.Marker({element:icon,anchor:'center'}).setLngLat([place.coords[1],place.coords[0]]).addTo(map)
     })
   }
+  function openGoogleMap(params) {
+    const isSearch = Boolean(params.query)
+    const url = new URL(isSearch ? 'https://www.google.com/maps/search/' : 'https://www.google.com/maps/@')
+    url.search = new URLSearchParams(isSearch ? {api:'1',...params} : {api:'1',map_action:'map',...params})
+    googleLink.href = url.href
+  }
+
+  async function loadGooglePreview(request) {
+    mapRequest?.abort()
+    googlePreview.hidden = true
+    const pending = new AbortController()
+    mapRequest = pending
+    googleStatus.textContent = 'Consultando Google Maps… Inicia sesión si se abre la ventana de Google.'
+    try {
+      const reply = await consultGoogle({action:'map',...request},pending.signal)
+      if (pending.signal.aborted) return
+      if (typeof reply.image !== 'string' || !reply.image.startsWith('iVBOR')) throw Error('unavailable')
+      if (reply.address) openGoogleMap({query:reply.address,...(reply.placeId ? {query_place_id:reply.placeId} : {})})
+      googlePreview.src = 'data:image/png;base64,' + reply.image
+      googlePreview.alt = reply.address ? 'Google Maps · ' + reply.address : 'Vista previa de Google Maps'
+      googlePreview.hidden = false
+      googleStatus.textContent = reply.address || ''
+    } catch (error) {
+      if (!pending.signal.aborted) googleStatus.textContent = error.message === 'not-found'
+        ? 'No encontramos ese lugar en Japón. Prueba con el nombre y la ciudad.'
+        : googleError(error) || 'No cargó la vista previa. Puedes abrir Google Maps o cambiar a Local.'
+    }
+  }
+
+  function showGoogleRegion(region, preview = false) {
+    const [west,south,east,north] = region.bounds
+    const point = activePlace?.coords
+    const [lat,lng] = point ?? [(south+north)/2,(west+east)/2]
+    const center = [lat,lng].map(coordinate=>coordinate.toFixed(5)).join(',')
+    openGoogleMap(point ? {query:center} : {center,zoom:'12'})
+    if (preview) return loadGooglePreview({lat,lng,pin:Boolean(point)})
+    mapRequest?.abort()
+    googlePreview.hidden = true
+    googleStatus.textContent = 'Google te pedirá iniciar sesión en la primera consulta.'
+  }
+
   async function showRegion() {
     const region = current()
     if(!region) return
-    const [west,south,east,north] = region.bounds
-    const center = [(south+north)/2,(west+east)/2].map(coordinate=>coordinate.toFixed(5)).join(',')
-    const coordinates = activePlace?.coords?.join(',')
-    const url = coordinates ? new URL('https://www.google.com/maps/search/') : new URL('https://www.google.com/maps/@')
-    url.search = new URLSearchParams(coordinates ? {api:'1',query:coordinates} : {api:'1',map_action:'map',center,zoom:'12'})
-    $('street-google').href = url.href
+    if (mode === 'online') return showGoogleRegion(region)
     const turn=++viewToken
     stopMap()
     const placeholder=document.createElement('p')
@@ -142,7 +195,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     const saved=await packageStatus(cache,region.files)
     if (turn!==viewToken || controller.signal.aborted) return
     if (saved!==region.bytes) {
-      download.disabled=false
+      download.disabled=!navigator.onLine
       download.textContent=`Descargar zona · ${megabytes(region.bytes)}`
       status.textContent=saved ? `${megabytes(saved)} guardados. Completa la descarga con conexión.` : `${spots().length} lugares del itinerario en esta zona.`
       placeholder.textContent='Descarga esta zona para ver las calles del mapa.'
@@ -193,10 +246,35 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     })
   }
 
+  function refreshRegion() {
+    showRegion().catch(()=>{status.textContent='No se pudo abrir la zona.'})
+  }
+  connectionMode(panel,'mapas',controller.signal,next => {
+    const changed = next !== mode
+    mode = next
+    $('street-online-panel').hidden = mode !== 'online'
+    $('street-local-panel').hidden = mode !== 'local'
+    if (!changed) {
+      if (mode === 'local' && current() && !busy && download.textContent !== 'Zona guardada') download.disabled = !navigator.onLine
+      return
+    }
+    if (mode === 'local') mapRequest?.abort()
+    else {viewToken++;stopMap()}
+    refreshRegion()
+  },requestedId === 'local' ? 'local' : undefined)
+  googleForm.addEventListener('submit',event => {
+    event.preventDefault()
+    const query = googleQuery.value.trim()
+    if (!query) return
+    openGoogleMap({query:query+', Japón'})
+    loadGooglePreview({query})
+  })
+  $('street-show-google').addEventListener('click',() => {if (current()) showGoogleRegion(current(),true)})
   select.addEventListener('change',()=>{
     activePlace = undefined
     search.value=''
-    showRegion().catch(()=>{status.textContent='No se pudo abrir la zona.'})
+    googleQuery.value=''
+    refreshRegion()
   })
   search.addEventListener('input',renderList)
   download.addEventListener('click',async()=>{
@@ -213,11 +291,11 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
         progress.value=loaded
         status.textContent=`${megabytes(loaded)} de ${megabytes(total)} guardados.`
       })
-      await showRegion()
+      if (mode === 'local') await showRegion()
     } catch {
       if(!controller.signal.aborted) {
         status.textContent='La descarga se interrumpió. Vuelve a intentarlo con Wi-Fi.'
-        download.disabled=false
+        download.disabled=!navigator.onLine
       }
     } finally {
       busy=false
@@ -260,5 +338,5 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       if(!controller.signal.aborted) status.textContent='No se pudo preparar el mapa de calles.'
     }
   })()
-  return ()=>{controller.abort();viewToken++;stopMap()}
+  return ()=>{controller.abort();mapRequest?.abort();viewToken++;stopMap()}
 }
