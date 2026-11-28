@@ -124,6 +124,7 @@ export function googleError(error) {
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
   if (error.message === 'sign-in') return 'La conexión de Google se cerró. Toca “Cambiar cuenta” una vez para abrirla de nuevo.'
   if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
+  if (error.message === 'unavailable') return 'La cuenta se conectó, pero Google no devolvió la traducción. Deja abierta la pestaña de Google y vuelve a intentar; si se repite, cambia a Local.'
   return ''
 }
 
