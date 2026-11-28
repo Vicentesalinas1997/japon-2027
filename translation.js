@@ -1,5 +1,5 @@
 import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
-import { connectionButtons, connectionMode, consultGoogle, googleAccountRow, googleError, mountGoogleAccount } from './google-online.js'
+import { connectionButtons, connectionMode, consultGoogle, googleAccountRow, googleError, googleIsConnected, mountGoogleAccount } from './google-online.js'
 
 const languageNames = {es:'español', ja:'japonés'}
 const routes = {es:['es-en','en-ja'], ja:['ja-en','en-es']}
@@ -7,22 +7,30 @@ let speechInstance
 
 export function speakLocally(text, lang, hint) {
   const speech = window.speechSynthesis
-  const voice = speech?.getVoices().find(candidate => candidate.localService && candidate.lang.split('-')[0].toLowerCase() === lang)
-  if (!voice || !window.SpeechSynthesisUtterance) {
-    hint.textContent = `Para escuchar, activa una voz de ${languageNames[lang]} en el teléfono. Puedes mostrar el texto mientras tanto.`
+  if (!speech || !window.SpeechSynthesisUtterance) {
+    hint.textContent = 'Este navegador no ofrece lectura en voz alta. Puedes copiar o mostrar la traducción.'
     return
   }
+  const voice = speech.getVoices().find(candidate => candidate.lang.split('-')[0].toLowerCase() === lang)
   speech.cancel()
   speechInstance = new SpeechSynthesisUtterance(text)
-  speechInstance.voice = voice
-  speechInstance.lang = voice.lang
+  // iOS may not expose its voices until after the first user gesture. Setting
+  // the language and leaving voice unset lets the system choose its own voice.
+  if (voice) speechInstance.voice = voice
+  speechInstance.lang = voice?.lang || (lang === 'ja' ? 'ja-JP' : 'es-ES')
   speechInstance.rate = 0.88
+  speechInstance.onstart = () => { hint.textContent = `Reproduciendo en ${languageNames[lang]}…` }
   speechInstance.onend = () => { hint.textContent = '' }
   speechInstance.onerror = event => {
-    if (!['canceled','interrupted'].includes(event.error)) hint.textContent = 'La voz del dispositivo no pudo reproducir el texto.'
+    if (!['canceled','interrupted'].includes(event.error)) hint.textContent = 'No se pudo iniciar la voz. Sube el volumen y revisa que el iPhone no esté en silencio.'
   }
-  hint.textContent = `Reproduciendo en ${languageNames[lang]}…`
-  speech.speak(speechInstance)
+  hint.textContent = 'Iniciando la voz del dispositivo…'
+  try {
+    speech.speak(speechInstance)
+    if (speech.paused) speech.resume()
+  } catch {
+    hint.textContent = 'No se pudo iniciar la voz. Prueba otra vez después de tocar Reproducir voz.'
+  }
 }
 
 function translationWorker() {
@@ -77,13 +85,14 @@ export function renderTranslation(phraseCount) {
       <button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button>
       <button type="button" class="btn" id="translate-delete" hidden>Quitar descarga</button></div>
     <form id="translate-form">
-      <label class="field">Texto a traducir<textarea id="translate-input" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea></label>
+      <label class="field">Texto a traducir<textarea id="translate-input" lang="es" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea>
+        <span class="small muted translate-dictation-help">En iPhone, toca el cuadro y usa el micrófono del teclado para dictar una frase.</span></label>
       <div class="actions"><button class="btn primary-button" id="translate-submit" type="submit" disabled>Traducir</button>
         <a class="btn" id="translate-online" href="https://translate.google.com/?sl=es&amp;tl=ja&amp;op=translate" target="_blank" rel="noopener noreferrer">Abrir en Google Traductor ↗</a></div>
     </form>
     <div class="translation-result" id="translation-result" hidden>
       <p class="kicker">Traducción</p><output id="translate-output" aria-live="polite"></output>
-      <div class="actions"><button type="button" class="btn" id="translate-listen">Escuchar</button></div>
+      <div class="actions"><button type="button" class="btn" id="translate-listen">🔊 Reproducir voz</button></div>
       <p id="translate-voice" class="small muted" role="status"></p>
     </div>
   </section>
@@ -131,6 +140,8 @@ export function mountTranslation(panel, phrases, initialMode) {
   connectionMode(panel,'traductor',controller.signal,next => {
     if (mode !== next) {
       onlineRequest?.abort()
+      onlineRequest = undefined
+      if (busy) busy = false
       result.hidden = true
     }
     mode = next
@@ -222,6 +233,7 @@ export function mountTranslation(panel, phrases, initialMode) {
 
   lang.addEventListener('change',() => {
     updateGoogleLink()
+    input.lang = direction() === 'es' ? 'es' : 'ja'
     currentWorker?.close()
     currentWorker = undefined
     loadedDirection = undefined
@@ -239,8 +251,14 @@ export function mountTranslation(panel, phrases, initialMode) {
   }
 
   async function translateOnline(text) {
+    if (!googleIsConnected()) {
+      state.textContent = 'Conecta Google con el botón de arriba y vuelve a tocar Traducir. Una cuenta guardada no siempre significa que la sesión siga abierta.'
+      return
+    }
     const request = new AbortController()
     onlineRequest = request
+    let timedOut = false
+    const timeout = setTimeout(() => { timedOut = true; request.abort() },45000)
     busy = true
     updateButtons()
     result.hidden = true
@@ -252,11 +270,15 @@ export function mountTranslation(panel, phrases, initialMode) {
       showTranslation(reply.text)
       state.textContent = 'Traducción de Google.'
     } catch (error) {
-      if (!request.signal.aborted) state.textContent = googleError(error) || 'Google no respondió. Prueba de nuevo, abre Google Traductor o cambia a Local.'
+      if (timedOut) state.textContent = 'Google tardó más de 45 segundos. La consulta se canceló y ya puedes volver a intentarlo. Si sigue fallando, revisa la pestaña de Google o cambia a Local.'
+      else if (!request.signal.aborted) state.textContent = googleError(error) || 'Google no respondió. Prueba de nuevo, abre Google Traductor o cambia a Local.'
     } finally {
-      onlineRequest = undefined
-      busy = false
-      updateButtons()
+      clearTimeout(timeout)
+      if (onlineRequest === request) {
+        onlineRequest = undefined
+        busy = false
+        updateButtons()
+      }
     }
   }
 
