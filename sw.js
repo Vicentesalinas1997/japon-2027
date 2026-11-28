@@ -1,4 +1,4 @@
-importScripts('./offline.js')
+importScripts('./offline.js?v=3')
 
 const {cache, shell, extras} = JAPON_OFFLINE
 const resolve = path => new URL(path, self.registration.scope).href
@@ -7,7 +7,12 @@ const root = resolve('./')
 const index = resolve('./index.html')
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cache).then(storage => storage.addAll(shell)))
+  event.waitUntil(caches.open(cache).then(storage => storage.addAll(
+    [...assets].map(url => new Request(url, {cache:'reload'}))
+  )))
+})
+self.addEventListener('message', event => {
+  if (event.data?.type === 'APPLY_UPDATE') event.waitUntil(self.skipWaiting())
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

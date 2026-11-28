@@ -754,7 +754,28 @@
         0,
         1
       ],
-      "optional": false
+      "optional": false,
+      "photos": [
+        {
+          "file": "media/kaminarimon.webp",
+          "caption": "Puerta Kaminarimon",
+          "credit": "Daderot",
+          "source": "https://commons.wikimedia.org/wiki/File:Kaminarimon_%28outer_gate%29%2C_Sensoji_Temple%2C_Akakusa%2C_Tokyo.jpg",
+          "license": "Dominio público",
+          "licenseUrl": null
+        },
+        {
+          "file": "media/sensoji.webp",
+          "caption": "Salón principal de Sensō-ji",
+          "credit": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Main_Hall_of_Sens%C5%8D-ji.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "description": "El templo budista más antiguo de Tokio está en Asakusa. El recorrido de la familia entra por Kaminarimon y continúa por Nakamise hasta el salón principal.",
+      "tip": "Si prefieren un paseo tranquilo, recorran primero el templo y dejen las compras de Nakamise para la vuelta.",
+      "infoSource": "https://www.senso-ji.jp/english/"
     },
     {
       "id": "tokio-1-2",
@@ -1048,7 +1069,29 @@
       "blocks": [
         2
       ],
-      "optional": false
+      "optional": false,
+      "photos": [
+        {
+          "file": "media/gyoen.webp",
+          "caption": "Jardín japonés de Shinjuku Gyoen",
+          "credit": "Fg2",
+          "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_Japanese_Garden.jpg",
+          "license": "Dominio público",
+          "licenseUrl": null
+        },
+        {
+          "file": "media/gyoen-greenhouse.webp",
+          "caption": "Invernadero de Shinjuku Gyoen",
+          "credit": "Christophe95",
+          "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Gyoen_Greenhouse.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "description": "Parque con jardín japonés, senderos y un invernadero, al sur de la zona comercial de Shinjuku.",
+      "tip": "Después de almorzar, entren por la puerta Shinjuku. Si quieren ir al invernadero, háganlo al comienzo del paseo.",
+      "price": 500,
+      "infoSource": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/"
     },
     {
       "id": "tokio-6-3",
@@ -1381,7 +1424,18 @@
       "note": "Miércoles 3 por la tarde, junto con Kiyomizu-dera y Gion.",
       "anchor": "yasaka",
       "optional": false,
-      "when": "3 feb"
+      "when": "3 feb",
+      "photos": [
+        {
+          "file": "media/kioto.jpg",
+          "caption": "Pagoda de Yasaka",
+          "credit": "Piet Parkiet",
+          "source": "https://commons.wikimedia.org/wiki/File:Yasaka_Pagode.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "tip": "Combinen la pagoda con la caminata desde Kiyomizu-dera hacia Gion y sigan las indicaciones de las calles residenciales."
     },
     {
       "id": "kioto-gion",
@@ -1549,7 +1603,19 @@
       "note": "Día 1: Nara y Minami. También aparece en el pequeño mapa inferior izquierdo.",
       "anchor": "nara",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "photos": [
+        {
+          "file": "media/nara.jpg",
+          "caption": "Ciervo en el Parque de Nara",
+          "credit": "Balon Greyjoy",
+          "source": "https://commons.wikimedia.org/wiki/File:20190121_Nara_deer-8.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "tip": "Si quieren alimentar a los ciervos, usen únicamente las galletas shika senbei disponibles en el parque y guarden el resto de su comida.",
+      "infoSource": "https://www.visitnara.jp/venues/S01487/"
     },
     {
       "id": "kansai-todai",
@@ -1633,7 +1699,19 @@
       "note": "Día 2, sector Kita y central.",
       "anchor": "castle",
       "optional": false,
-      "when": "Día 2"
+      "when": "Día 2",
+      "photos": [
+        {
+          "file": "media/osaka.jpg",
+          "caption": "Torre principal del castillo de Osaka",
+          "credit": "663highland",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+        }
+      ],
+      "tip": "Dejen tiempo para caminar junto a los fosos. La torre principal es un museo con exposiciones sobre la historia del castillo.",
+      "infoSource": "https://www.osakacastle.net/"
     },
     {
       "id": "kansai-nakazakicho",
@@ -1731,7 +1809,18 @@
       "note": "Día 3, junto a Katsuo-ji; considerar las condiciones de invierno.",
       "anchor": "minoh",
       "optional": false,
-      "when": "Día 3"
+      "when": "Día 3",
+      "photos": [
+        {
+          "file": "media/minoh.jpg",
+          "caption": "Cascada de Minoh",
+          "credit": "663highland",
+          "source": "https://commons.wikimedia.org/wiki/File:Minoh_Falls_Minoh_Osaka_pref_Japan08s3.jpg",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+        }
+      ],
+      "tip": "Para el paseo de invierno usen calzado con agarre y revisen el estado del sendero antes de subir."
     },
     {
       "id": "kansai-harborland",
@@ -1773,7 +1862,18 @@
       "note": "Día 3: Harborland y Chinatown según el recuadro.",
       "anchor": "kobe",
       "optional": false,
-      "when": "Día 3"
+      "when": "Día 3",
+      "photos": [
+        {
+          "file": "media/kobe.jpg",
+          "caption": "Horizonte y zona portuaria de Kobe",
+          "credit": "Dudva",
+          "source": "https://commons.wikimedia.org/wiki/File:Kobe_skyline_and_Harbor_Highway.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "tip": "Si quieren hacer un paseo más corto, elijan caminar por Harborland o comer en Nankinmachi según la hora a la que salgan de Minoh."
     },
     {
       "id": "kansai-usj",

@@ -23,7 +23,7 @@ Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servid
 
 ## Qué queda guardado
 
-- La portada, los cuatro planos ilustrados, las fichas, las fotos, los horarios, los avisos y las frases. La descarga ocupa cerca de 5 MB.
+- La portada, los cuatro planos ilustrados, las fichas, las fotos incluidas, los horarios y las frases. La descarga ocupa cerca de 5,4 MB.
 - Las marcas de visitado o descartado, favoritos, orden de actividades, tema y tipo de cambio viven en el navegador. Los respaldos JSON se pueden compartir entre los teléfonos. La importación combina las visitas y da prioridad al archivo si existe una marca para el mismo lugar. Un ajuste de tema o cambio de moneda permanece en el teléfono donde se eligió.
 - Los enlaces a Google Maps abren la aplicación o el sitio de Google. Antes de salir, descarga a mano las áreas de Tokio, Kioto y Kansai que vayan a recorrer. Kawaguchiko puede requerir un área aparte. Las indicaciones a pie, en bici y en transporte público de Google Maps requieren Internet.
 - Descarga japonés y español en Google Traductor para los modos que admitan uso sin señal. La guía incluye seis frases para mostrar en pantalla. Las confirmaciones de reserva, la disponibilidad y el transporte en vivo se consultan en los sitios externos.
@@ -35,5 +35,6 @@ Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servid
 - `data/trip.json` reúne los destinos, mapas, días, fichas y avisos en español. Conserva el identificador de cada lugar que siga vigente para que los respaldos de progreso funcionen en versiones futuras.
 - `maps/` contiene copias de ambos planos de Tokio y los planos de Kioto y Kansai. Salvo el nombre de archivo, las copias conservan el HTML de origen. La vista integrada permite volver a la guía. Cada mapa tiene además una opción para abrirlo aparte.
 - Tokio adopta la programación usada para los planos con ambos alojamientos por definir. Los cinco días de Kansai mantienen la numeración del mapa hasta que la familia fije las fechas. Las visitas opcionales siguen identificadas. La cuenta regresiva apunta al 28 de enero, el primer día de actividades en Tokio. El Yen a pesos parte de la referencia familiar de 6,34 CLP/JPY, editable en Preparar.
-- Si cambias código, datos o recursos, incrementa la versión de caché en `offline.js`. Actualiza la lista de archivos de allí si agregas fotos o mapas. Después de publicar una versión, abre la guía con señal y vuelve a verificar o descargar los archivos.
+- Si cambias código, datos o recursos, incrementa la versión de caché en `offline.js` y el parámetro `v` de su importación en `sw.js`. Actualiza la lista de recursos si agregas fotos o mapas. Al abrir la guía con señal se guarda la nueva versión y, cuando está completa, aparece **Abrir versión nueva**. La primera actualización desde la beta anterior puede requerir cerrar todas las pestañas de la guía y volver a abrirla.
+- El conversor yen a peso chileno utiliza la tasa editable guardada en el dispositivo. Las frases se pueden escuchar si el navegador tiene acceso a una voz japonesa local. Google Maps y Google Traductor guardan sus descargas en sus propias aplicaciones.
 - Los créditos de las seis fotos de Wikimedia Commons y su licencia aparecen en la sección Fuentes y créditos de la app. Los JPEG se redimensionaron para reducir el peso.

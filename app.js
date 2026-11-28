@@ -4,6 +4,7 @@ const root = document.querySelector('#contenido')
 const dialog = document.querySelector('#detalle')
 const chip = document.querySelector('#offline-chip')
 const toast = document.querySelector('#mensaje')
+const updateNotice = document.querySelector('#guide-update')
 const storeKey = 'japon2027-progreso-v1'
 const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const keyFor = value => String(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
@@ -36,6 +37,8 @@ let toastTimer
 let filters = {city:'',query:'',day:'',category:'',status:''}
 let activePlace
 let installPrompt
+let pendingWorker
+let spokenPhrase
 let editingOrder = ''
 const pesos = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP'}).format(amount)
 const yen = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'JPY'}).format(amount)
@@ -96,10 +99,6 @@ function homePage() {
   const visited = Object.values(state.marks).filter(x => x === 'visited').length
   const pct = Math.round(visited/trip.places.length*100)
   const caption = remaining ? `${remaining} ${remaining === 1 ? 'día' : 'días'}` : (day ? 'En Japón' : 'Viaje finalizado')
-  const reservations = trip.alerts.map(alert => `
-    <article class="card notice">${tag(alert.icon)}<div><h3>${safe(alert.title)}</h3>
-    <p class="small muted">${safe(alert.text)}</p>
-    ${out('Ver sitio oficial',alert.url)}</div></article>`).join('')
   return `
     <section class="hero" aria-labelledby="inicio-titulo"><img src="media/tokyo.jpg" alt="" fetchpriority="high">
       <div class="wrap hero-content">
@@ -125,8 +124,9 @@ function homePage() {
           <div><span class="display">${safe(city.name)}</span><small>${safe(city.date)}</small></div>
           <span class="jp" lang="ja">${safe(city.jp)}</span></a>`).join('')}</div>
       </section>
-      <section class="section reservations" aria-labelledby="reservas"><div class="section-head"><h2 id="reservas">Reservas por revisar</h2></div>
-        <div class="grid three">${reservations}</div>
+      <section class="section grid two" aria-label="Próximamente">
+        <article class="card notice">${tag('🚉')}<div><h3>Traslados</h3><p class="small muted">Próximamente</p></div></article>
+        <article class="card notice">${tag('🎟️')}<div><h3>Reservas</h3><p class="small muted">Próximamente</p></div></article>
       </section>
     </div>`
 }
@@ -234,19 +234,26 @@ function openPlace(place, restore) {
   const day = byDay.get(place.day)
   const blocks = place.blocks?.map(index => day.blocks[index]) ?? []
   const map = byMap.get(place.map)
-  const reservation = trip.alerts.find(alert => alert.place === place.id)
+  const price = place.price ?? trip.alerts.find(alert => alert.place === place.id)?.price
+  const photos = place.photos ?? []
   const section = [byCity.get(place.dest).name,day ? dayLabel(day) : place.when,place.category].filter(Boolean).join(' · ')
   dialog.innerHTML = `<div class="dialog-head">
     <div><p class="kicker">${safe(section)}</p><h2 id="ficha-titulo">${safe(place.title)}</h2></div>
     <form method="dialog"><button class="btn close" aria-label="Cerrar ficha" autofocus>×</button></form>
     </div><div class="dialog-body">
       ${place.optional ? '<p class="small muted">Alternativa del itinerario</p>' : ''}
+      ${photos.length ? `<div class="place-photos" aria-label="Fotos del lugar">${photos.map(photo => `<figure>
+        <a href="${safe(photo.file)}" target="_blank" rel="noopener"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></a>
+        <figcaption>${safe(photo.caption)} · <a href="${safe(photo.source)}" target="_blank" rel="noopener noreferrer">${safe(photo.credit)}</a>
+        ${photo.licenseUrl ? ` · <a href="${safe(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${safe(photo.license)}</a>` : ` · ${safe(photo.license)}`}
+        · Tamaño optimizado</figcaption>
+      </figure>`).join('')}</div>` : ''}
       ${place.description ? `<p>${safe(place.description)}</p>` : ''}
       ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
       ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
-      ${reservation ? `<div class="card"><h3>Entradas</h3><p class="small">${safe(reservation.text)}</p>
-      ${reservation.price ? `<p class="small muted">${yen(reservation.price)} por adulto · aprox. ${pesos(reservation.price*state.rate)} CLP · ${pesos(reservation.price*state.rate*6)} CLP para 6 adultos.</p>` : ''}
-      ${out('Sitio oficial',reservation.url)}</div>` : ''}
+      ${place.tip ? `<p class="muted small"><b>Para la visita.</b> ${safe(place.tip)}</p>` : ''}
+      ${price === 0 ? '<p class="small muted"><b>Entrada.</b> Acceso general gratuito.</p>' : price > 0 ? `<p class="small muted"><b>Entrada de referencia.</b> ${yen(price)} por adulto · aprox. ${pesos(price*state.rate)} CLP por persona · ${pesos(price*state.rate*6)} CLP por 6 adultos.</p>` : ''}
+      ${place.infoSource ? `<a class="small" href="${safe(place.infoSource)}" target="_blank" rel="noopener noreferrer">Información oficial del lugar ↗</a>` : ''}
       <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}${out('Google Maps',googleMap(place))}</div>
       <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
       <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
@@ -279,8 +286,10 @@ function preparePage() {
       </section>
       <section class="card"><h2>Idiomas</h2>
         <p>Antes de salir, descarga japonés y español en la app Google Traductor para usar los modos que admitan traducción sin conexión.</p>
-        <div>${out('Cómo descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}</div>
+        <div class="actions">${out('Descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
+        ${out('Traducir por voz','https://support.google.com/translate/answer/6142468?co=GENIE.Platform%3DiOS&hl=es')}</div>
         <details class="drawer"><summary>Frases listas para mostrar</summary><div class="grid">
+          <p class="small muted">Toca una frase y usa Escuchar si tu teléfono tiene una voz japonesa instalada.</p>
           ${phrases.map(([title,jp,sound]) => `<button class="phrase" type="button" data-phrase="${safe(jp)}" data-title="${safe(title)}">
             ${safe(title)}<span lang="ja">${safe(jp)}</span><small>${safe(sound)}</small></button>`).join('')}
         </div></details>
@@ -291,7 +300,12 @@ function preparePage() {
         <input type="file" id="import-file" accept=".json,application/json" hidden></div>
         <p class="small muted">Al importar se combinan los registros. Para un mismo lugar se usa el estado del archivo.</p>
       </section>
-      <section class="card"><h2>Yen a pesos</h2><label class="field">Pesos chilenos por ¥1<input id="rate" type="number" min="0.01" max="1000" step="0.01" value="${state.rate}"></label><p class="small muted">Tipo de cambio de referencia de la planilla (6,34 CLP por yen). Puedes actualizarlo manualmente.</p></section>
+      <section class="card"><h2>Conversor de yenes a pesos</h2>
+        <label class="field">Monto en yenes <input id="yen-amount" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="Ej. 1.000"></label>
+        <output class="conversion-result" id="conversion-result" for="yen-amount rate" aria-live="polite"></output>
+        <label class="field">Pesos chilenos por ¥1 <input id="rate" type="number" inputmode="decimal" min="0.01" max="1000" step="any" value="${state.rate}"></label>
+        <p class="small muted">Funciona sin señal. El tipo de cambio inicial es la referencia de la planilla y lo puedes editar.</p>
+      </section>
       <section class="card"><h2>Pantalla</h2><label class="field">Tema<select id="theme">${options([['auto','Según el dispositivo'],['light','Claro'],['dark','Oscuro']],state.theme)}</select></label></section>
     </div>
   </div>`
@@ -380,11 +394,12 @@ async function setupOffline() {
   offline.message = 'Comprobando el almacenamiento…'
   updateOffline()
   try {
-    const registration = await navigator.serviceWorker.register('./sw.js')
+    const registration = await navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
+    watchForUpdate(registration)
     if (!registration.active) {
       await Promise.race([
         navigator.serviceWorker.ready,
-        new Promise((_,reject) => setTimeout(() => reject(new Error('Service worker no disponible')),10000))
+        new Promise((_,reject) => setTimeout(() => reject(new Error('Service worker no disponible')),60000))
       ])
     }
     offline.message = ''
@@ -394,6 +409,36 @@ async function setupOffline() {
     offline.message = 'La descarga offline no se pudo activar. Abre la guía en Safari o Chrome, fuera del visor de WhatsApp.'
     updateOffline()
   }
+}
+function watchForUpdate(registration) {
+  const workers = navigator.serviceWorker
+  let controller = workers.controller
+  workers.addEventListener('controllerchange', () => {
+    const previous = controller
+    controller = workers.controller
+    if (previous && controller && previous !== controller) location.reload()
+  })
+  const showWaiting = () => {
+    if (!registration.waiting || !workers.controller) return
+    pendingWorker = registration.waiting
+    updateNotice.hidden = false
+  }
+  const watchInstalling = () => {
+    registration.installing?.addEventListener('statechange', showWaiting)
+  }
+  registration.addEventListener('updatefound', watchInstalling)
+  watchInstalling()
+  showWaiting()
+  window.addEventListener('online', () => registration.update().catch(() => {}))
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && navigator.onLine) registration.update().catch(() => {})
+  })
+}
+function applyUpdate(button) {
+  if (!pendingWorker) return
+  button.disabled = true
+  button.textContent = 'Abriendo…'
+  pendingWorker.postMessage({type:'APPLY_UPDATE'})
 }
 async function downloadOffline() {
   if (!offline.available || offline.busy) return
@@ -458,6 +503,39 @@ function moveBlock(button) {
   ;(moved ?? other)?.focus({preventScroll:true})
   message('Orden guardado en este dispositivo.')
 }
+function updateConversion() {
+  const amount = document.querySelector('#yen-amount')
+  const rate = document.querySelector('#rate')
+  const result = document.querySelector('#conversion-result')
+  if (!amount?.value || !amount.checkValidity() || !rate.value || !rate.checkValidity()) {
+    if (result) result.textContent = ''
+    return
+  }
+  result.textContent = `≈ ${pesos(amount.valueAsNumber * rate.valueAsNumber)} CLP`
+}
+
+function playPhrase() {
+  const speech = window.speechSynthesis
+  const hint = dialog.querySelector('#voice-status')
+  const voice = speech?.getVoices().find(candidate => candidate.localService && /^ja(?:-|$)/i.test(candidate.lang))
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    hint.textContent = 'Activa o descarga una voz japonesa en los ajustes de tu teléfono. Puedes mostrar el texto mientras tanto.'
+    return
+  }
+  speech.cancel()
+  spokenPhrase = new SpeechSynthesisUtterance(dialog.querySelector('.phrase-display').textContent)
+  spokenPhrase.voice = voice
+  spokenPhrase.lang = voice.lang
+  spokenPhrase.rate = 0.88
+  spokenPhrase.onend = () => {hint.textContent = ''}
+  spokenPhrase.onerror = event => {
+    if (event.error !== 'canceled' && event.error !== 'interrupted') {
+      hint.textContent = 'No se pudo reproducir esta voz. Revisa la voz japonesa instalada en el teléfono.'
+    }
+  }
+  hint.textContent = 'Reproduciendo en japonés…'
+  speech.speak(spokenPhrase)
+}
 function saveExport() {
   const text = JSON.stringify({format:'japon2027-progreso',version:1,...state},null,2)
   const url = URL.createObjectURL(new Blob([text],{type:'application/json'}))
@@ -480,6 +558,7 @@ async function importProgress(file) {
       marks:{...state.marks,...incoming.marks},
       favorites:[...state.favorites,...incoming.favorites],
       orders:{...state.orders,...incoming.orders},
+      rate:state.rate,
       theme:state.theme
     })
     saveState()
@@ -499,7 +578,9 @@ document.addEventListener('click',event => {
     activePlace = null
     dialog.innerHTML = `<div class="dialog-head"><h2 id="ficha-titulo">${safe(button.dataset.title)}</h2>
     <form method="dialog"><button class="btn close" aria-label="Cerrar frase" autofocus>×</button></form></div>
-    <div class="dialog-body"><p class="phrase-display" lang="ja">${safe(button.dataset.phrase)}</p></div>`
+    <div class="dialog-body"><p class="phrase-display" lang="ja">${safe(button.dataset.phrase)}</p>
+    <div><button class="btn primary-button" type="button" data-action="play-phrase">Escuchar en japonés</button></div>
+    <p class="small muted" id="voice-status" role="status"></p></div>`
     dialog.showModal()
   }
   else {
@@ -509,6 +590,8 @@ document.addEventListener('click',event => {
       export:saveExport,
       import:() => document.querySelector('#import-file').click(),
       install:() => installPrompt?.prompt(),
+      'apply-update':() => applyUpdate(button),
+      'play-phrase':playPhrase,
       'edit-order':() => {
         editingOrder = editingOrder ? '' : button.dataset.day
         render()
@@ -523,6 +606,7 @@ root.addEventListener('input',event => {
     filters.query = event.target.value
     renderPlaces()
   }
+  else if (event.target.id === 'yen-amount' || event.target.id === 'rate') updateConversion()
 })
 document.addEventListener('change',event => {
   const {id,value} = event.target
@@ -547,6 +631,7 @@ document.addEventListener('change',event => {
       saveState()
       message('Tipo de cambio guardado.')
     } else event.target.value = state.rate
+    updateConversion()
   }
   else if (id === 'theme') {
     state.theme = value
@@ -561,6 +646,12 @@ document.addEventListener('change',event => {
 })
 dialog.addEventListener('click',event => {
   if (event.target === dialog) dialog.close()
+})
+dialog.addEventListener('close', () => {
+  if (spokenPhrase) {
+    window.speechSynthesis.cancel()
+    spokenPhrase = undefined
+  }
 })
 window.addEventListener('hashchange',() => {
   if (trip && location.hash !== '#contenido') {
