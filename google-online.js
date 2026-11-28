@@ -13,14 +13,14 @@ function rememberAccount(email) {
   try { localStorage.setItem(accountKey,email.slice(0,254)) } catch {}
 }
 
-function openGoogle(choose = false) {
+function openGoogle(choose = false, force = false) {
   // On iOS, Safari may report the opener as closed after focus returns to the
   // installed app even though the authenticated Apps Script frame is alive.
   // The frame handshake is the reliable signal for reusing that session.
   // A cross-origin WindowProxy can report `closed` incorrectly on iOS/PWA.
   // Once the authenticated frame has answered its handshake, keep reusing it.
-  if (!choose && connection?.frame) return connection
-  if (!choose && connection) {
+  if (!choose && !force && connection?.frame) return connection
+  if (!choose && !force && connection) {
     if (!connection.frame) { try { connection.popup.focus() } catch {} }
     return connection
   }
@@ -115,6 +115,10 @@ export async function consultGoogle(request, signal) {
   })
 }
 
+export function googleIsConnected() {
+  return Boolean(connection?.frame)
+}
+
 export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
@@ -135,14 +139,14 @@ export function mountGoogleAccount(panel,signal) {
   const status = row.querySelector('[data-google-identity]')
   const button = row.querySelector('button')
   function refresh() {
-    const active = connection && (connection.frame || !connection.popup.closed)
     const saved = rememberedAccount()
-    status.textContent = active && connection.frame ?
-      connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : saved ? `Cuenta guardada en este dispositivo: ${saved}` : 'Cuenta de Google sin conectar'
-    button.textContent = saved || active ? 'Cambiar cuenta' : 'Conectar cuenta'
+    status.textContent = connection?.frame ?
+      `${connection.email || 'Cuenta de Google'} · sesión activa` : saved ?
+      `${saved} · cuenta guardada; conecta Google para esta sesión` : 'Cuenta de Google sin conectar'
+    button.textContent = connection?.frame ? 'Cambiar cuenta' : 'Conectar Google'
   }
   button.addEventListener('click',() => {
-    try {openGoogle(Boolean(connection || rememberedAccount()))}
+    try {openGoogle(Boolean(connection?.frame),!connection?.frame)}
     catch (error) {status.textContent=googleError(error)}
   },{signal})
   accounts.addEventListener('change',refresh,{signal})
