@@ -329,8 +329,13 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       const instructions=$('route-instructions')
       instructions.replaceChildren(...details.childNodes)
       instructions.hidden=false
-      if(mode==='local' && mapReady) drawRoute()
-      else routeStatus(activeRoute.summary+'. Para ver el trazo aquí, abre Local y descarga la zona si todavía no está guardada.')
+      if(mode!=='local') panel.querySelector('[data-mode="local"]')?.click()
+      if(mode==='local' && current()) {
+        const saved=await packageStatus(cache,current().files)
+        if(saved!==current().bytes) routeStatus(activeRoute.summary+'. Descarga esta zona en Local para ver el trazo aquí.')
+        else if(mapReady) drawRoute()
+        else routeStatus(activeRoute.summary+'. Abriendo el mapa local…')
+      }
     } catch(error) {
       if(!controller.signal.aborted) routeStatus(error.message==='location' ? 'No pude obtener tu ubicación.' : 'No se pudo calcular ahora. Revisa la conexión e inténtalo más tarde.')
     } finally {
