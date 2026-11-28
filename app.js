@@ -396,7 +396,7 @@ function render(fromNavigation = false) {
   cleanPage = undefined
   document.body.dataset.screen = section
   const scrollTop = document.querySelector('.day-list')?.scrollLeft ?? 0
-  const nav = {'mapa-calles':'mapas',calculadora:'inicio','a-mano':'inicio'}[section] ?? section
+  const nav = {'mapa-calles':'mapas','a-mano':'inicio'}[section] ?? section
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === nav) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')

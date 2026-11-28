@@ -1,4 +1,4 @@
-importScripts('./offline.js?v=8')
+importScripts('./offline.js?v=9')
 
 const {cache, shell, extras} = JAPON_OFFLINE
 const resolve = path => new URL(path, self.registration.scope).href
@@ -51,7 +51,7 @@ self.addEventListener('fetch', event => {
     } catch (error) {
       if (event.request.mode !== 'navigate') throw error
       return new Response(
-        '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mapa pendiente</title><body style="font:1rem system-ui;padding:2rem;background:#f7f1e7"><h1>Mapa pendiente de descarga</h1><p>Cuando tengas conexión, entra a Preparar y guarda todos los mapas.</p><a href="../#preparar">Volver a la guía</a></body></html>',
+        '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mapa pendiente</title><body style="font:1rem system-ui;padding:2rem;background:#f7f1e7"><h1>Mapa pendiente de descarga</h1><p>Cuando tengas conexión, abre Offline y guarda la guía.</p><a href="../#preparar/sin-conexion">Volver a la guía</a></body></html>',
         {status:503,headers:{'Content-Type':'text/html; charset=UTF-8'}}
       )
     }
