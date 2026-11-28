@@ -10,6 +10,14 @@ const chip = document.querySelector('#offline-chip')
 const toast = document.querySelector('#mensaje')
 const updateNotice = document.querySelector('#guide-update')
 const storeKey = 'japon2027-progreso-v1'
+const flightRefKey = 'japon2027-vuelos-reservas-v1'
+const flights = [
+  {group:'IDA · LUNES 25 Y MARTES 26 DE ENERO',date:'25 ene',route:'Santiago (SCL) → Nueva York (JFK)',code:'LA 532',departure:'23:55',arrival:'09:30 · martes 26',airline:'LATAM',note:'Llegada al día siguiente según la fecha local de Nueva York.'},
+  {group:'IDA · CONTINÚA EL MARTES 26 DE ENERO',date:'26 ene',route:'Nueva York (JFK) → Tokio (Haneda, HND)',code:'LA 7464',departure:'12:50',arrival:'17:15 · miércoles 27',airline:'Japan Airlines (operado por JAL)',note:'Conexión en JFK: 3 h 20 min entre vuelos. Confirmen terminal y manejo del equipaje con la aerolínea.'},
+  {group:'REGRESO · JUEVES 18 DE FEBRERO',date:'18 feb',route:'Tokio (Haneda, HND) → Nueva York (JFK)',code:'LA 7466',departure:'19:45',arrival:'18:40 · jueves 18 (hora local de Nueva York)',airline:'Japan Airlines (operado por JAL)',note:'Día y hora clave de salida desde Tokio.'},
+  {group:'REGRESO · JUEVES 18 DE FEBRERO',date:'18 feb',route:'Nueva York (JFK) → Lima (LIM)',code:'LA 2469',departure:'22:55',arrival:'06:55 · viernes 19',airline:'LATAM Perú',note:'Conexión en JFK: 4 h 15 min.'},
+  {group:'REGRESO · VIERNES 19 DE FEBRERO',date:'19 feb',route:'Lima (LIM) → Santiago (SCL)',code:'LA 651',departure:'12:30',arrival:'17:00',airline:'LATAM',note:'Llegada final a Santiago.'}
+]
 const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const keyFor = value => String(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
 const dateLabel = iso => new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso + 'T12:00:00Z'))
@@ -87,7 +95,7 @@ function matchRoute() {
   if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
   if (section === 'a-mano') return {section,id,anchor}
   if (section === 'preparar' && id === 'precios') return {section:'calculadora'}
-  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','calculadora','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
+  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','calculadora','vuelos','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
 }
 
 function homePage() {
@@ -120,6 +128,7 @@ function homePage() {
         </div>
         ${btn('Entradas y direcciones','#a-mano/entradas','pocket-entry')}
       </section>
+      <a class="card flight-shortcut" href="#vuelos"><span class="icon" aria-hidden="true">✈️</span><span><b>Vuelos de ida y regreso</b><small class="muted">SCL · JFK · HND · LIM · horarios y códigos de vuelo</small></span><span aria-hidden="true">→</span></a>
       <div class="summary-grid">
         <article class="quick">${tag('◷')}<div><span class="kicker">Primer día del itinerario</span><p class="display">${caption}</p><p class="muted small">${dayLabel(trip.days[0])} · Tokio</p></div></article>
         <article class="quick">${tag('⌖')}<div><span class="kicker">${currentDay(day) ? 'Hoy en Japón' : 'Próximo día con fecha'}</span><p class="display">${safe(day?.title ?? 'Viaje finalizado')}</p>${day ? `<a class="small" href="#itinerario/${day.id}">${safe(dayLabel(day))} →</a>`:''}</div></article>
@@ -332,6 +341,37 @@ function calculatorPage() {
   </div>`
 }
 
+function flightPage() {
+  const legs = flights.map(flight => `<article class="card flight-leg">
+      <div class="flight-leg-head"><span class="kicker">${safe(flight.group)}</span><span class="flight-number">${safe(flight.code)}</span></div>
+      <h2>${safe(flight.route)}</h2>
+      <div class="flight-times"><p><small>Sale · ${safe(flight.date)}</small><b>${safe(flight.departure)}</b></p><span aria-hidden="true">→</span><p><small>Llega</small><b>${safe(flight.arrival)}</b></p></div>
+      <p class="small muted">${safe(flight.airline)}</p>${flight.note ? `<p class="flight-note small">${safe(flight.note)}</p>` : ''}
+      <details class="flight-extra"><summary>Preparación de este tramo</summary><ul><li>Revisar terminal, equipaje incluido y hora recomendada de presentación en la reserva.</li><li>En conexiones internacionales, seguir las indicaciones de inmigración, seguridad y conexión del aeropuerto.</li><li>Guardar la tarjeta de embarque después del check-in.</li></ul></details>
+    </article>`).join('')
+  return `<div class="wrap tools-page">
+    ${pageHead('Antes y después del recorrido','Vuelos','Tramos del checklist familiar. Salidas y llegadas se muestran en hora local de cada aeropuerto.')}
+    <div class="flight-banner card"><span class="icon" aria-hidden="true">🧳</span><div><b>6 viajeros · 4 reservas de compra</b><p class="small muted">Comprueben que todos los pasajeros estén asociados a sus tramos y que los nombres coincidan con el pasaporte.</p></div></div>
+    <section class="section flight-section"><div class="section-head"><h2>Ida y regreso</h2></div><div class="flight-list">${legs}</div></section>
+    <section class="card flight-reminders"><h2>Antes de salir</h2><ul><li>Completar el check-in cuando lo habilite cada aerolínea y revisar asientos y equipaje.</li><li>Para la escala en Estados Unidos, llevar la documentación de entrada o tránsito exigida a cada viajero.</li><li>Verificar cambios de horario con LATAM/JAL antes de cada tramo.</li></ul></section>
+    <section class="card flight-private"><h2>Localizadores de reserva</h2><p class="small muted">Si quieren tenerlos a mano en este teléfono, pueden guardarlos aquí. Se quedan solo en este navegador y no se sincronizan con los otros viajeros. No ingresen números de pasaporte.</p>
+      <div class="flight-ref-grid">${['Reserva A','Reserva B','Reserva C','Reserva D'].map((label,index) => `<label class="field">${label}<input type="password" autocomplete="off" autocapitalize="characters" maxlength="12" data-flight-ref="${index}" value="${safe(loadFlightRefs()[index] ?? '')}" placeholder="Opcional"></label>`).join('')}</div>
+      <p class="small" id="flight-ref-status" role="status">Los localizadores se guardan en este dispositivo.</p>
+      <div class="actions"><button class="btn" type="button" data-action="toggle-flight-refs">Mostrar localizadores</button><button class="btn" type="button" data-action="clear-flight-refs">Borrar localizadores de este dispositivo</button></div>
+    </section>
+  </div>`
+}
+function loadFlightRefs() {
+  try {const value = JSON.parse(localStorage.getItem(flightRefKey));return Array.isArray(value) ? value.slice(0,4) : []}
+  catch {return []}
+}
+function saveFlightRef(input) {
+  const values = loadFlightRefs()
+  values[Number(input.dataset.flightRef)] = input.value.trim().toUpperCase()
+  try {localStorage.setItem(flightRefKey,JSON.stringify(values));document.querySelector('#flight-ref-status').textContent = 'Guardado en este dispositivo.'}
+  catch {document.querySelector('#flight-ref-status').textContent = 'Este navegador no permitió guardar el localizador.'}
+}
+
 const setting = (id, title, content) => `<details class="drawer setting" name="ajustes" id="${id}">
   <summary>${title}</summary><div class="setting-body">${content}</div>
 </details>`
@@ -402,7 +442,7 @@ function render(fromNavigation = false) {
     else link.removeAttribute('aria-current')
   })
   const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,'mapa-calles':renderStreetMap,
-    traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,creditos:creditsPage,'a-mano':renderPocket}
+    traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,vuelos:flightPage,creditos:creditsPage,'a-mano':renderPocket}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
   if (section === 'mapa-calles') cleanPage = mountStreetMap(root,trip,id,openPlace)
   if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases,id === 'local' ? 'local' : undefined)
@@ -669,6 +709,17 @@ document.addEventListener('click',event => {
       'apply-update':() => applyUpdate(button),
       'play-phrase':playPhrase,
       'calc-key':() => insertCalculatorKey(button.dataset.key),
+      'toggle-flight-refs':() => {
+        const fields = root.querySelectorAll('[data-flight-ref]')
+        const reveal = [...fields].some(field => field.type === 'password')
+        fields.forEach(field => {field.type = reveal ? 'text' : 'password'})
+        button.textContent = reveal ? 'Ocultar localizadores' : 'Mostrar localizadores'
+      },
+      'clear-flight-refs':() => {
+        localStorage.removeItem(flightRefKey)
+        root.querySelectorAll('[data-flight-ref]').forEach(field => {field.value='';field.type='password'})
+        root.querySelector('#flight-ref-status').textContent = 'Localizadores borrados de este dispositivo.'
+      },
       'edit-order':() => {
         editingOrder = editingOrder ? '' : button.dataset.day
         render()
@@ -684,6 +735,7 @@ root.addEventListener('input',event => {
     renderPlaces()
   }
   else if (event.target.id === 'phrase-search') showPhrases()
+  else if (event.target.matches('[data-flight-ref]')) saveFlightRef(event.target)
   else if (event.target.id === 'yen-amount' || event.target.id === 'rate') updateConversion()
 })
 document.addEventListener('change',event => {
