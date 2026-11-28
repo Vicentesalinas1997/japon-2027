@@ -1,0 +1,2006 @@
+{
+  "version": 1,
+  "days": [
+    {
+      "id": "tokio-1",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-1",
+      "date": "2027-01-28",
+      "title": "Asakusa",
+      "summary": "Templo, Kappabashi y río Sumida",
+      "blocks": [
+        {
+          "start": "07:00",
+          "end": "11:30",
+          "activity": "Kaminarimon, Sensō-ji y Nakamise-dori",
+          "note": "Base 1 sugerida: Shimbashi/Ginza; Asakusa queda a un trayecto directo en metro.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:30",
+          "end": "13:00",
+          "activity": "Almuerzo en Asakusa",
+          "note": "Elegir local al llegar; llevar efectivo para puestos pequeños.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:00",
+          "end": "16:30",
+          "activity": "Kappabashi y Museo Samurai Ninja",
+          "note": "Si eligen el Museo Samurái Ninja, reservar horario para seis. Kappabashi es flexible.",
+          "period": "Tarde"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00",
+          "activity": "Paseo junto al río Sumida o por Sensō-ji iluminado, y cena",
+          "note": "Opción tranquila cerca del grupo de actividades del primer bloque.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-1-1",
+        "tokio-1-2",
+        "tokio-1-3",
+        "tokio-1-4"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-2",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-1",
+      "date": "2027-01-29",
+      "title": "Harajuku y Shibuya",
+      "summary": "Meiji, Cat Street y Shibuya Sky",
+      "blocks": [
+        {
+          "start": "08:30",
+          "end": "11:30",
+          "activity": "Santuario Meiji, Parque Yoyogi y Museo Meiji (opcional)",
+          "note": "El Museo Meiji abre desde las 10:00 y cierra los jueves; este viernes sí es compatible.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:30",
+          "end": "14:00",
+          "activity": "Takeshita-dori y almuerzo",
+          "note": "Puede haber mucha gente; ajustar la pausa de almuerzo según energía.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "14:00",
+          "end": "16:00",
+          "activity": "Omotesando y Cat Street",
+          "note": "Unir los barrios caminando; volver hacia Shibuya.",
+          "period": "Tarde"
+        },
+        {
+          "start": "16:00",
+          "end": "21:00",
+          "activity": "Shibuya Sky al atardecer, cruce y cena",
+          "note": "Venta para el 29/01 desde el 15/01 a las 00:00 JST (14/01, 12:00 en Santiago); cupos para seis.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-2-1",
+        "tokio-2-2",
+        "tokio-2-3",
+        "tokio-2-4"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-3",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-1",
+      "date": "2027-01-30",
+      "title": "Toyosu y Odaiba",
+      "summary": "teamLab, mercado y Gundam",
+      "blocks": [
+        {
+          "start": "08:30",
+          "end": "11:30",
+          "activity": "teamLab Planets (entrada con horario)",
+          "note": "Desde ¥3.800 adulto; comprar seis entradas para el mismo horario. No vende en boletería.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:30",
+          "end": "14:00",
+          "activity": "Almuerzo y paseo por Toyosu (senkyaku banrai Toyosu market)",
+          "note": "Confirmar horario de los locales elegidos.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "14:00",
+          "end": "18:00",
+          "activity": "Gundam, DiverCity y paseo por la bahía",
+          "note": "Miraikan estará cerrado por obras durante el viaje. DiverCity y el paseo de la bahía siguen como plan.",
+          "period": "Tarde"
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "activity": "Cena en Odaiba o Manyo Club Toyosu",
+          "note": "Manyo Club: revisar normas para tatuajes y baños separados por sexo.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-3-1",
+        "tokio-3-2",
+        "tokio-3-3",
+        "tokio-3-4"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-4",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-1",
+      "date": "2027-01-31",
+      "title": "Tokyo DisneySea",
+      "summary": "Parque, atracciones y espectáculos",
+      "blocks": [
+        {
+          "start": "08:00",
+          "end": "13:00",
+          "activity": "Tokyo DisneySea: traslado, entrada y primeras atracciones",
+          "note": "Bloque desde las 08:00 para el traslado. El parque anuncia apertura a las 09:00.",
+          "period": "Mañana"
+        },
+        {
+          "start": "13:00",
+          "end": "18:00",
+          "activity": "Almuerzo, atracciones y espectáculos",
+          "note": "Revisar la app oficial; algunas atracciones tienen cierres temporales.",
+          "period": "Tarde"
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "activity": "Últimas atracciones, shows y regreso",
+          "note": "Día completo; no sumar otro panorama.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-4-2"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-5",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-1",
+      "date": "2027-02-01",
+      "title": "Tsukiji y Ginza",
+      "summary": "Mercado, jardín y cena en Ginza",
+      "blocks": [
+        {
+          "start": "08:00",
+          "end": "11:00",
+          "activity": "Mercado exterior de Tsukiji y desayuno",
+          "note": "Plan compatible con lunes; muchos locales abren 9:00–14:00; confirmar cada puesto.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:00",
+          "end": "13:00",
+          "activity": "Almuerzo y paseo por el mercado",
+          "note": "El gasto depende de lo que prueben; algunos locales prefieren efectivo.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:00",
+          "end": "16:30",
+          "activity": "Tarde flexible y jardines Hamarikyu",
+          "note": "Visita sugerida 15:30–16:30. Última entrada 16:30; el jardín cierra a las 17:00.",
+          "period": "Tarde"
+        },
+        {
+          "start": "16:30",
+          "end": "20:00",
+          "activity": "Paseo por Ginza y cena",
+          "note": "Bloque sugerido después del jardín. Última entrada a Hamarikyu a las 16:30.",
+          "period": "Tarde / noche"
+        }
+      ],
+      "places": [
+        "tokio-5-1",
+        "tokio-5-2",
+        "tokio-5-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "kioto-2",
+      "dest": [
+        "kioto"
+      ],
+      "map": "kioto",
+      "date": "2027-02-02",
+      "label": "",
+      "title": "Llegada y Fushimi",
+      "summary": "Llegada en Nozomi desde Tokio (10:00–12:00 h), dejar maletas, Fushimi Inari al atardecer y Kyoto Tower por la noche.",
+      "note": "Horario previsto en la ilustración.",
+      "anchor": "d2",
+      "blocks": [],
+      "places": [
+        "kioto-fushimi",
+        "kioto-tower",
+        "kioto-station"
+      ]
+    },
+    {
+      "id": "kioto-3",
+      "dest": [
+        "kioto"
+      ],
+      "map": "kioto",
+      "date": "2027-02-03",
+      "label": "",
+      "title": "Nintendo y Higashiyama",
+      "summary": "10:00 Nintendo Museum (sujeto al sorteo). Tarde: Kiyomizu-dera, pagoda Yasaka, Gion y cena en Pontochō. Setsubun figura en el mapa.",
+      "note": "Si el museo corresponde a otro día, se reordena el itinerario.",
+      "anchor": "d3",
+      "blocks": [],
+      "places": [
+        "kioto-nintendo",
+        "kioto-kiyomizu",
+        "kioto-yasaka",
+        "kioto-gion",
+        "kioto-pontocho"
+      ]
+    },
+    {
+      "id": "kioto-4",
+      "dest": [
+        "kioto"
+      ],
+      "map": "kioto",
+      "date": "2027-02-04",
+      "label": "",
+      "title": "Tō-ji, Arashiyama y Kinkaku-ji",
+      "summary": "8:30 Tō-ji; ~10:30 bosque de bambú y río en Arashiyama; ~15:00 Kinkaku-ji.",
+      "note": "El recuadro está repetido en la imagen.",
+      "anchor": "d4",
+      "blocks": [],
+      "places": [
+        "kioto-toji",
+        "kioto-arashiyama",
+        "kioto-kinkaku"
+      ]
+    },
+    {
+      "id": "kioto-5",
+      "dest": [
+        "kioto"
+      ],
+      "map": "kioto",
+      "date": "2027-02-05",
+      "label": "",
+      "title": "Sanjūsangen-dō y centro",
+      "summary": "9:00 Sanjūsangen-dō; almuerzo en Mercado Nishiki; tarde en Palacio Imperial o Castillo Nijō.",
+      "note": "Las dos últimas visitas son alternativas.",
+      "anchor": "d5",
+      "blocks": [],
+      "places": [
+        "kioto-sanjusangen",
+        "kioto-nishiki",
+        "kioto-imperial",
+        "kioto-nijo"
+      ]
+    },
+    {
+      "id": "kioto-6",
+      "dest": [
+        "kioto"
+      ],
+      "map": "kioto",
+      "date": "2027-02-06",
+      "label": "",
+      "title": "Ginkaku-ji y traslado",
+      "summary": "Ginkaku-ji y Camino del Filósofo temprano; JR Special Rapid a Osaka (~30 min según el mapa).",
+      "note": "El mapa advierte mayor afluencia por Año Nuevo chino.",
+      "anchor": "d6",
+      "blocks": [],
+      "places": [
+        "kioto-ginkaku",
+        "kioto-filosofo"
+      ]
+    },
+    {
+      "id": "tokio-6",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-11",
+      "title": "Shinjuku",
+      "summary": "Almuerzo, jardín y microbares",
+      "blocks": [
+        {
+          "start": "08:00",
+          "end": "12:00",
+          "activity": "Mañana libre",
+          "note": "",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:00",
+          "end": "13:30",
+          "activity": "Almuerzo en Shinjuku",
+          "note": "Base 2 sugerida: Shinjuku/Okubo; esta jornada empieza después de almuerzo, como pidieron.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:30",
+          "end": "16:00",
+          "activity": "Jardín Shinjuku Gyoen",
+          "note": "Última entrada a las 16:00; el jardín cierra a las 16:30. Es feriado japonés.",
+          "period": "Tarde"
+        },
+        {
+          "start": "16:00",
+          "end": "18:30",
+          "activity": "Café, descanso y paseo por Shinjuku",
+          "note": "Dejar pausa antes de la noche.",
+          "period": "Tarde"
+        },
+        {
+          "start": "19:00",
+          "end": "22:00",
+          "activity": "Cena y microbares: Omoide Yokocho o Golden Gai",
+          "note": "Locales chicos: seis personas quizás deban dividirse; revisar cover charge y efectivo.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-6-1",
+        "tokio-6-2",
+        "tokio-6-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-7",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-12",
+      "title": "Arte en Roppongi",
+      "summary": "National Art Center y Mori",
+      "blocks": [
+        {
+          "start": "10:00",
+          "end": "12:30",
+          "activity": "National Art Center Tokyo",
+          "note": "Viernes abre 10:00–20:00; entrada y exposición se pagan según muestra. Cierra martes.",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:30",
+          "end": "13:30",
+          "activity": "Almuerzo por Roppongi",
+          "note": "Hay opciones rápidas y restaurantes en Roppongi Hills.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:30",
+          "end": "17:00",
+          "activity": "Mori Art Museum y Tokyo City View",
+          "note": "Revisar exposición, horario y entrada para seis.",
+          "period": "Tarde"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00",
+          "activity": "Cena; alternativa de arte: Borderless en vez de uno de los museos",
+          "note": "Para un día menos intenso, elegir NACT o Mori; Borderless requiere su propia entrada.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-7-1",
+        "tokio-7-2",
+        "tokio-7-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-8",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-13",
+      "title": "Mitaka y Kichijoji",
+      "summary": "Museo Ghibli y parque Inokashira",
+      "blocks": [
+        {
+          "start": "10:00",
+          "end": "13:00",
+          "activity": "Museo Ghibli (entrada anticipada con hora)",
+          "note": "Para febrero la venta abre 10/01 a las 10:00 JST (09/01 a las 22:00 en Santiago); comprar seis.",
+          "period": "Mañana"
+        },
+        {
+          "start": "13:00",
+          "end": "15:00",
+          "activity": "Almuerzo en Kichijoji",
+          "note": "El museo no vende entradas en puerta; confirmar calendario antes de elegir fecha.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "15:00",
+          "end": "20:00",
+          "activity": "Parque Inokashira, tiendas y cena",
+          "note": "Recorrido tranquilo después del museo.",
+          "period": "Tarde / noche"
+        }
+      ],
+      "places": [
+        "tokio-8-1",
+        "tokio-8-2"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-9",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-14",
+      "title": "Ueno y Akihabara",
+      "summary": "Museos, Ameyoko y arcades",
+      "blocks": [
+        {
+          "start": "09:30",
+          "end": "12:30",
+          "activity": "Elegir un museo principal de Ueno",
+          "note": "Elegir Museo Nacional de Tokio, Naturaleza y Ciencia o la exposición Turner. La colección permanente de Arte Occidental estará cerrada.",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:30",
+          "end": "14:00",
+          "activity": "Almuerzo y paseo por Ameyoko",
+          "note": "Zona cercana a los museos y al parque.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "14:00",
+          "end": "17:00",
+          "activity": "Segundo museo o paseo por Ueno Park",
+          "note": "Intenso: sumar museo; relajado: parque, cafés y tiendas.",
+          "period": "Tarde"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00",
+          "activity": "Arcades, videojuegos, merchandising , anime y cena en Akihabara",
+          "note": "Regreso en tren a Shinjuku; cafés temáticos pueden pedir reserva.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-9-1",
+        "tokio-9-2",
+        "tokio-9-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-10",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-15",
+      "title": "Ikebukuro",
+      "summary": "Sunshine City, Pokémon y acuario",
+      "blocks": [
+        {
+          "start": "10:00",
+          "end": "13:00",
+          "activity": "Sunshine City, Pokémon Center y tiendas de anime/manga",
+          "note": "Alternativa cercana a Shinjuku para un día más urbano y bajo techo.",
+          "period": "Mañana"
+        },
+        {
+          "start": "13:00",
+          "end": "15:00",
+          "activity": "Almuerzo en Sunshine City o por Ikebukuro",
+          "note": "Elegir restaurante en el complejo si quieren evitar desplazamientos.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "15:00",
+          "end": "20:00",
+          "activity": "Aquarium u observatorio (según horario), compras y cena (revisar)",
+          "note": "Revisar horario y entradas del acuario para esa fecha.",
+          "period": "Tarde / noche"
+        }
+      ],
+      "places": [
+        "tokio-10-2"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-11",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-16",
+      "title": "Fuji y Kawaguchiko",
+      "summary": "Bus, lago y miradores · según clima",
+      "blocks": [
+        {
+          "start": "07:00",
+          "end": "11:30",
+          "activity": "Excursión al monte Fuji en bus desde Shinjuku",
+          "note": "Bus web ¥2.000 por tramo (¥4.000 ida/vuelta); reservar seis asientos, tarifa de mostrador ¥4.400 ida/vuelta.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:30",
+          "end": "13:00",
+          "activity": "Almuerzo y paseo junto al lago",
+          "note": "Ver visibilidad del Fuji antes de confirmar esta fecha.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:00",
+          "end": "17:00",
+          "activity": "Miradores y recorrido local; plan B si el Fuji no se ve",
+          "note": "Cambiar por un día urbano de Tokio si el pronóstico es desfavorable.",
+          "period": "Tarde"
+        },
+        {
+          "start": "17:00",
+          "end": "20:00",
+          "activity": "Bus de regreso y cena cerca de la base",
+          "note": "Reservar también el regreso; considerar posibles demoras de tráfico.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-11-2",
+        "tokio-11-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "tokio-12",
+      "dest": [
+        "tokio"
+      ],
+      "map": "tokio-2",
+      "date": "2027-02-17",
+      "title": "Harry Potter · Toshimaen",
+      "summary": "Warner Bros. Studio Tour y cena",
+      "blocks": [
+        {
+          "start": "09:00",
+          "end": "13:00",
+          "activity": "Warner Bros. Studio Tour: primera parte",
+          "note": "Ya está dentro del período de venta; comprobar cupo y horario para seis cuanto antes.",
+          "period": "Mañana"
+        },
+        {
+          "start": "13:00",
+          "end": "15:00",
+          "activity": "Almuerzo y Studio Tour",
+          "note": "Dejar tiempo suficiente para comer sin recortar la visita.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "15:00",
+          "end": "18:00",
+          "activity": "Tarde flexible: parque local o Tokyo Tower por fuera",
+          "note": "La torre queda en otro sector. Evaluar según la hora de salida del Studio Tour.",
+          "period": "Tarde"
+        },
+        {
+          "start": "18:00",
+          "end": "21:00",
+          "activity": "Cena",
+          "note": "No sumar otro ticket para dejar margen al grupo.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "tokio-12-2",
+        "tokio-12-3"
+      ],
+      "base": "Alojamiento por definir"
+    },
+    {
+      "id": "kansai-1",
+      "dest": [
+        "nara",
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "",
+      "label": "Día 1 · Fecha por confirmar",
+      "title": "Nara y Minami",
+      "summary": "Parque de Nara y Tōdai-ji; después Mercado Kuromon, Shinsaibashi, Orange Street y Dōtonbori.",
+      "note": "El mapa no indica horarios.",
+      "anchor": "day1",
+      "blocks": [],
+      "places": [
+        "kansai-nara",
+        "kansai-todai",
+        "kansai-kuromon",
+        "kansai-shinsaibashi",
+        "kansai-orange",
+        "kansai-dotonbori"
+      ]
+    },
+    {
+      "id": "kansai-2",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "",
+      "label": "Día 2 · Fecha por confirmar",
+      "title": "Kita y Osaka Sur",
+      "summary": "Castillo de Osaka, Nakazakichō, Umeda Sky Building y, según el resumen, Shinsekai y Abeno Harukas. Tenmangū aparece en la ruta azul.",
+      "note": "Hay diferencias entre las rutas de colores y el resumen; confirmar el orden.",
+      "anchor": "day2",
+      "blocks": [],
+      "places": [
+        "kansai-castle",
+        "kansai-nakazakicho",
+        "kansai-umeda",
+        "kansai-tenmangu",
+        "kansai-shinsekai",
+        "kansai-abeno"
+      ]
+    },
+    {
+      "id": "kansai-3",
+      "dest": [
+        "minoh",
+        "kobe"
+      ],
+      "map": "kansai",
+      "date": "",
+      "label": "Día 3 · Fecha por confirmar",
+      "title": "Minoh y Kobe",
+      "summary": "Katsuo-ji, cascadas de Minoh, Kobe Harborland y Chinatown.",
+      "note": "No se indican horarios.",
+      "anchor": "day3",
+      "blocks": [],
+      "places": [
+        "kansai-katsuo",
+        "kansai-minoh",
+        "kansai-harborland",
+        "kansai-chinatown",
+        "kansai-kobe"
+      ]
+    },
+    {
+      "id": "kansai-4",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "",
+      "label": "Día 4 · Fecha por confirmar",
+      "title": "Universal Studios Japan",
+      "summary": "Día completo en Universal Studios Japan.",
+      "note": "El resumen de la derecha asigna el parque al día 4.",
+      "anchor": "day4",
+      "blocks": [],
+      "places": [
+        "kansai-usj"
+      ]
+    },
+    {
+      "id": "kansai-5",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "",
+      "label": "Día 5 · Fecha por confirmar",
+      "title": "Bahía de Osaka y templos",
+      "summary": "Acuario Kaiyukan, noria Tempozan y Sumiyoshi Taisha, según la ruta y el resumen.",
+      "note": "No se indican horarios.",
+      "anchor": "day5",
+      "blocks": [],
+      "places": [
+        "kansai-aquarium",
+        "kansai-tempozan",
+        "kansai-sumiyoshi",
+        "kansai-bridge"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "tokio-1-1",
+      "dest": "tokio",
+      "day": "tokio-1",
+      "map": "tokio-1",
+      "title": "Sensō-ji · Kaminarimon y Nakamise",
+      "category": "Templos",
+      "icon": "🏯",
+      "coords": [
+        35.71477,
+        139.79666
+      ],
+      "blocks": [
+        0,
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-1-2",
+      "dest": "tokio",
+      "day": "tokio-1",
+      "map": "tokio-1",
+      "title": "Kappabashi Kitchen Town",
+      "category": "Comida y mercados",
+      "icon": "🍵",
+      "coords": [
+        35.7147,
+        139.7895
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-1-3",
+      "dest": "tokio",
+      "day": "tokio-1",
+      "map": "tokio-1",
+      "title": "Samurai Ninja Museum Asakusa",
+      "category": "Museos",
+      "icon": "⚔️",
+      "coords": [
+        35.71153,
+        139.7918
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": true
+    },
+    {
+      "id": "tokio-1-4",
+      "dest": "tokio",
+      "day": "tokio-1",
+      "map": "tokio-1",
+      "title": "Paseo del río Sumida · Asakusa",
+      "category": "Parques y naturaleza",
+      "icon": "🌉",
+      "coords": [
+        35.7108,
+        139.8008
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-2-1",
+      "dest": "tokio",
+      "day": "tokio-2",
+      "map": "tokio-1",
+      "title": "Santuario Meiji y Parque Yoyogi",
+      "category": "Templos",
+      "icon": "⛩️",
+      "coords": [
+        35.6764,
+        139.6993
+      ],
+      "blocks": [
+        0
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-2-2",
+      "dest": "tokio",
+      "day": "tokio-2",
+      "map": "tokio-1",
+      "title": "Takeshita-dori",
+      "category": "Barrios y panoramas",
+      "icon": "🛍️",
+      "coords": [
+        35.67103,
+        139.70518
+      ],
+      "blocks": [
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-2-3",
+      "dest": "tokio",
+      "day": "tokio-2",
+      "map": "tokio-1",
+      "title": "Omotesando y Cat Street",
+      "category": "Barrios y panoramas",
+      "icon": "👟",
+      "coords": [
+        35.66703,
+        139.70635
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-2-4",
+      "dest": "tokio",
+      "day": "tokio-2",
+      "map": "tokio-1",
+      "title": "Shibuya Sky y cruce de Shibuya",
+      "category": "Barrios y panoramas",
+      "icon": "🌇",
+      "coords": [
+        35.65867,
+        139.70198
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-3-1",
+      "dest": "tokio",
+      "day": "tokio-3",
+      "map": "tokio-1",
+      "title": "teamLab Planets",
+      "category": "Museos",
+      "icon": "✨",
+      "coords": [
+        35.6491,
+        139.7898
+      ],
+      "blocks": [
+        0
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-3-2",
+      "dest": "tokio",
+      "day": "tokio-3",
+      "map": "tokio-1",
+      "title": "Toyosu Senkyaku Banrai",
+      "category": "Comida y mercados",
+      "icon": "🍣",
+      "coords": [
+        35.6451,
+        139.7829
+      ],
+      "blocks": [
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-3-3",
+      "dest": "tokio",
+      "day": "tokio-3",
+      "map": "tokio-1",
+      "title": "DiverCity · Gundam y paseo por Odaiba",
+      "category": "Barrios y panoramas",
+      "icon": "🤖",
+      "coords": [
+        35.62416,
+        139.7755
+      ],
+      "blocks": [
+        2,
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-3-4",
+      "dest": "tokio",
+      "day": "tokio-3",
+      "map": "tokio-1",
+      "title": "Tokyo Toyosu Manyo Club",
+      "category": "Barrios y panoramas",
+      "icon": "♨️",
+      "coords": [
+        35.6457,
+        139.7831
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": true
+    },
+    {
+      "id": "tokio-4-2",
+      "dest": "tokio",
+      "day": "tokio-4",
+      "map": "tokio-1",
+      "title": "Tokyo DisneySea",
+      "category": "Barrios y panoramas",
+      "icon": "🎡",
+      "coords": [
+        35.6267,
+        139.8851
+      ],
+      "blocks": [
+        0,
+        1,
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-5-1",
+      "dest": "tokio",
+      "day": "tokio-5",
+      "map": "tokio-1",
+      "title": "Mercado exterior de Tsukiji",
+      "category": "Comida y mercados",
+      "icon": "🐟",
+      "coords": [
+        35.66477,
+        139.77025
+      ],
+      "blocks": [
+        0,
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-5-2",
+      "dest": "tokio",
+      "day": "tokio-5",
+      "map": "tokio-1",
+      "title": "Jardines Hamarikyu · acceso Ōtemon",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
+      "coords": [
+        35.66245,
+        139.76158
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-5-3",
+      "dest": "tokio",
+      "day": "tokio-5",
+      "map": "tokio-1",
+      "title": "Ginza · GINZA SIX como referencia",
+      "category": "Barrios y panoramas",
+      "icon": "🏙️",
+      "coords": [
+        35.66977,
+        139.76418
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-6-1",
+      "dest": "tokio",
+      "day": "tokio-6",
+      "map": "tokio-2",
+      "title": "Shinjuku · zona de almuerzo",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "coords": [
+        35.6896,
+        139.7006
+      ],
+      "blocks": [
+        1,
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-6-2",
+      "dest": "tokio",
+      "day": "tokio-6",
+      "map": "tokio-2",
+      "title": "Jardín Shinjuku Gyoen · puerta Shinjuku",
+      "category": "Parques y naturaleza",
+      "icon": "🌳",
+      "coords": [
+        35.6885,
+        139.7105
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-6-3",
+      "dest": "tokio",
+      "day": "tokio-6",
+      "map": "tokio-2",
+      "title": "Golden Gai u Omoide Yokocho",
+      "category": "Comida y mercados",
+      "icon": "🏮",
+      "coords": [
+        35.6939,
+        139.7048
+      ],
+      "blocks": [
+        4
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-7-1",
+      "dest": "tokio",
+      "day": "tokio-7",
+      "map": "tokio-2",
+      "title": "The National Art Center, Tokyo",
+      "category": "Museos",
+      "icon": "🎨",
+      "coords": [
+        35.6653,
+        139.72643
+      ],
+      "blocks": [
+        0,
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-7-2",
+      "dest": "tokio",
+      "day": "tokio-7",
+      "map": "tokio-2",
+      "title": "Mori Art Museum y Tokyo City View",
+      "category": "Museos",
+      "icon": "🖼️",
+      "coords": [
+        35.66046,
+        139.72926
+      ],
+      "blocks": [
+        2,
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-7-3",
+      "dest": "tokio",
+      "day": "tokio-7",
+      "map": "tokio-2",
+      "title": "teamLab Borderless · Azabudai Hills",
+      "category": "Museos",
+      "icon": "✨",
+      "coords": [
+        35.6628,
+        139.7409
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": true
+    },
+    {
+      "id": "tokio-8-1",
+      "dest": "tokio",
+      "day": "tokio-8",
+      "map": "tokio-2",
+      "title": "Museo Ghibli",
+      "category": "Museos",
+      "icon": "🐈",
+      "coords": [
+        35.69624,
+        139.57042
+      ],
+      "blocks": [
+        0
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-8-2",
+      "dest": "tokio",
+      "day": "tokio-8",
+      "map": "tokio-2",
+      "title": "Parque Inokashira y centro de Kichijoji",
+      "category": "Parques y naturaleza",
+      "icon": "🌳",
+      "coords": [
+        35.703,
+        139.5797
+      ],
+      "blocks": [
+        1,
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-9-1",
+      "dest": "tokio",
+      "day": "tokio-9",
+      "map": "tokio-2",
+      "title": "Parque de Ueno y sus museos",
+      "category": "Museos",
+      "icon": "🏛️",
+      "coords": [
+        35.71476,
+        139.77343
+      ],
+      "blocks": [
+        0,
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-9-2",
+      "dest": "tokio",
+      "day": "tokio-9",
+      "map": "tokio-2",
+      "title": "Ameyoko Shopping Street",
+      "category": "Comida y mercados",
+      "icon": "🍢",
+      "coords": [
+        35.71021,
+        139.77466
+      ],
+      "blocks": [
+        1
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-9-3",
+      "dest": "tokio",
+      "day": "tokio-9",
+      "map": "tokio-2",
+      "title": "Akihabara · zona de la estación",
+      "category": "Barrios y panoramas",
+      "icon": "🎮",
+      "coords": [
+        35.69838,
+        139.77307
+      ],
+      "blocks": [
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-10-2",
+      "dest": "tokio",
+      "day": "tokio-10",
+      "map": "tokio-2",
+      "title": "Sunshine City · Pokémon Center y acuario",
+      "category": "Barrios y panoramas",
+      "icon": "🐠",
+      "coords": [
+        35.7289,
+        139.7197
+      ],
+      "blocks": [
+        0,
+        1,
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-11-2",
+      "dest": "tokio",
+      "day": "tokio-11",
+      "map": "tokio-2",
+      "title": "Estación Kawaguchiko",
+      "category": "Barrios y panoramas",
+      "icon": "🚉",
+      "coords": [
+        35.49825,
+        138.7688
+      ],
+      "blocks": [
+        0,
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-11-3",
+      "dest": "tokio",
+      "day": "tokio-11",
+      "map": "tokio-2",
+      "title": "Orilla sur del lago Kawaguchi",
+      "category": "Parques y naturaleza",
+      "icon": "🏔️",
+      "coords": [
+        35.5098,
+        138.7704
+      ],
+      "blocks": [
+        1,
+        2
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-12-2",
+      "dest": "tokio",
+      "day": "tokio-12",
+      "map": "tokio-2",
+      "title": "Warner Bros. Studio Tour Tokyo",
+      "category": "Barrios y panoramas",
+      "icon": "🪄",
+      "coords": [
+        35.74397,
+        139.6519
+      ],
+      "blocks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "optional": false
+    },
+    {
+      "id": "tokio-12-3",
+      "dest": "tokio",
+      "day": "tokio-12",
+      "map": "tokio-2",
+      "title": "Tokyo Tower · exterior opcional",
+      "category": "Barrios y panoramas",
+      "icon": "🗼",
+      "coords": [
+        35.65858,
+        139.74543
+      ],
+      "blocks": [
+        2
+      ],
+      "optional": true
+    },
+    {
+      "id": "kioto-fushimi",
+      "dest": "kioto",
+      "day": "kioto-2",
+      "map": "kioto",
+      "title": "Fushimi Inari",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Santuario conocido por sus senderos de torii.",
+      "note": "Martes 2 al atardecer, después de dejar las maletas.",
+      "anchor": "fushimi",
+      "optional": false,
+      "when": "2 feb"
+    },
+    {
+      "id": "kioto-tower",
+      "dest": "kioto",
+      "day": "kioto-2",
+      "map": "kioto",
+      "title": "Kyoto Tower",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Torre panorámica junto a la estación.",
+      "note": "Martes 2 por la noche.",
+      "anchor": "tower",
+      "optional": false,
+      "when": "2 feb"
+    },
+    {
+      "id": "kioto-station",
+      "dest": "kioto",
+      "day": "kioto-2",
+      "map": "kioto",
+      "title": "Estación de Kioto",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Punto de llegada y salida de la ciudad.",
+      "note": "Martes 2: Nozomi desde Tokio, 10:00–12:00 según el mapa. Sábado 6: JR Special Rapid a Osaka (~30 min según el mapa).",
+      "anchor": "station",
+      "optional": false,
+      "when": "2 y 6 feb"
+    },
+    {
+      "id": "kioto-nintendo",
+      "dest": "kioto",
+      "day": "kioto-3",
+      "map": "kioto",
+      "title": "Nintendo Museum (Ogura)",
+      "category": "Museos",
+      "icon": "🎮",
+      "description": "Museo dedicado a la historia de Nintendo.",
+      "note": "Miércoles 3 a las 10:00, sujeto al sorteo. El mapa indica resultado el 1 de diciembre y pago hasta el 7 de diciembre a las 23:59 JST; si toca el 4 o 5, reordenar.",
+      "anchor": "nintendo",
+      "optional": false,
+      "when": "3 feb"
+    },
+    {
+      "id": "kioto-kiyomizu",
+      "dest": "kioto",
+      "day": "kioto-3",
+      "map": "kioto",
+      "title": "Kiyomizu-dera",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo de Higashiyama.",
+      "note": "Miércoles 3 por la tarde; combinar con la pagoda Yasaka y Gion.",
+      "anchor": "kiyomizu",
+      "optional": false,
+      "when": "3 feb"
+    },
+    {
+      "id": "kioto-yasaka",
+      "dest": "kioto",
+      "day": "kioto-3",
+      "map": "kioto",
+      "title": "Pagoda Yasaka",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Pagoda de Higashiyama, incluida en el recuadro del miércoles.",
+      "note": "Miércoles 3 por la tarde, junto con Kiyomizu-dera y Gion.",
+      "anchor": "yasaka",
+      "optional": false,
+      "when": "3 feb"
+    },
+    {
+      "id": "kioto-gion",
+      "dest": "kioto",
+      "day": "kioto-3",
+      "map": "kioto",
+      "title": "Gion",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Barrio histórico de Kioto.",
+      "note": "Miércoles 3 por la tarde, después del Nintendo Museum.",
+      "anchor": "gion",
+      "optional": false,
+      "when": "3 feb"
+    },
+    {
+      "id": "kioto-pontocho",
+      "dest": "kioto",
+      "day": "kioto-3",
+      "map": "kioto",
+      "title": "Pontochō",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "description": "Callejón de restaurantes junto al sector del río.",
+      "note": "Miércoles 3: cena en Pontochō, después de Higashiyama y Gion.",
+      "anchor": "pontocho",
+      "optional": false,
+      "when": "3 feb"
+    },
+    {
+      "id": "kioto-toji",
+      "dest": "kioto",
+      "day": "kioto-4",
+      "map": "kioto",
+      "title": "Tō-ji",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo y pagoda de Kioto.",
+      "note": "Jueves 4 a las 8:30, antes de Arashiyama.",
+      "anchor": "toji",
+      "optional": false,
+      "when": "4 feb"
+    },
+    {
+      "id": "kioto-arashiyama",
+      "dest": "kioto",
+      "day": "kioto-4",
+      "map": "kioto",
+      "title": "Arashiyama",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
+      "description": "Bosque de bambú y paseo junto al río.",
+      "note": "Jueves 4, alrededor de las 10:30, después de Tō-ji.",
+      "anchor": "arashiyama",
+      "optional": false,
+      "when": "4 feb"
+    },
+    {
+      "id": "kioto-kinkaku",
+      "dest": "kioto",
+      "day": "kioto-4",
+      "map": "kioto",
+      "title": "Kinkaku-ji",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo del Pabellón Dorado.",
+      "note": "Jueves 4 por la tarde, alrededor de las 15:00.",
+      "anchor": "kinkaku",
+      "optional": false,
+      "when": "4 feb"
+    },
+    {
+      "id": "kioto-sanjusangen",
+      "dest": "kioto",
+      "day": "kioto-5",
+      "map": "kioto",
+      "title": "Sanjūsangen-dō",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo conocido por su gran salón de estatuas.",
+      "note": "Viernes 5 a las 9:00.",
+      "anchor": "sanjusangen",
+      "optional": false,
+      "when": "5 feb"
+    },
+    {
+      "id": "kioto-nishiki",
+      "dest": "kioto",
+      "day": "kioto-5",
+      "map": "kioto",
+      "title": "Mercado Nishiki",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "description": "Mercado para recorrer puestos y almorzar.",
+      "note": "Viernes 5, después de Sanjūsangen-dō.",
+      "anchor": "nishiki",
+      "optional": false,
+      "when": "5 feb"
+    },
+    {
+      "id": "kioto-imperial",
+      "dest": "kioto",
+      "day": "kioto-5",
+      "map": "kioto",
+      "title": "Palacio Imperial",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Recinto imperial en el centro de Kioto.",
+      "note": "Viernes 5 por la tarde, como alternativa al Castillo Nijō.",
+      "anchor": "imperial",
+      "optional": true,
+      "when": "5 feb"
+    },
+    {
+      "id": "kioto-nijo",
+      "dest": "kioto",
+      "day": "kioto-5",
+      "map": "kioto",
+      "title": "Castillo Nijō",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Castillo histórico; una de las alternativas de la tarde.",
+      "note": "Viernes 5: Palacio Imperial o Castillo Nijō.",
+      "anchor": "nijo",
+      "optional": true,
+      "when": "5 feb"
+    },
+    {
+      "id": "kioto-ginkaku",
+      "dest": "kioto",
+      "day": "kioto-6",
+      "map": "kioto",
+      "title": "Ginkaku-ji",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo del Pabellón de Plata.",
+      "note": "Sábado 6 temprano, junto al Camino del Filósofo, antes de viajar a Osaka.",
+      "anchor": "ginkaku",
+      "optional": false,
+      "when": "6 feb"
+    },
+    {
+      "id": "kioto-filosofo",
+      "dest": "kioto",
+      "day": "kioto-6",
+      "map": "kioto",
+      "title": "Camino del Filósofo",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
+      "description": "Paseo peatonal indicado en el recuadro del sábado.",
+      "note": "Sábado 6 temprano, junto a Ginkaku-ji.",
+      "anchor": "filosofo",
+      "optional": false,
+      "when": "6 feb"
+    },
+    {
+      "id": "kansai-nara",
+      "dest": "nara",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Parque de Nara",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
+      "description": "Parque conocido por sus ciervos.",
+      "note": "Día 1: Nara y Minami. También aparece en el pequeño mapa inferior izquierdo.",
+      "anchor": "nara",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-todai",
+      "dest": "nara",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Tōdai-ji",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo de Nara, incluido en la visita al parque.",
+      "note": "Día 1, antes de Minami.",
+      "anchor": "todai",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-kuromon",
+      "dest": "osaka",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Mercado Kuromon",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "description": "Mercado de comida y productos locales.",
+      "note": "Día 1, sector Minami.",
+      "anchor": "kuromon",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-shinsaibashi",
+      "dest": "osaka",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Shinsaibashi",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Zona comercial de Minami.",
+      "note": "Día 1, junto a Kuromon y Dōtonbori.",
+      "anchor": "shinsaibashi",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-orange",
+      "dest": "osaka",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Orange Street",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Calle de tiendas, diseño y cafés.",
+      "note": "Día 1, marcada en la ruta de Minami.",
+      "anchor": "orange",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-dotonbori",
+      "dest": "osaka",
+      "day": "kansai-1",
+      "map": "kansai",
+      "title": "Dōtonbori",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "description": "Zona de ocio, restaurantes y el canal.",
+      "note": "Día 1, sector Minami.",
+      "anchor": "dotonbori",
+      "optional": false,
+      "when": "Día 1"
+    },
+    {
+      "id": "kansai-castle",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Castillo de Osaka",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Castillo y parque de Osaka.",
+      "note": "Día 2, sector Kita y central.",
+      "anchor": "castle",
+      "optional": false,
+      "when": "Día 2"
+    },
+    {
+      "id": "kansai-nakazakicho",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Nakazakichō",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Barrio de calles pequeñas y cafés.",
+      "note": "Día 2, sector Kita y central.",
+      "anchor": "nakazakicho",
+      "optional": false,
+      "when": "Día 2"
+    },
+    {
+      "id": "kansai-umeda",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Umeda Sky Building",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Edificio con vistas panorámicas.",
+      "note": "Día 2, según el resumen de Kita y Osaka Sur.",
+      "anchor": "umeda",
+      "optional": false,
+      "when": "Día 2"
+    },
+    {
+      "id": "kansai-tenmangu",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Osaka Tenmangū",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Santuario de Osaka.",
+      "note": "Día 2, marcado en la ruta azul central.",
+      "anchor": "tenmangu",
+      "optional": false,
+      "when": "Día 2"
+    },
+    {
+      "id": "kansai-shinsekai",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Shinsekai",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Barrio tradicional de ocio y comida.",
+      "note": "El resumen lo incluye en el día 2; confirmar el orden de Osaka Sur.",
+      "anchor": "shinsekai",
+      "optional": false,
+      "when": "Día 2 / sur"
+    },
+    {
+      "id": "kansai-abeno",
+      "dest": "osaka",
+      "day": "kansai-2",
+      "map": "kansai",
+      "title": "Abeno Harukas",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Rascacielos con vistas panorámicas.",
+      "note": "El resumen lo incluye en el día 2; el mapa usa otros colores para Osaka Sur.",
+      "anchor": "abeno",
+      "optional": false,
+      "when": "Día 2 / sur"
+    },
+    {
+      "id": "kansai-katsuo",
+      "dest": "minoh",
+      "day": "kansai-3",
+      "map": "kansai",
+      "title": "Katsuo-ji",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Templo asociado a la visita a Minoh.",
+      "note": "Día 3: templo, cascadas de Minoh y Kobe.",
+      "anchor": "katsuo",
+      "optional": false,
+      "when": "Día 3"
+    },
+    {
+      "id": "kansai-minoh",
+      "dest": "minoh",
+      "day": "kansai-3",
+      "map": "kansai",
+      "title": "Cascadas de Minoh",
+      "category": "Parques y naturaleza",
+      "icon": "🌿",
+      "description": "Paseo de naturaleza y cascadas.",
+      "note": "Día 3, junto a Katsuo-ji; considerar las condiciones de invierno.",
+      "anchor": "minoh",
+      "optional": false,
+      "when": "Día 3"
+    },
+    {
+      "id": "kansai-harborland",
+      "dest": "kobe",
+      "day": "kansai-3",
+      "map": "kansai",
+      "title": "Kobe Harborland",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Zona portuaria de Kobe.",
+      "note": "Día 3; la visita figura en el resumen de la derecha.",
+      "anchor": "harborland",
+      "optional": false,
+      "when": "Día 3"
+    },
+    {
+      "id": "kansai-chinatown",
+      "dest": "kobe",
+      "day": "kansai-3",
+      "map": "kansai",
+      "title": "Chinatown de Kobe (Nankinmachi)",
+      "category": "Comida y mercados",
+      "icon": "🍜",
+      "description": "Barrio chino de Kobe.",
+      "note": "Día 3; figura en el resumen de la derecha.",
+      "anchor": "chinatown",
+      "optional": false,
+      "when": "Día 3"
+    },
+    {
+      "id": "kansai-kobe",
+      "dest": "kobe",
+      "day": "kansai-3",
+      "map": "kansai",
+      "title": "Kobe",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Visita a Kobe después del sector Minoh.",
+      "note": "Día 3: Harborland y Chinatown según el recuadro.",
+      "anchor": "kobe",
+      "optional": false,
+      "when": "Día 3"
+    },
+    {
+      "id": "kansai-usj",
+      "dest": "osaka",
+      "day": "kansai-4",
+      "map": "kansai",
+      "title": "Universal Studios Japan (USJ)",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Parque temático; jornada completa.",
+      "note": "El resumen de la derecha reserva el día 4 para USJ. La ilustración es esquemática: el parque está en Osaka, no en Kobe.",
+      "anchor": "usj",
+      "optional": false,
+      "when": "Día 4"
+    },
+    {
+      "id": "kansai-aquarium",
+      "dest": "osaka",
+      "day": "kansai-5",
+      "map": "kansai",
+      "title": "Acuario Kaiyukan",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Acuario de la zona de la bahía de Osaka.",
+      "note": "Día 5: zona de la bahía y templos.",
+      "anchor": "aquarium",
+      "optional": false,
+      "when": "Día 5"
+    },
+    {
+      "id": "kansai-tempozan",
+      "dest": "osaka",
+      "day": "kansai-5",
+      "map": "kansai",
+      "title": "Noria Tempozan",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Noria junto al área de la bahía.",
+      "note": "Día 5, junto al acuario.",
+      "anchor": "tempozan",
+      "optional": false,
+      "when": "Día 5"
+    },
+    {
+      "id": "kansai-sumiyoshi",
+      "dest": "osaka",
+      "day": "kansai-5",
+      "map": "kansai",
+      "title": "Sumiyoshi Taisha",
+      "category": "Templos",
+      "icon": "⛩️",
+      "description": "Santuario de Osaka Sur.",
+      "note": "Día 5, según la ruta naranja y el resumen de la bahía.",
+      "anchor": "sumiyoshi",
+      "optional": false,
+      "when": "Día 5"
+    },
+    {
+      "id": "kansai-bridge",
+      "dest": "osaka",
+      "day": "kansai-5",
+      "map": "kansai",
+      "title": "Puente de Sumiyoshi",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Puente arqueado ilustrado en el recinto de Sumiyoshi.",
+      "note": "Día 5, como parte de la visita al santuario.",
+      "anchor": "bridge",
+      "optional": false,
+      "when": "Día 5"
+    },
+    {
+      "id": "kansai-nakanoshima",
+      "dest": "osaka",
+      "day": "",
+      "map": "kansai",
+      "title": "Nakanoshima",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Zona junto al río con edificios y jardines.",
+      "note": "Figura en el mapa central; el día exacto no queda claro en la ilustración.",
+      "anchor": "nakanoshima",
+      "optional": false,
+      "when": "Ruta central"
+    },
+    {
+      "id": "kansai-tsutenkaku",
+      "dest": "osaka",
+      "day": "",
+      "map": "kansai",
+      "title": "Torre Tsūtenkaku",
+      "category": "Barrios y panoramas",
+      "icon": "📍",
+      "description": "Torre emblemática de Shinsekai.",
+      "note": "Figura en Osaka Sur; confirmar el día junto a Shinsekai.",
+      "anchor": "tsutenkaku",
+      "optional": false,
+      "when": "Osaka Sur"
+    }
+  ],
+  "maps": [
+    {
+      "id": "tokio-1",
+      "name": "Tokio · fase 1",
+      "dates": "28 ene – 1 feb",
+      "file": "maps/tokio-fase-1.html",
+      "dest": [
+        "tokio"
+      ]
+    },
+    {
+      "id": "kioto",
+      "name": "Kioto",
+      "dates": "2 – 6 feb",
+      "file": "maps/kioto.html",
+      "dest": [
+        "kioto"
+      ]
+    },
+    {
+      "id": "kansai",
+      "name": "Osaka, Nara, Kobe y Minoh",
+      "dates": "Fechas por confirmar",
+      "file": "maps/osaka-nara-kobe.html",
+      "dest": [
+        "osaka",
+        "nara",
+        "kobe",
+        "minoh"
+      ]
+    },
+    {
+      "id": "tokio-2",
+      "name": "Tokio · fase 2",
+      "dates": "11 – 17 feb",
+      "file": "maps/tokio-fase-2.html",
+      "dest": [
+        "tokio"
+      ]
+    }
+  ],
+  "destinations": [
+    {
+      "id": "tokio",
+      "name": "Tokio",
+      "jp": "東京",
+      "date": "28 ene – 1 feb  /  11 – 17 feb",
+      "image": "media/tokyo.jpg",
+      "caption": "Tokyo Tower y el horizonte de Minato",
+      "position": "center 46%"
+    },
+    {
+      "id": "kioto",
+      "name": "Kioto",
+      "jp": "京都",
+      "date": "2 – 6 feb",
+      "image": "media/kioto.jpg",
+      "caption": "Pagoda de Yasaka",
+      "position": "center 36%"
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "jp": "大阪",
+      "date": "Fechas por confirmar",
+      "image": "media/osaka.jpg",
+      "caption": "Castillo de Osaka",
+      "position": "center 40%"
+    },
+    {
+      "id": "nara",
+      "name": "Nara",
+      "jp": "奈良",
+      "date": "Día 1 en Kansai",
+      "image": "media/nara.jpg",
+      "caption": "Ciervos del Parque de Nara",
+      "position": "center"
+    },
+    {
+      "id": "kobe",
+      "name": "Kobe",
+      "jp": "神戸",
+      "date": "Día 3 en Kansai",
+      "image": "media/kobe.jpg",
+      "caption": "Puerto de Kobe",
+      "position": "center"
+    },
+    {
+      "id": "minoh",
+      "name": "Minoh",
+      "jp": "箕面",
+      "date": "Día 3 en Kansai",
+      "image": "media/minoh.jpg",
+      "caption": "Cascada de Minoh",
+      "position": "center"
+    }
+  ],
+  "alerts": [
+    {
+      "icon": "🎮",
+      "title": "Nintendo Museum · 3 feb",
+      "text": "Si ya postularon, revisar el sorteo el 1 de diciembre. Si quedan seleccionados, el plazo de pago indicado es el 7 de diciembre a las 23:59 JST.",
+      "url": "https://museum.nintendo.com/en/guide/visit-flow/index.html",
+      "place": "kioto-nintendo"
+    },
+    {
+      "icon": "🎡",
+      "title": "DisneySea · 31 ene",
+      "text": "La venta oficial es con fecha fija y hasta dos meses de anticipación. Revisar el calendario oficial para el grupo de seis.",
+      "url": "https://www.tokyodisneyresort.co.jp/en/tds/ticket/purchase.html",
+      "place": "tokio-4-2"
+    },
+    {
+      "icon": "🐈",
+      "title": "Museo Ghibli · 13 feb",
+      "text": "Reserva anticipada. Las entradas de febrero salen el 10 de enero a las 10:00 JST, el 9 de enero a las 22:00 en Chile continental.",
+      "url": "https://www.ghibli-museum.jp/en/tickets/",
+      "place": "tokio-8-1",
+      "price": 1000
+    },
+    {
+      "icon": "🌇",
+      "title": "Shibuya Sky · 29 ene",
+      "text": "Revisar la franja de tarde al abrir la venta, hasta dos semanas antes de la visita.",
+      "url": "https://www.shibuya-scramble-square.com/sky/ticket/",
+      "place": "tokio-2-4",
+      "price": 3400
+    }
+  ]
+}

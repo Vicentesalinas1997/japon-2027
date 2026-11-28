@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="description" content="Mapas ilustrados, itinerario y lugares del viaje familiar a Japón en 2027.">
+  <title>Japón 2027 · Guía de viaje</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#inicio"><img src="icons/icon-192.png" width="36" height="36" alt=""><span>Japón <b>2027</b></span></a>
+      <nav class="primary" aria-label="Navegación principal">
+        <a href="#inicio" data-nav="inicio">Inicio</a>
+        <a href="#itinerario" data-nav="itinerario">Itinerario</a>
+        <a href="#mapas" data-nav="mapas">Mapas</a>
+        <a href="#preparar" data-nav="preparar">Preparar</a>
+      </nav>
+      <a class="offline-chip" id="offline-chip" href="#preparar"><span aria-hidden="true"></span> Sin conexión</a>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1"><p class="loading">Cargando la guía…</p></main>
+  <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="#inicio" data-nav="inicio"><span aria-hidden="true">⌂</span>Inicio</a>
+    <a href="#itinerario" data-nav="itinerario"><span aria-hidden="true">▤</span>Itinerario</a>
+    <a href="#mapas" data-nav="mapas"><span aria-hidden="true">◇</span>Mapas</a>
+    <a href="#preparar" data-nav="preparar"><span aria-hidden="true">↓</span>Preparar</a>
+  </nav>
+  <dialog id="detalle" aria-labelledby="ficha-titulo"></dialog>
+  <p id="mensaje" role="status" aria-live="polite" class="toast" hidden></p>
+  <noscript>Activa JavaScript para consultar el itinerario. Puedes abrir los mapas directamente en la carpeta maps.</noscript>
+</body>
+</html>

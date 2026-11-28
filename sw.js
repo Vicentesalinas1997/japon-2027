@@ -1,0 +1,40 @@
+importScripts('./offline.js')
+
+const {cache, shell, extras} = JAPON_OFFLINE
+const resolve = path => new URL(path, self.registration.scope).href
+const assets = new Set([...shell, ...extras].map(resolve))
+const root = resolve('./')
+const index = resolve('./index.html')
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cache).then(storage => storage.addAll(shell)))
+})
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith('japon-2027-beta-') && key !== cache) await caches.delete(key)
+    }
+    await self.clients.claim()
+  })())
+})
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return
+  const url = new URL(event.request.url)
+  url.hash = ''
+  const key = url.href === root ? index : url.href
+  if (!assets.has(key)) return
+  event.respondWith((async () => {
+    const storage = await caches.open(cache)
+    const saved = await storage.match(key)
+    if (saved) return saved
+    try {
+      return await fetch(event.request)
+    } catch (error) {
+      if (event.request.mode !== 'navigate') throw error
+      return new Response(
+        '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Mapa pendiente</title><body style="font:1rem system-ui;padding:2rem;background:#f7f1e7"><h1>Mapa pendiente de descarga</h1><p>Cuando tengas conexión, entra a Preparar y guarda todos los mapas.</p><a href="../#preparar">Volver a la guía</a></body></html>',
+        {status:503,headers:{'Content-Type':'text/html; charset=UTF-8'}}
+      )
+    }
+  })())
+})

@@ -1,0 +1,601 @@
+import './offline.js'
+
+const root = document.querySelector('#contenido')
+const dialog = document.querySelector('#detalle')
+const chip = document.querySelector('#offline-chip')
+const toast = document.querySelector('#mensaje')
+const storeKey = 'japon2027-progreso-v1'
+const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const keyFor = value => String(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()
+const dateLabel = iso => new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(iso + 'T12:00:00Z'))
+const japanDate = () => {
+  const parts = new Intl.DateTimeFormat('en',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+  return ['year','month','day'].map(type => parts.find(part => part.type === type).value).join('-')
+}
+const statusText = {visited:'Visitado',skipped:'Descartado',pending:'Pendiente'}
+const photoCredit = [
+  ['Tokio · David Kernan','Minato_City,_Tokyo,_Japan.jpg','CC BY 4.0','by/4.0'],
+  ['Kioto · Piet Parkiet','Yasaka_Pagode.jpg','CC BY 4.0','by/4.0'],
+  ['Osaka · 663highland','Osaka_Castle_03bs3200.jpg','CC BY 2.5','by/2.5'],
+  ['Nara · Balon Greyjoy','20190121_Nara_deer-8.jpg','CC0 1.0','zero/1.0'],
+  ['Kobe · Dudva','Kobe_skyline_and_Harbor_Highway.jpg','CC0 1.0','zero/1.0'],
+  ['Minoh · 663highland','Minoh_Falls_Minoh_Osaka_pref_Japan08s3.jpg','CC BY 2.5','by/2.5']
+]
+const phrases = [
+  ['Disculpe','すみません','Sumimasen'],
+  ['Muchas gracias','ありがとうございます','Arigatō gozaimasu'],
+  ['¿Dónde está la estación?','駅はどこですか？','Eki wa doko desu ka?'],
+  ['¿Tiene una mesa para seis?','6人ですが、席はありますか？','Roku-nin desu ga, seki wa arimasu ka?'],
+  ['¿Puedo pagar con tarjeta?','カードで払えますか？','Kādo de haraemasu ka?'],
+  ['La cuenta, por favor','お会計をお願いします','Okaikei o onegai shimasu']
+]
+
+let trip, byPlace, byDay, byMap, byCity, state
+let offline = {available:false,count:0,total:0,busy:false,message:''}
+let toastTimer
+let filters = {city:'',query:'',day:'',category:'',status:''}
+let activePlace
+let installPrompt
+let editingOrder = ''
+const pesos = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP'}).format(amount)
+const yen = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'JPY'}).format(amount)
+
+const today = () => {
+  const now = japanDate()
+  return trip.days.find(day => day.date && day.date >= now)
+}
+const dayLabel = day => day.date ? dateLabel(day.date) : day.label
+const currentDay = day => day?.date === japanDate()
+const mapHref = (map, anchor) => '#plano/' + map.id + (anchor ? '/' + anchor : '')
+const placesOf = day => day.places.map(id => byPlace.get(id))
+const statusOf = place => state.marks[place.id] ?? 'pending'
+const favorite = place => state.favorites.includes(place.id)
+const btn = (label, href, style = '') => `<a class="btn ${style}" href="${safe(href)}">${safe(label)}</a>`
+const out = (label, href, style = '') => `<a class="btn ${style}" href="${safe(href)}" target="_blank" rel="noopener noreferrer">${safe(label)} ↗</a>`
+const tag = value => `<span class="icon" aria-hidden="true">${safe(value)}</span>`
+const options = (items, current) => items.map(([val, label]) => `<option value="${safe(val)}"${val === current ? ' selected' : ''}>${safe(label)}</option>`).join('')
+const pageHead = (caption,title,description) => `<header class="page-head"><p class="kicker">${safe(caption)}</p><h1>${safe(title)}</h1><p class="muted">${safe(description)}</p></header>`
+const foot = `<footer class="footer"><span>Japón 2027 · Guía de viaje familiar</span><a href="#creditos">Fuentes y créditos</a></footer>`
+
+function cleanState(value) {
+  const marks = Object.fromEntries(Object.entries(value?.marks ?? {}).filter(([id,status]) => byPlace.has(id) && ['visited','skipped'].includes(status)))
+  const favorites = Array.isArray(value?.favorites) ? [...new Set(value.favorites.filter(id => byPlace.has(id)))] : []
+  const orders = {}
+  for (const [id, order] of Object.entries(value?.orders ?? {})) {
+    const blocks = byDay.get(id)?.blocks
+    if (blocks && Array.isArray(order) && order.length === blocks.length && new Set(order).size === blocks.length &&
+        order.every(index => Number.isInteger(index) && index >= 0 && index < blocks.length)) orders[id] = order
+  }
+  const rate = Number(value?.rate)
+  return {marks,favorites,orders,rate:rate > 0 && rate <= 1000 ? rate : 6.34,theme:['light','dark'].includes(value?.theme) ? value.theme : 'auto'}
+}
+function readState() {
+  try {return cleanState(JSON.parse(localStorage.getItem(storeKey)))}
+  catch {return cleanState(null)}
+}
+function saveState() {
+  try {localStorage.setItem(storeKey,JSON.stringify(state))}
+  catch {message('El navegador bloqueó el almacenamiento. Exporta el progreso antes de salir.')}
+}
+function message(text) {
+  clearTimeout(toastTimer)
+  toast.textContent = text
+  toast.hidden = false
+  toastTimer = setTimeout(() => {toast.hidden = true},4500)
+}
+function matchRoute() {
+  const [section = 'inicio', id = '', anchor = ''] = location.hash.slice(1).split('/')
+  if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
+  return ['inicio','itinerario','mapas','preparar','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
+}
+
+function homePage() {
+  const day = today()
+  const start = trip.days.find(d => d.date)?.date
+  const remaining = Math.max(0,Math.round((Date.parse(start)-Date.parse(japanDate()))/86400000))
+  const visited = Object.values(state.marks).filter(x => x === 'visited').length
+  const pct = Math.round(visited/trip.places.length*100)
+  const caption = remaining ? `${remaining} ${remaining === 1 ? 'día' : 'días'}` : (day ? 'En Japón' : 'Viaje finalizado')
+  const reservations = trip.alerts.map(alert => `
+    <article class="card notice">${tag(alert.icon)}<div><h3>${safe(alert.title)}</h3>
+    <p class="small muted">${safe(alert.text)}</p>
+    ${out('Ver sitio oficial',alert.url)}</div></article>`).join('')
+  return `
+    <section class="hero" aria-labelledby="inicio-titulo"><img src="media/tokyo.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-content">
+        <p class="kicker">28 de enero – 17 de febrero</p>
+        <h1 class="hero-title" id="inicio-titulo">Japón <em>2027</em></h1>
+        <p class="hero-copy">Los mapas y panoramas de nuestro viaje en familia, listos para llevar en el bolsillo.</p>
+        <div class="actions">
+          ${btn(currentDay(day) ? 'Ver plan de hoy' : 'Ver itinerario',day ? '#itinerario/'+day.id : '#itinerario','light-button')}
+          ${btn('Abrir mapas','#mapas','ghost')}
+        </div>
+      </div>
+      <p class="hero-credit">Minato, Tokio · <a href="#creditos">David Kernan</a></p>
+    </section>
+    <div class="wrap">
+      <div class="summary-grid">
+        <article class="quick">${tag('◷')}<div><span class="kicker">Primer día del itinerario</span><p class="display">${caption}</p><p class="muted small">${dayLabel(trip.days[0])} · Tokio</p></div></article>
+        <article class="quick">${tag('⌖')}<div><span class="kicker">${currentDay(day) ? 'Hoy en Japón' : 'Próximo día con fecha'}</span><p class="display">${safe(day?.title ?? 'Viaje finalizado')}</p>${day ? `<a class="small" href="#itinerario/${day.id}">${safe(dayLabel(day))} →</a>`:''}</div></article>
+        <article class="quick">${tag('✓')}<div><span class="kicker">Lugares visitados</span><p class="display">${visited} / ${trip.places.length}</p><p class="muted small">${pct}% del viaje</p></div></article>
+      </div>
+      <section class="section" aria-labelledby="destinos"><div class="section-head"><h2 id="destinos">Nuestros destinos</h2><a href="#mapas">Todos los mapas →</a></div>
+        <div class="grid three">${trip.destinations.map(city => `
+          <a class="tile" href="#mapas/${city.id}"><img loading="lazy" src="${safe(city.image)}" style="object-position:${safe(city.position)}" alt="${safe(city.caption)}">
+          <div><span class="display">${safe(city.name)}</span><small>${safe(city.date)}</small></div>
+          <span class="jp" lang="ja">${safe(city.jp)}</span></a>`).join('')}</div>
+      </section>
+      <section class="section reservations" aria-labelledby="reservas"><div class="section-head"><h2 id="reservas">Reservas por revisar</h2></div>
+        <div class="grid three">${reservations}</div>
+      </section>
+    </div>`
+}
+
+function blockHTML(block, controls = '') {
+  return `<li class="block">
+    <p><time datetime="${safe(block.start)}">${safe(block.start)}</time>–<time datetime="${safe(block.end)}">${safe(block.end)}</time></p>
+    <div><h3>${safe(block.activity)}</h3>${block.note ? `<p class="muted small">${safe(block.note)}</p>` : ''}${controls}</div>
+  </li>`
+}
+function itineraryPage(id) {
+  const active = byDay.get(id) ?? today() ?? trip.days[0]
+  const currentMap = byMap.get(active.map)
+  const days = trip.days.filter(day => day.map === active.map)
+  const order = state.orders[active.id] ?? active.blocks.map((_,index) => index)
+  const places = placesOf(active)
+  const editing = editingOrder === active.id
+  return `<div class="wrap">
+    ${pageHead('Enero y febrero · 2027','Itinerario','Consulta el horario por día. Las fechas sin confirmar siguen en el orden del mapa familiar.')}
+    <nav class="tabs" aria-label="Bloques del itinerario">${trip.maps.map(map => {
+      const first = trip.days.find(day => day.map === map.id)
+      return `<a class="btn tab" href="#itinerario/${first.id}"${currentMap.id === map.id ? ' aria-current="page"' : ''}>${safe(map.name)}</a>`
+    }).join('')}</nav>
+    <div class="itinerary">
+      <nav class="day-list" aria-label="Días del bloque">${days.map(day => `
+        <a class="day-link" href="#itinerario/${day.id}"${day.id === active.id ? ' aria-current="date"' : ''}>
+          <span class="small muted">${safe(dayLabel(day))}</span><strong>${safe(day.title)}</strong>
+        </a>`).join('')}</nav>
+      <article class="card" aria-labelledby="dia-titulo">
+        <p class="kicker">${safe(dayLabel(active))}${currentDay(active) ? ' · Hoy' : ''}</p>
+        <h2 id="dia-titulo">${safe(active.title)}</h2><p>${safe(active.summary)}</p>
+        ${active.note ? `<p class="muted small">${safe(active.note)}</p>` : ''}
+        ${active.base ? `<p class="muted small">${safe(active.base)}</p>` : ''}
+        
+        ${order.length > 1 ? `<button class="btn order-toggle" data-action="edit-order" data-day="${active.id}" type="button" aria-pressed="${editing}">${editing ? 'Terminar de ordenar' : 'Editar orden'}</button>` : ''}
+        ${order.length ? `<ol class="timeline">${order.map((index, position) => blockHTML(active.blocks[index],
+          editing ? `<div class="order-actions">
+            <button class="btn" type="button" data-move="-1" data-index="${index}" data-day="${active.id}"${position === 0 ? ' disabled' : ''} aria-label="Subir ${safe(active.blocks[index].activity)}">↑</button>
+            <button class="btn" type="button" data-move="1" data-index="${index}" data-day="${active.id}"${position === order.length-1 ? ' disabled' : ''} aria-label="Bajar ${safe(active.blocks[index].activity)}">↓</button>
+          </div>` : '')).join('')}</ol>` : ''}
+        ${places.length ? `<h3>Lugares del día</h3><div class="place-pills">${places.map(place => `
+          <button class="btn" type="button" data-place="${place.id}"${statusOf(place) === 'visited' ? ' data-visited="true"' : ''}>
+            <span aria-hidden="true">${safe(statusOf(place) === 'visited' ? '✓' : place.icon)}</span> ${safe(place.title)}
+          </button>`).join('')}</div>` : ''}
+        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,active.anchor),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}</div>
+      </article>
+    </div>
+  </div>`
+}
+
+function mapPage(id) {
+  const city = byCity.get(id)
+  if (filters.city !== (city?.id ?? '')) filters = {city:city?.id ?? '',query:'',day:'',category:'',status:''}
+  const maps = city ? trip.maps.filter(map => map.dest.includes(city.id)) : trip.maps
+  const dayOptions = trip.days.filter(day => !city || day.dest.includes(city.id))
+  return `<div class="wrap">
+    ${pageHead('Mapas ilustrados',city?.name ?? 'Mapas y lugares','Abre un plano para ampliar, desplazar y tocar sus puntos. Aquí puedes buscar lugares y guardar tu progreso.')}
+    <nav class="tabs" aria-label="Filtrar por destino">${[['','Todos'],...trip.destinations.map(city => [city.id,city.name])].map(([key,title]) =>
+      `<a class="btn tab" href="#mapas${key ? '/'+key : ''}"${key === filters.city ? ' aria-current="page"' : ''}>${safe(title)}</a>`).join('')}</nav>
+    <section class="map-section grid two" aria-label="Planos">${maps.map(map => `<article class="card map-card">
+      <div class="cover"><img src="media/map-${map.id}.jpg" alt="" loading="lazy"></div>
+      <p class="kicker">${safe(map.dates)}</p><h3>${safe(map.name)}</h3>
+      <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(map.file)}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
+    </article>`).join('')}</section>
+    <section class="section" aria-labelledby="lugares-titulo">
+      <div class="section-head"><h2 id="lugares-titulo">Lugares</h2></div>
+      <div class="filters" role="search" aria-label="Buscar lugares">
+        <label>Nombre<input id="f-query" type="search" placeholder="Asakusa, Nintendo…" value="${safe(filters.query)}"></label>
+        <label>Día<select id="f-day">${options([['','Todos los días'],...dayOptions.map(day => [day.id,dayLabel(day)+' · '+day.title])],filters.day)}</select></label>
+        <label>Categoría<select id="f-category">${options([['','Todas'],...[...new Set(trip.places.map(place => place.category))].sort().map(value => [value,value])],filters.category)}</select></label>
+        <label>Estado<select id="f-status">${options([['','Todos'],...Object.entries(statusText),['favorite','Favoritos']],filters.status)}</select></label>
+      </div>
+      <p id="results-count" class="muted small" role="status"></p>
+      <div id="results" class="results grid two"></div>
+    </section>
+  </div>`
+}
+function renderPlaces() {
+  const list = document.querySelector('#results')
+  if (!list) return
+  const cities = filters.city ? [filters.city] : trip.destinations.map(city => city.id)
+  const term = keyFor(filters.query.trim())
+  const items = trip.places.filter(place => {
+    const day = byDay.get(place.day)
+    const matchesStatus = filters.status === 'favorite' ? favorite(place) : !filters.status || statusOf(place) === filters.status
+    return cities.includes(place.dest) && (!filters.day || place.day === filters.day) &&
+      (!filters.category || place.category === filters.category) && matchesStatus &&
+      (!term || keyFor([place.title,place.description,day?.title,byCity.get(place.dest).name].join(' ')).includes(term))
+  })
+  document.querySelector('#results-count').textContent = `${items.length} ${items.length === 1 ? 'lugar' : 'lugares'}`
+  list.innerHTML = items.map(place => `<article class="card place-card">
+    <button class="place-open" type="button" data-place="${place.id}">${tag(place.icon)}<span>
+    <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(statusText[statusOf(place)])}</small></span></button>
+    <button class="star" type="button" data-fav="${place.id}" aria-label="Favorito · ${safe(place.title)}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'}</button>
+  </article>`).join('') || '<p class="muted">No encontramos lugares con esos filtros.</p>'
+}
+
+function googleMap(place) {
+  const query = place.coords?.every(n => Number.isFinite(n)) ? place.coords.join(',') : `${place.title}, ${byCity.get(place.dest).name}, Japón`
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)
+}
+function openPlace(place, restore) {
+  if (!place) return
+  activePlace = place
+  const day = byDay.get(place.day)
+  const blocks = place.blocks?.map(index => day.blocks[index]) ?? []
+  const map = byMap.get(place.map)
+  const reservation = trip.alerts.find(alert => alert.place === place.id)
+  const section = [byCity.get(place.dest).name,day ? dayLabel(day) : place.when,place.category].filter(Boolean).join(' · ')
+  dialog.innerHTML = `<div class="dialog-head">
+    <div><p class="kicker">${safe(section)}</p><h2 id="ficha-titulo">${safe(place.title)}</h2></div>
+    <form method="dialog"><button class="btn close" aria-label="Cerrar ficha" autofocus>×</button></form>
+    </div><div class="dialog-body">
+      ${place.optional ? '<p class="small muted">Alternativa del itinerario</p>' : ''}
+      ${place.description ? `<p>${safe(place.description)}</p>` : ''}
+      ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
+      ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
+      ${reservation ? `<div class="card"><h3>Entradas</h3><p class="small">${safe(reservation.text)}</p>
+      ${reservation.price ? `<p class="small muted">${yen(reservation.price)} por adulto · aprox. ${pesos(reservation.price*state.rate)} CLP · ${pesos(reservation.price*state.rate*6)} CLP para 6 adultos.</p>` : ''}
+      ${out('Sitio oficial',reservation.url)}</div>` : ''}
+      <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}${out('Google Maps',googleMap(place))}</div>
+      <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
+      <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
+    </div>`
+  if (!dialog.open) dialog.showModal()
+  if (restore) dialog.querySelector(restore)?.focus()
+}
+
+function preparePage() {
+  const photo = '<p class="muted small">Las fichas y las indicaciones del itinerario se guardan con los planos.</p>'
+  return `<div class="wrap">
+    ${pageHead('Instalación y modo avión','Prepara el viaje','Guarda la guía en cada celular antes de viajar. La prueba final es abrirla en modo avión.')}
+    <div class="prepare-grid grid two">
+      <section class="card"><h2>Guía sin conexión</h2>${photo}
+        <p id="offline-status" class="small" role="status"></p>
+        <progress id="offline-progress" aria-label="Archivos guardados" max="1" value="0"></progress>
+        <div class="actions"><button class="btn primary-button" type="button" data-action="download">Descargar para usar sin señal</button>
+        <button class="btn" type="button" data-action="verify">Verificar descarga</button></div>
+        <p class="small muted">${JAPON_OFFLINE.size} · Cuatro mapas, itinerario y fotos.</p>
+      </section>
+      <section class="card"><h2>Instalar en el celular</h2><ol>
+        <li><b>iPhone.</b> Abrir el enlace en Safari. Tocar <b>Compartir → Agregar a inicio</b>. Activar <b>Abrir como app web</b> si aparece.</li>
+        <li><b>Android.</b> Abrir en Chrome. En el menú, tocar <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
+        <li>Abrir la guía desde el ícono, volver a <b>Preparar</b> y tocar <b>Descargar para usar sin señal</b>.</li>
+      </ol><button ${installPrompt ? '' : 'hidden'} class="btn" type="button" data-action="install">Instalar guía</button></section>
+      <section class="card"><h2>Google Maps en Japón</h2>
+        <p>En la app Google Maps, toca tu perfil → <b>Mapas sin conexión → Seleccionar tu propio mapa</b>. Descarga un área para Tokio y las zonas de Kioto y Kansai que necesiten. Incluye Kawaguchiko si mantienen esa salida.</p>
+        <p class="small muted">Estas descargas quedan en Google Maps. Las rutas en transporte público, a pie y en bicicleta requieren conexión en Google Maps.</p>
+        <div>${out('Instrucciones de Google para iPhone','https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=es')}</div>
+      </section>
+      <section class="card"><h2>Idiomas</h2>
+        <p>Antes de salir, descarga japonés y español en la app Google Traductor para usar los modos que admitan traducción sin conexión.</p>
+        <div>${out('Cómo descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}</div>
+        <details class="drawer"><summary>Frases listas para mostrar</summary><div class="grid">
+          ${phrases.map(([title,jp,sound]) => `<button class="phrase" type="button" data-phrase="${safe(jp)}" data-title="${safe(title)}">
+            ${safe(title)}<span lang="ja">${safe(jp)}</span><small>${safe(sound)}</small></button>`).join('')}
+        </div></details>
+      </section>
+      <section class="card"><h2>Tu progreso</h2><p>Las visitas y los favoritos se guardan en este dispositivo. Puedes respaldarlos o moverlos a otro celular con un archivo JSON.</p>
+        <div class="actions"><button class="btn" type="button" data-action="export">Exportar progreso</button>
+        <button class="btn" type="button" data-action="import">Importar progreso</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden></div>
+        <p class="small muted">Al importar se combinan los registros. Para un mismo lugar se usa el estado del archivo.</p>
+      </section>
+      <section class="card"><h2>Yen a pesos</h2><label class="field">Pesos chilenos por ¥1<input id="rate" type="number" min="0.01" max="1000" step="0.01" value="${state.rate}"></label><p class="small muted">Tipo de cambio de referencia de la planilla (6,34 CLP por yen). Puedes actualizarlo manualmente.</p></section>
+      <section class="card"><h2>Pantalla</h2><label class="field">Tema<select id="theme">${options([['auto','Según el dispositivo'],['light','Claro'],['dark','Oscuro']],state.theme)}</select></label></section>
+    </div>
+  </div>`
+}
+function creditsPage() {
+  return `<div class="wrap"><div class="section">
+    ${pageHead('Japón 2027','Fuentes y créditos','El programa del viaje puede cambiar. Revisa los avisos y sitios oficiales antes de reservar.')}
+    <div class="grid two">
+      <section class="card"><h3>Itinerario familiar</h3><p>Tokio sigue la hoja 04 y los dos planos de las fases. Kioto y Kansai incorporan el programa de los HTML familiares. El bloque de Kansai conserva cinco jornadas numeradas, con fechas y algunos tramos por confirmar.</p></section>
+      <section class="card"><h3>Fotografías</h3><ul>${photoCredit.map(([author,file,license,path]) => `<li>
+        <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">${safe(author)}</a> ·
+        <a href="https://creativecommons.org/${path.startsWith('zero') ? 'publicdomain' : 'licenses'}/${path}/" target="_blank" rel="noopener noreferrer">${safe(license)}</a>. Tamaño optimizado; recorte en pantalla.</li>`).join('')}</ul></section>
+    </div>
+  </div></div>`
+}
+
+function mapViewer(id, anchor) {
+  const map = byMap.get(id)
+  const fragment = /^[a-z0-9-]+$/i.test(anchor) ? '#' + anchor : ''
+  return `<div class="map-viewer"><iframe src="${safe(map.file + fragment)}" title="Plano de ${safe(map.name)}"></iframe>
+    <a href="#mapas" class="btn leave-map" aria-label="Volver a los mapas de Japón 2027">← Guía</a></div>`
+}
+
+function render(fromNavigation = false) {
+  const {section,id,anchor} = matchRoute()
+  document.body.dataset.screen = section
+  const scrollTop = document.querySelector('.day-list')?.scrollLeft ?? 0
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === section) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  })
+  const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,preparar:preparePage,creditos:creditsPage}
+  root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
+  renderPlaces()
+  updateOffline()
+  const list = document.querySelector('.day-list')
+  if (list) {
+    list.scrollLeft = scrollTop
+    const active = list.querySelector('[aria-current]')
+    const visible = list.getBoundingClientRect()
+    const selected = active.getBoundingClientRect()
+    if (selected.left < visible.left || selected.right > visible.right) list.scrollLeft += selected.left - visible.left
+  }
+  if (fromNavigation) {
+    if (dialog.open) dialog.close()
+    root.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+}
+
+function updateOffline() {
+  const ready = offline.total > 0 && offline.count === offline.total && offline.available
+  chip.dataset.ready = String(ready)
+  chip.innerHTML = `<span aria-hidden="true"></span> ${ready ? 'Lista sin señal' : 'Descarga offline'}`
+  const status = document.querySelector('#offline-status')
+  if (!status) return
+  status.textContent = offline.message || (ready ? 'Lista sin conexión. Puedes probarla en modo avión.' :
+    offline.available ? 'Disponible para descargar.' : 'Inicia la guía desde un enlace HTTPS o desde localhost para descargarla.')
+  const bar = document.querySelector('#offline-progress')
+  bar.max = offline.total || 1
+  bar.value = offline.count
+  for (const button of document.querySelectorAll('[data-action="download"],[data-action="verify"]')) {
+    button.disabled = !offline.available || offline.busy
+  }
+}
+const offlinePaths = [...JAPON_OFFLINE.shell,...JAPON_OFFLINE.extras]
+const absolute = path => new URL(path,document.baseURI).href
+
+async function verifyOffline(showResult = false) {
+  if (!offline.available || offline.busy) return
+  try {
+    const storage = await caches.open(JAPON_OFFLINE.cache)
+    const matches = await Promise.all(offlinePaths.map(path => storage.match(absolute(path))))
+    offline.total = offlinePaths.length
+    offline.count = matches.filter(response => response?.ok).length
+    if (showResult) offline.message = offline.count === offline.total ?
+      'Descarga verificada. Los mapas, el itinerario y las fotos están guardados.' :
+      `Guardados ${offline.count} de ${offline.total} archivos. Completa la descarga con conexión.`
+  } catch {
+    offline.message = 'No pudimos comprobar el almacenamiento de este navegador.'
+  }
+  updateOffline()
+}
+async function setupOffline() {
+  if (!window.isSecureContext || !('caches' in window) || !('serviceWorker' in navigator)) return
+  offline.message = 'Comprobando el almacenamiento…'
+  updateOffline()
+  try {
+    const registration = await navigator.serviceWorker.register('./sw.js')
+    if (!registration.active) {
+      await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_,reject) => setTimeout(() => reject(new Error('Service worker no disponible')),10000))
+      ])
+    }
+    offline.message = ''
+    offline.available = true
+    await verifyOffline()
+  } catch {
+    offline.message = 'La descarga offline no se pudo activar. Abre la guía en Safari o Chrome, fuera del visor de WhatsApp.'
+    updateOffline()
+  }
+}
+async function downloadOffline() {
+  if (!offline.available || offline.busy) return
+  offline.busy = true
+  offline.message = 'Guardando guía… Mantén esta ventana abierta.'
+  updateOffline()
+  let errorCount = 0
+  try {
+    const storage = await caches.open(JAPON_OFFLINE.cache)
+    for (const path of offlinePaths) {
+      const url = absolute(path)
+      try {
+        const saved = await storage.match(url)
+        if (!saved?.ok) {
+          const response = await fetch(url,{cache:'reload',signal:AbortSignal.timeout(25000)})
+          if (!response.ok) throw new Error(url)
+          await storage.put(url,response)
+          offline.count += 1
+        }
+      } catch {
+        errorCount++
+      }
+      offline.message = `Archivos guardados: ${offline.count} de ${offline.total}.`
+      updateOffline()
+    }
+  } catch {
+    errorCount++
+  }
+  offline.busy = false
+  await verifyOffline(true)
+  if (errorCount && offline.count !== offline.total) {
+    offline.message = 'Descarga incompleta. Comprueba la conexión y el espacio, y vuelve a tocar Descargar.'
+    updateOffline()
+  }
+}
+
+function toggleFavorite(id, button) {
+  const place = byPlace.get(id)
+  if (favorite(place)) state.favorites = state.favorites.filter(value => value !== id)
+  else state.favorites.push(id)
+  saveState()
+  renderPlaces()
+  if (dialog.open && activePlace) openPlace(activePlace,'[data-fav]')
+  else {
+    const nextButton = root.querySelector(`[data-fav="${id}"]`)
+    if (button === document.activeElement || !button.isConnected) nextButton?.focus({preventScroll:true})
+  }
+}
+function moveBlock(button) {
+  const {day,index,move} = button.dataset
+  const source = byDay.get(day)
+  const order = [...(state.orders[day] ?? source.blocks.map((_,i) => i))]
+  const position = order.indexOf(Number(index))
+  const next = position + Number(move)
+  if (next < 0 || next >= order.length) return
+  ;[order[position],order[next]] = [order[next],order[position]]
+  state.orders[day] = order
+  saveState()
+  render()
+  const moved = root.querySelector(`[data-index="${index}"][data-move="${move}"]:enabled`)
+  const other = root.querySelector(`[data-index="${index}"]:enabled`)
+  ;(moved ?? other)?.focus({preventScroll:true})
+  message('Orden guardado en este dispositivo.')
+}
+function saveExport() {
+  const text = JSON.stringify({format:'japon2027-progreso',version:1,...state},null,2)
+  const url = URL.createObjectURL(new Blob([text],{type:'application/json'}))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'Japon-2027-progreso.json'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(() => URL.revokeObjectURL(url),60000)
+}
+async function importProgress(file) {
+  if (!file) return
+  try {
+    if (file.size > 1000000) throw new Error('Archivo demasiado grande')
+    const data = JSON.parse(await file.text())
+    if (data?.format !== 'japon2027-progreso' || data?.version !== 1) throw new Error('Formato incompatible')
+    const incoming = cleanState(data)
+    state = cleanState({
+      marks:{...state.marks,...incoming.marks},
+      favorites:[...state.favorites,...incoming.favorites],
+      orders:{...state.orders,...incoming.orders},
+      theme:state.theme
+    })
+    saveState()
+    message('Progreso importado.')
+  } catch {
+    message('No se pudo importar. Elige un archivo de progreso de Japón 2027.')
+  }
+}
+
+document.addEventListener('click',event => {
+  const button = event.target.closest('button[data-place],button[data-fav],button[data-move],button[data-action],button[data-phrase]')
+  if (!button || !trip) return
+  if (button.dataset.place) openPlace(byPlace.get(button.dataset.place))
+  else if (button.dataset.fav) toggleFavorite(button.dataset.fav,button)
+  else if (button.dataset.move) moveBlock(button)
+  else if (button.dataset.phrase) {
+    activePlace = null
+    dialog.innerHTML = `<div class="dialog-head"><h2 id="ficha-titulo">${safe(button.dataset.title)}</h2>
+    <form method="dialog"><button class="btn close" aria-label="Cerrar frase" autofocus>×</button></form></div>
+    <div class="dialog-body"><p class="phrase-display" lang="ja">${safe(button.dataset.phrase)}</p></div>`
+    dialog.showModal()
+  }
+  else {
+    const handlers = {
+      download:downloadOffline,
+      verify:() => verifyOffline(true),
+      export:saveExport,
+      import:() => document.querySelector('#import-file').click(),
+      install:() => installPrompt?.prompt(),
+      'edit-order':() => {
+        editingOrder = editingOrder ? '' : button.dataset.day
+        render()
+        root.querySelector('.order-toggle')?.focus({preventScroll:true})
+      }
+    }
+    handlers[button.dataset.action]?.()
+  }
+})
+root.addEventListener('input',event => {
+  if (event.target.id === 'f-query') {
+    filters.query = event.target.value
+    renderPlaces()
+  }
+})
+document.addEventListener('change',event => {
+  const {id,value} = event.target
+  const filter = {'f-day':'day','f-category':'category','f-status':'status'}[id]
+  if (filter) {
+    filters[filter] = value
+    renderPlaces()
+  }
+  else if (id === 'place-state' && activePlace) {
+    if (value === 'pending') delete state.marks[activePlace.id]
+    else state.marks[activePlace.id] = value
+    saveState()
+    message('Estado guardado.')
+    if (matchRoute().section === 'itinerario') {
+      const placeButton = root.querySelector(`[data-place="${activePlace.id}"] span`)
+      if (placeButton) placeButton.textContent = value === 'visited' ? '✓' : activePlace.icon
+    } else renderPlaces()
+  }
+  else if (id === 'rate') {
+    if (event.target.checkValidity() && Number(value) > 0) {
+      state.rate = Number(value)
+      saveState()
+      message('Tipo de cambio guardado.')
+    } else event.target.value = state.rate
+  }
+  else if (id === 'theme') {
+    state.theme = value
+    document.documentElement.dataset.theme = value
+    saveState()
+  }
+  else if (id === 'import-file') {
+    const file = event.target.files[0]
+    event.target.value = ''
+    importProgress(file)
+  }
+})
+dialog.addEventListener('click',event => {
+  if (event.target === dialog) dialog.close()
+})
+window.addEventListener('hashchange',() => {
+  if (trip && location.hash !== '#contenido') {
+    editingOrder = ''
+    render(true)
+  }
+})
+window.addEventListener('pageshow',() => verifyOffline())
+window.addEventListener('focus',() => verifyOffline())
+window.addEventListener('beforeinstallprompt',event => {
+  event.preventDefault()
+  installPrompt = event
+  const button = document.querySelector('[data-action="install"]')
+  if (button) button.hidden = false
+})
+window.addEventListener('appinstalled',() => {
+  installPrompt = null
+  const button = document.querySelector('[data-action="install"]')
+  if (button) button.hidden = true
+})
+
+try {
+  const response = await fetch('./data/trip.json')
+  if (!response.ok) throw new Error('No se encontró el itinerario.')
+  trip = await response.json()
+  const byId = items => new Map(items.map(value => [value.id,value]))
+  byPlace = byId(trip.places)
+  byDay = byId(trip.days)
+  byMap = byId(trip.maps)
+  byCity = byId(trip.destinations)
+  state = readState()
+  document.documentElement.dataset.theme = state.theme
+  render()
+  setupOffline()
+} catch (error) {
+  root.innerHTML = '<div class="wrap section"><h1>Guía temporalmente inaccesible</h1><p>Abre el sitio desde Safari o Chrome y, con conexión, vuelve a cargar para guardar la guía.</p></div>'
+  console.error(error)
+}
