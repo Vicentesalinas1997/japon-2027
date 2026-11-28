@@ -114,7 +114,7 @@ export function mountTranslation(panel, phrases, initialMode) {
   const account = mountGoogleAccount(panel,controller.signal)
   let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
   let localNotice = 'Comprobando los idiomas guardados…'
-  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false, dictationFailed = false
+  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false, dictationFailed = false, recognitionRetries = 0
   const direction = () => lang.value
   const models = () => routes[direction()].map(pair => catalog.models[pair])
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
@@ -155,12 +155,14 @@ export function mountTranslation(panel, phrases, initialMode) {
     dictatedBase = input.value.trim()
     hadDictationResult = false
     dictationFailed = false
+    recognitionRetries = 0
     recognizing = true
     dictate.textContent = '■ Detener'
     dictate.setAttribute('aria-pressed','true')
     dictationStatus.textContent = 'Te escucho… Puedes editar el texto antes de traducirlo.'
     recognition.onresult = event => {
       hadDictationResult = true
+      recognitionRetries = 0
       let transcript = ''
       for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript
       input.value = [dictatedBase,transcript.trim()].filter(Boolean).join(dictatedBase ? ' ' : '')
@@ -176,7 +178,19 @@ export function mountTranslation(panel, phrases, initialMode) {
         'network':'El dictado necesita que el servicio de voz esté disponible. Revisa la conexión o usa el micrófono del teclado.'
       }
       dictationStatus.textContent = messages[event.error] || 'No pude reconocer la voz. Puedes corregir el texto o usar el micrófono del teclado.'
-      if (['not-allowed','service-not-allowed','audio-capture','network'].includes(event.error)) {
+      if (event.error === 'network') {
+        recognitionRetries++
+        if (recognitionRetries <= 3) {
+          dictationStatus.textContent = `El servicio de voz no respondió; reintentando (${recognitionRetries}/3)…`
+        } else {
+          dictationFailed = true
+          recognizing = false
+          dictate.textContent = '🎙 Dictar'
+          dictate.setAttribute('aria-pressed','false')
+          dictationStatus.textContent = 'El servicio de voz no respondió. Revisa la conexión o usa el micrófono del teclado.'
+        }
+      }
+      if (['not-allowed','service-not-allowed','audio-capture'].includes(event.error)) {
         dictationFailed = true
         recognizing = false
         dictate.textContent = '🎙 Dictar'
