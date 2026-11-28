@@ -57,10 +57,12 @@ export function renderStreetMap() {
         <div class="street-controls">
           <label class="field">Desde<select id="route-from"></select></label>
           <label class="field">Hasta<select id="route-to"></select></label>
-          <label class="field">Cómo viajar<select id="route-mode"><option value="walking">A pie</option><option value="transit">Transporte público</option><option value="driving">En auto</option></select></label>
+          <label class="field">Cómo viajar<select id="route-mode"><option value="foot">A pie</option><option value="bike">En bicicleta</option><option value="car">En auto</option></select></label>
         </div>
-        <a class="btn primary-button" id="route-open" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps</a>
-        <p class="small muted">Google Maps calcula la ruta real y la navegación en línea. Se abre fuera de la guía; no usa la API de Places.</p>
+        <button class="btn primary-button" id="route-open" type="button">Calcular y ver en este mapa</button>
+        <div id="route-result" class="route-result small" role="status" aria-live="polite"><p id="route-message" class="muted">Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.</p><details id="route-instructions" hidden></details></div>
+        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. No hay rutas de tren ni datos de tráfico. Para ver el trazado, descarga la zona y cambia a Local. El servidor de rutas recibe los puntos consultados.</p>
+        <p class="small muted route-credit">Rutas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar un error del mapa</a></p>
       </div>
     </section>
   </section></div>`
@@ -121,6 +123,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   const dayNumber=new Map(trip.days.map((d,i)=>[d.id,i]))
   let regions, cache, map, mode, markers = [], myLocation, mapReady, activePlace, busy=false, viewToken=0
   let customPoints=loadCustomPoints(), editingPointId='', placingPoint=false, selectedPointCoords
+  let activeRoute, routeBusy=false, lastRouteRequest=0
   const current=()=>regions?.find(r=>r.id===select.value)
   const spots=()=>trip.places.filter(p=>p.coords && p.streetRegion===current()?.id)
   const customSpots=()=>customPoints.filter(p=>p.region===current()?.id)
@@ -237,17 +240,111 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     if (!point) return ''
     return point.query?.trim() || (point.coords ? `${point.coords[0]},${point.coords[1]}` : `${point.title}, Japón`)
   }
+  function routeStatus(message) {
+    $('route-message').textContent=message
+  }
+  function clearRouteOverlay() {
+    if (!map || !mapReady) return
+    for (const id of ['route-line','route-casing','route-endpoints']) if(map.getLayer(id)) map.removeLayer(id)
+    if(map.getSource('active-route')) map.removeSource('active-route')
+  }
+  function drawRoute() {
+    if (!activeRoute || !map || !mapReady || mode!=='local') return false
+    const points=activeRoute.geometry.coordinates
+    if (!points.length || points.some(([lng,lat])=>!closeTo([lat,lng],current().bounds))) {
+      routeStatus(`${activeRoute.summary} · El recorrido sale del área del mapa local. Selecciona una zona que incluya ambos lugares.`)
+      return false
+    }
+    clearRouteOverlay()
+    const features=[
+      {type:'Feature',properties:{kind:'route'},geometry:activeRoute.geometry},
+      {type:'Feature',properties:{kind:'start'},geometry:{type:'Point',coordinates:points[0]}},
+      {type:'Feature',properties:{kind:'end'},geometry:{type:'Point',coordinates:points.at(-1)}},
+    ]
+    map.addSource('active-route',{type:'geojson',data:{type:'FeatureCollection',features}})
+    const before=map.getLayer('places-symbol') ? 'places-symbol' : undefined
+    map.addLayer({id:'route-casing',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#fff9ef','line-width':9,'line-opacity':.95}},before)
+    map.addLayer({id:'route-line',type:'line',source:'active-route',filter:['==',['geometry-type'],'LineString'],layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#bd4d70','line-width':5,'line-opacity':.95}},before)
+    map.addLayer({id:'route-endpoints',type:'circle',source:'active-route',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':['match',['get','kind'],'start','#237b65','#bd4d70'],'circle-stroke-color':'#fff9ef','circle-stroke-width':2}},before)
+    const lngs=points.map(point=>point[0]), lats=points.map(point=>point[1])
+    map.fitBounds([[Math.min(...lngs),Math.min(...lats)],[Math.max(...lngs),Math.max(...lats)]],{padding:54,maxZoom:16,duration:700})
+    routeStatus(activeRoute.summary+' · Trazado rosa en el mapa.')
+    return true
+  }
+  async function currentCoordinates() {
+    if(!navigator.geolocation) throw Error('location')
+    return new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(
+      ({coords})=>resolve([coords.latitude,coords.longitude]),
+      ()=>reject(Error('location')),
+      {timeout:15000,maximumAge:30000}
+    ))
+  }
+  async function calculateRoute() {
+    if(routeBusy) return
+    const originPoint=routePoint(routeFrom.value), destination=routePoint(routeTo.value)
+    if(!destination) {routeStatus('Elige un destino.');return}
+    if(originPoint?.id===destination.id) {routeStatus('Elige dos lugares distintos.');return}
+    let origin
+    try {
+      origin=routeFrom.value==='@current' ? await currentCoordinates() : originPoint?.coords
+    } catch {routeStatus('No pude obtener tu ubicación. Permite el acceso a ubicación o elige un lugar guardado.');return}
+    if(!origin || !destination.coords) {
+      routeStatus('A ese punto le falta una ubicación. En Local, descarga el mapa y usa “Marcar en mapa offline” para ponerle un pin.')
+      return
+    }
+    const now=Date.now()
+    if(now-lastRouteRequest<1100) await new Promise(resolve=>setTimeout(resolve,1100-(now-lastRouteRequest)))
+    lastRouteRequest=Date.now()
+    routeBusy=true
+    routeOpen.disabled=true
+    routeOpen.textContent='Calculando ruta…'
+    routeStatus('Consultando la ruta…')
+    const profile=routeMode.value
+    const profileName={foot:'routed-foot',bike:'routed-bike',car:'routed-car'}[profile]
+    const coords=[origin,destination.coords].map(([lat,lng])=>`${lng},${lat}`).join(';')
+    const url=`https://routing.openstreetmap.de/${profileName}/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=true`
+    try {
+      const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}})
+      if(!response.ok) throw Error('unavailable')
+      const data=await response.json()
+      const route=data.routes?.[0]
+      if(data.code!=='Ok' || !route?.geometry?.coordinates?.length) throw Error('unavailable')
+      const distance=route.distance>=1000 ? `${(route.distance/1000).toFixed(1)} km` : `${Math.round(route.distance)} m`
+      const minutes=Math.max(1,Math.round(route.duration/60))
+      const fromLabel=originPoint?.title || 'Mi ubicación actual'
+      activeRoute={geometry:route.geometry,from:fromLabel,to:destination.title,summary:`${fromLabel} → ${destination.title}: ${distance} · aprox. ${minutes} min`}
+      const steps=(route.legs||[]).flatMap(leg=>leg.steps||[]).filter(step=>step.distance>20).slice(0,12)
+      const details=document.createElement('details')
+      const summary=document.createElement('summary')
+      summary.textContent='Ver instrucciones del recorrido'
+      const list=document.createElement('ol')
+      for(const step of steps) {
+        const item=document.createElement('li')
+        const instruction=step.maneuver?.modifier ? `Sigue ${step.maneuver.modifier}` : step.maneuver?.type==='depart' ? 'Comienza' : step.maneuver?.type==='arrive' ? 'Llegada' : 'Continúa'
+        const meters=step.distance>=1000 ? `${(step.distance/1000).toFixed(1)} km` : `${Math.round(step.distance)} m`
+        item.textContent=`${instruction}${step.name ? ' por '+step.name : ''} · ${meters}`
+        list.append(item)
+      }
+      details.append(summary,list)
+      const instructions=$('route-instructions')
+      instructions.replaceChildren(...details.childNodes)
+      instructions.hidden=false
+      if(mode==='local' && mapReady) drawRoute()
+      else routeStatus(activeRoute.summary+'. Para ver el trazo aquí, abre Local y descarga la zona si todavía no está guardada.')
+    } catch(error) {
+      if(!controller.signal.aborted) routeStatus(error.message==='location' ? 'No pude obtener tu ubicación.' : 'No se pudo calcular ahora. Revisa la conexión e inténtalo más tarde.')
+    } finally {
+      routeBusy=false
+      routeOpen.disabled=false
+      routeOpen.textContent='Calcular y ver en este mapa'
+    }
+  }
   function updateRouteLink() {
-    const from=routeFrom.value, to=routeTo.value
-    const destination=routePoint(to)
-    if (!destination) {routeOpen.href='https://www.google.com/maps';routeOpen.setAttribute('aria-disabled','true');return}
-    const params=new URLSearchParams({api:'1',destination:routeAddress(destination),travelmode:routeMode.value})
-    const origin=routePoint(from)
-    if (origin) params.set('origin',routeAddress(origin))
-    const url=new URL('https://www.google.com/maps/dir/')
-    url.search=params.toString()
-    routeOpen.href=url.href
-    routeOpen.removeAttribute('aria-disabled')
+    activeRoute=undefined
+    clearRouteOverlay()
+    routeOpen.disabled=false
+    $('route-instructions').hidden=true
+    routeStatus('Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.')
   }
   function updateRouteOptions(preferredDestination) {
     const points=allSpots()
@@ -356,6 +453,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       status.textContent=`${region.label} disponible sin señal · ${megabytes(region.bytes)}`
       locate.disabled=!navigator.geolocation
       addMarkers()
+      if(activeRoute) drawRoute()
       poiPlace.hidden=mode!=='local'
       if(activePlace?.streetRegion===region.id || activePlace?.region===region.id) activePlace.custom ? showCustomPoint(activePlace) : showSpot(activePlace)
     })
@@ -422,6 +520,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   })
   search.addEventListener('input',renderList)
   for(const selectElement of [routeFrom,routeTo,routeMode]) selectElement.addEventListener('change',updateRouteLink)
+  routeOpen.addEventListener('click',calculateRoute)
   poiSave.addEventListener('click',()=>{
     const title=poiTitle.value.trim() || googleQuery.value.trim()
     const query=poiQuery.value.trim() || googleQuery.value.trim()

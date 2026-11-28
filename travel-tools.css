@@ -75,7 +75,12 @@ body:has(.google-map-shell.is-fullscreen) { overflow:hidden; }
 .route-planner { display:grid; gap:.5rem; }
 .route-planner .street-controls { align-items:start; }
 .route-planner .field { flex:1; min-width:145px; }
-.route-planner .btn[aria-disabled="true"] { opacity:.55; pointer-events:none; }
+.route-result { display:grid; gap:.4rem; }
+.route-result p { margin:.15rem 0; }
+.route-result details { margin-top:.2rem; }
+.route-result ol { margin:.45rem 0 0; padding-left:1.3rem; }
+.route-result li { margin:.24rem 0; }
+.route-credit { margin-top:0 !important; }
 .calculator-keys { display:flex; gap:.35rem; flex-wrap:wrap; }
 .calculator-keys .btn { min-width:40px; padding:.36rem .53rem; }
 .calc-result-yen { margin:.05rem 0; }

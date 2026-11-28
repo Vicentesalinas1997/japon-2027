@@ -14,6 +14,10 @@ function rememberAccount(email) {
 }
 
 function openGoogle(choose = false) {
+  // On iOS, Safari may report the opener as closed after focus returns to the
+  // installed app even though the authenticated Apps Script frame is alive.
+  // The frame handshake is the reliable signal for reusing that session.
+  if (!choose && connection?.frame && !connection.frame.closed) return connection
   if (!choose && connection && !connection.popup.closed) {
     if (!connection.frame) connection.popup.focus()
     return connection
@@ -54,7 +58,7 @@ window.addEventListener('message',event => {
 })
 
 function waitForGoogle(active, signal) {
-  if (active.frame) return Promise.resolve()
+  if (active.frame && !active.frame.closed) return Promise.resolve()
   return new Promise((resolve,reject) => {
     function finish(error) {
       clearInterval(interval)
@@ -67,7 +71,9 @@ function waitForGoogle(active, signal) {
     }
     const onConnected = () => finish()
     const onAbort = () => finish(Error('cancelled'))
-    const interval = setInterval(() => {if (active.popup.closed) finish(Error('sign-in'))},500)
+    const interval = setInterval(() => {
+      if (active.frame?.closed || (!active.frame && active.popup.closed)) finish(Error('sign-in'))
+    },500)
     const timeout = setTimeout(() => finish(Error('sign-in')),120000)
     if (signal.aborted) {onAbort();return}
     active.ready.addEventListener('connected',onConnected,{once:true})
@@ -77,7 +83,12 @@ function waitForGoogle(active, signal) {
 }
 
 export async function consultGoogle(request, signal) {
-  const active = openGoogle()
+  const hasLiveFrame = connection?.frame && !connection.frame.closed
+  const hasPendingLogin = connection && !connection.popup.closed && !connection.frame
+  // Never launch the Apps Script tab as a side effect of every translation.
+  // After a full app reload, ask for one deliberate reconnection instead.
+  if (!hasLiveFrame && !hasPendingLogin && rememberedAccount()) throw Error('reconnect')
+  const active = hasLiveFrame || hasPendingLogin ? connection : openGoogle()
   await waitForGoogle(active,signal)
   if (signal.aborted) throw Error('cancelled')
   return new Promise((resolve,reject) => {
@@ -95,13 +106,18 @@ export async function consultGoogle(request, signal) {
     pending.set(id,result => finish(result?.error,result))
     active.ready.addEventListener('replaced',onAbort,{once:true})
     signal.addEventListener('abort',onAbort,{once:true})
-    active.frame.postMessage({type:'japon-google-request',session:active.session,id,request},active.origin)
+    try {
+      active.frame.postMessage({type:'japon-google-request',session:active.session,id,request},active.origin)
+    } catch {
+      finish('sign-in')
+    }
   })
 }
 
 export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
+  if (error.message === 'reconnect') return 'La sesión de Google se perdió al volver a abrir la app. Toca “Cambiar cuenta” una vez para reconectarla y luego vuelve a traducir.'
   if (error.message === 'sign-in') return 'Inicia sesión en la ventana de Google. Si la cerraste, vuelve a tocar el botón de consulta.'
   if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
   return ''
@@ -119,7 +135,7 @@ export function mountGoogleAccount(panel,signal) {
   const status = row.querySelector('[data-google-identity]')
   const button = row.querySelector('button')
   function refresh() {
-    const active = connection && !connection.popup.closed
+    const active = connection && (connection.frame ? !connection.frame.closed : !connection.popup.closed)
     const saved = rememberedAccount()
     status.textContent = active && connection.frame ?
       connection.email || 'Cuenta de Google conectada' : active ? 'Completa el inicio de sesión en Google.' : saved ? `Cuenta guardada en este dispositivo: ${saved}` : 'Cuenta de Google sin conectar'
