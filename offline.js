@@ -1,8 +1,13 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  cache: 'japon-2027-beta-4',
+  cache: 'japon-2027-beta-5',
   shell: [
     './index.html', './app.css', './app.js', './offline.js', './data/trip.json',
+    './travel-tools.css', './tool-storage.js', './translation.js',
+    './street-maps.js', './yen-calculator.js', './data/street-maps.json',
+    './data/translator.json', './vendor/maplibre-gl.css', './vendor/maplibre-gl.js',
+    './vendor/pmtiles.js', './vendor/bergamot/worker.js', './vendor/bergamot/bergamot-translator-worker.js',
+    './vendor/glyphs/Noto Sans Regular/0-255.pbf', './vendor/glyphs/Noto Sans Regular/256-511.pbf',
     './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'
   ],
   extras: [
@@ -59,5 +64,5 @@ globalThis.JAPON_OFFLINE = {
     './media/places/tokio-9-1-2.webp', './media/places/tokio-9-2-1.webp', './media/places/tokio-9-2-2.webp',
     './media/places/tokio-9-3-1.webp', './media/places/tokio-9-3-2.webp'
   ],
-  size: '≈ 17,2 MB'
+  size: '≈ 18,7 MB'
 }

@@ -1,4 +1,7 @@
 import './offline.js'
+import { mountStreetMap, renderStreetMap } from './street-maps.js'
+import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
+import { evaluateYen } from './yen-calculator.js'
 
 const root = document.querySelector('#contenido')
 const dialog = document.querySelector('#detalle')
@@ -29,7 +32,7 @@ let filters = {city:'',query:'',day:'',category:'',status:''}
 let activePlace
 let installPrompt
 let pendingWorker
-let spokenPhrase
+let cleanPage
 let editingOrder = ''
 const pesos = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP'}).format(amount)
 const yen = amount => new Intl.NumberFormat('es-CL',{style:'currency',currency:'JPY'}).format(amount)
@@ -80,7 +83,7 @@ function message(text) {
 function matchRoute() {
   const [section = 'inicio', id = '', anchor = ''] = location.hash.slice(1).split('/')
   if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
-  return ['inicio','itinerario','mapas','preparar','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
+  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
 }
 
 function homePage() {
@@ -104,6 +107,14 @@ function homePage() {
       <p class="hero-credit">Minato, Tokio · <a href="#creditos">David Kernan</a></p>
     </section>
     <div class="wrap">
+      <section class="home-tools" aria-labelledby="herramientas">
+        <div class="section-head"><h2 id="herramientas">Herramientas</h2></div>
+        <div class="home-tools-grid">
+          <a class="card home-tool" href="#mapa-calles">${tag('⌖')}<div><h3>Mapa de calles</h3><p class="small muted">Lugares y mapas por zona</p></div></a>
+          <a class="card home-tool" href="#traducir">${tag('文')}<div><h3>Traductor</h3><p class="small muted">Español y japonés con voz</p></div></a>
+          <a class="card home-tool" href="#preparar/precios">${tag('¥')}<div><h3>Calculadora</h3><p class="small muted">Yenes a pesos chilenos</p></div></a>
+        </div>
+      </section>
       <div class="summary-grid">
         <article class="quick">${tag('◷')}<div><span class="kicker">Primer día del itinerario</span><p class="display">${caption}</p><p class="muted small">${dayLabel(trip.days[0])} · Tokio</p></div></article>
         <article class="quick">${tag('⌖')}<div><span class="kicker">${currentDay(day) ? 'Hoy en Japón' : 'Próximo día con fecha'}</span><p class="display">${safe(day?.title ?? 'Viaje finalizado')}</p>${day ? `<a class="small" href="#itinerario/${day.id}">${safe(dayLabel(day))} →</a>`:''}</div></article>
@@ -175,6 +186,7 @@ function mapPage(id) {
   const dayOptions = trip.days.filter(day => !city || day.dest.includes(city.id))
   return `<div class="wrap">
     ${pageHead('Mapas ilustrados',city?.name ?? 'Mapas y lugares','Abre un plano para ampliar, desplazar y tocar sus puntos. Aquí puedes buscar lugares y guardar tu progreso.')}
+    <div class="actions tool-link-row">${btn('Abrir mapa de calles','#mapa-calles','primary-button')}</div>
     <nav class="tabs" aria-label="Filtrar por destino">${[['','Todos'],...trip.destinations.map(city => [city.id,city.name])].map(([key,title]) =>
       `<a class="btn tab" href="#mapas${key ? '/'+key : ''}"${key === filters.city ? ' aria-current="page"' : ''}>${safe(title)}</a>`).join('')}</nav>
     <section class="map-section grid two" aria-label="Planos">${maps.map(map => `<article class="card map-card">
@@ -262,7 +274,8 @@ function openPlace(place, restore) {
          ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
          ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
       </details>` : ''}
-      <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}${out('Google Maps',googleMap(place))}</div>
+      <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}
+      ${place.coords ? btn('Mapa de calles','#mapa-calles/'+place.id) : ''}${out('Google Maps',googleMap(place))}</div>
       <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
       <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
     </div>`
@@ -311,7 +324,8 @@ function preparePage() {
       </section>
       <section class="card" id="idiomas"><h2>Idiomas y voz</h2>
         <p>Busca una de las ${trip.phrases.length} frases guardadas y escúchala en japonés si tu dispositivo tiene una voz local. Para traducir texto libre, usa Google Traductor o la app Traducir del iPhone con los idiomas descargados.</p>
-        <div class="actions">${out('Abrir Google Traductor','https://translate.google.com/?sl=es&tl=ja&op=translate')}
+        <div class="actions">${btn('Abrir traductor de la guía','#traducir','primary-button')}
+        ${out('Abrir Google Traductor','https://translate.google.com/?sl=es&tl=ja&op=translate')}
         ${out('Traducir en iPhone','https://support.apple.com/es-cl/guide/iphone/-iphd74cb450f/ios')}</div>
         <div class="actions">${out('Descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
         ${out('Traducir por voz','https://support.google.com/translate/answer/6142468?co=GENIE.Platform%3DiOS&hl=es')}</div>
@@ -326,8 +340,13 @@ function preparePage() {
         <input type="file" id="import-file" accept=".json,application/json" hidden></div>
         <p class="small muted">Al importar se combinan los registros. Para un mismo lugar se usa el estado del archivo.</p>
       </section>
-      <section class="card"><h2>Conversor de yenes a pesos</h2>
-        <label class="field">Monto en yenes <input id="yen-amount" type="number" inputmode="numeric" min="0" max="1000000000" step="1" placeholder="Ej. 1.000"></label>
+      <section class="card" id="precios"><h2>Calculadora de yenes a pesos</h2>
+        <label class="field">Monto en yenes <input id="yen-amount" type="text" inputmode="decimal" maxlength="96" placeholder="Ej. (1.500 + 300) × 6"></label>
+        <div class="calculator-keys" aria-label="Operaciones de la calculadora">
+          ${[['+','Sumar'],['−','Restar'],['×','Multiplicar'],['÷','Dividir'],['(','Abrir paréntesis'],[')','Cerrar paréntesis'],['borrar','Borrar']].map(([key,label]) =>
+            `<button class="btn" type="button" data-action="calc-key" data-key="${key}" aria-label="${label}">${key==='borrar' ? 'Borrar' : key}</button>`).join('')}
+        </div>
+        <p id="calc-result-yen" class="small muted calc-result-yen" hidden></p>
         <output class="conversion-result" id="conversion-result" for="yen-amount rate" aria-live="polite"></output>
         <label class="field">Pesos chilenos por ¥1 <input id="rate" type="number" inputmode="decimal" min="0.01" max="1000" step="any" value="${state.rate}"></label>
         <p class="small muted">Funciona sin señal. El tipo de cambio inicial es la referencia de la planilla y lo puedes editar.</p>
@@ -357,14 +376,19 @@ function mapViewer(id, anchor) {
 
 function render(fromNavigation = false) {
   const {section,id,anchor} = matchRoute()
+  cleanPage?.()
+  cleanPage = undefined
   document.body.dataset.screen = section
   const scrollTop = document.querySelector('.day-list')?.scrollLeft ?? 0
   document.querySelectorAll('[data-nav]').forEach(link => {
-    if (link.dataset.nav === section) link.setAttribute('aria-current','page')
+    if (link.dataset.nav === (section === 'mapa-calles' ? 'mapas' : section)) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
-  const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,preparar:preparePage,creditos:creditsPage}
+  const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,'mapa-calles':renderStreetMap,
+    traducir:renderTranslation,preparar:preparePage,creditos:creditsPage}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
+  if (section === 'mapa-calles') cleanPage = mountStreetMap(root,trip,id,openPlace)
+  if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases)
   renderPlaces()
   showPhrases()
   updateOffline()
@@ -380,6 +404,14 @@ function render(fromNavigation = false) {
     if (dialog.open) dialog.close()
     root.focus({preventScroll:true})
     window.scrollTo(0,0)
+  }
+  if (section === 'preparar' && id === 'idiomas') {
+    const panel = document.querySelector('#idiomas')
+    panel.querySelector('details').open = true
+    panel.scrollIntoView({block:'start'})
+  }
+  if (section === 'preparar' && id === 'precios') {
+    document.querySelector('#precios').scrollIntoView({block:'start'})
   }
 }
 
@@ -536,34 +568,30 @@ function updateConversion() {
   const amount = document.querySelector('#yen-amount')
   const rate = document.querySelector('#rate')
   const result = document.querySelector('#conversion-result')
-  if (!amount?.value || !amount.checkValidity() || !rate.value || !rate.checkValidity()) {
-    if (result) result.textContent = ''
-    return
+  const resultYen = document.querySelector('#calc-result-yen')
+  if (!amount || !result) return
+  resultYen.hidden = true
+  result.textContent = ''
+  if (!amount.value.trim() || !rate.value || !rate.checkValidity()) return
+  try {
+    const value = evaluateYen(amount.value)
+    resultYen.textContent = `Total: ${yen(value)}`
+    resultYen.hidden = false
+    result.textContent = `≈ ${pesos(value * rate.valueAsNumber)} CLP`
+  } catch (error) {
+    resultYen.textContent = error.message
+    resultYen.hidden = false
   }
-  result.textContent = `≈ ${pesos(amount.valueAsNumber * rate.valueAsNumber)} CLP`
 }
 
 function playPhrase() {
-  const speech = window.speechSynthesis
-  const hint = dialog.querySelector('#voice-status')
-  const voice = speech?.getVoices().find(candidate => candidate.localService && /^ja(?:-|$)/i.test(candidate.lang))
-  if (!voice || !window.SpeechSynthesisUtterance) {
-    hint.textContent = 'Activa o descarga una voz japonesa en los ajustes de tu teléfono. Puedes mostrar el texto mientras tanto.'
-    return
-  }
-  speech.cancel()
-  spokenPhrase = new SpeechSynthesisUtterance(dialog.querySelector('.phrase-display').textContent)
-  spokenPhrase.voice = voice
-  spokenPhrase.lang = voice.lang
-  spokenPhrase.rate = 0.88
-  spokenPhrase.onend = () => {hint.textContent = ''}
-  spokenPhrase.onerror = event => {
-    if (event.error !== 'canceled' && event.error !== 'interrupted') {
-      hint.textContent = 'No se pudo reproducir esta voz. Revisa la voz japonesa instalada en el teléfono.'
-    }
-  }
-  hint.textContent = 'Reproduciendo en japonés…'
-  speech.speak(spokenPhrase)
+  speakLocally(dialog.querySelector('.phrase-display').textContent,'ja',dialog.querySelector('#voice-status'))
+}
+function insertCalculatorKey(key) {
+  const field = document.querySelector('#yen-amount')
+  if (key === 'borrar') field.value = ''
+  else if (field.value.length < field.maxLength) field.setRangeText(key,field.selectionStart,field.selectionEnd,'end')
+  updateConversion()
 }
 function saveExport() {
   const text = JSON.stringify({format:'japon2027-progreso',version:1,...state},null,2)
@@ -621,6 +649,7 @@ document.addEventListener('click',event => {
       install:() => installPrompt?.prompt(),
       'apply-update':() => applyUpdate(button),
       'play-phrase':playPhrase,
+      'calc-key':() => insertCalculatorKey(button.dataset.key),
       'edit-order':() => {
         editingOrder = editingOrder ? '' : button.dataset.day
         render()
@@ -677,12 +706,7 @@ document.addEventListener('change',event => {
 dialog.addEventListener('click',event => {
   if (event.target === dialog) dialog.close()
 })
-dialog.addEventListener('close', () => {
-  if (spokenPhrase) {
-    window.speechSynthesis.cancel()
-    spokenPhrase = undefined
-  }
-})
+dialog.addEventListener('close', () => window.speechSynthesis?.cancel())
 window.addEventListener('hashchange',() => {
   if (trip && location.hash !== '#contenido') {
     editingOrder = ''

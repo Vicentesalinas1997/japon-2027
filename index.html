@@ -10,6 +10,10 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="travel-tools.css">
+  <script defer src="vendor/maplibre-gl.js"></script>
+  <script defer src="vendor/pmtiles.js"></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -21,6 +25,7 @@
         <a href="#inicio" data-nav="inicio">Inicio</a>
         <a href="#itinerario" data-nav="itinerario">Itinerario</a>
         <a href="#mapas" data-nav="mapas">Mapas</a>
+        <a href="#traducir" data-nav="traducir">Traducir</a>
         <a href="#preparar" data-nav="preparar">Preparar</a>
       </nav>
       <a class="offline-chip" id="offline-chip" href="#preparar"><span aria-hidden="true"></span> Sin conexión</a>
@@ -35,6 +40,7 @@
     <a href="#inicio" data-nav="inicio"><span aria-hidden="true">⌂</span>Inicio</a>
     <a href="#itinerario" data-nav="itinerario"><span aria-hidden="true">▤</span>Itinerario</a>
     <a href="#mapas" data-nav="mapas"><span aria-hidden="true">◇</span>Mapas</a>
+    <a href="#traducir" data-nav="traducir"><span aria-hidden="true">文</span>Traducir</a>
     <a href="#preparar" data-nav="preparar"><span aria-hidden="true">↓</span>Preparar</a>
   </nav>
   <dialog id="detalle" aria-labelledby="ficha-titulo"></dialog>

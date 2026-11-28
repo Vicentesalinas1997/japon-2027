@@ -1,0 +1,121 @@
+{
+  "runtime": [
+    {
+      "path": "geo/bergamot-01.part?rev=43ff760a63ce",
+      "bytes": 950000,
+      "sha": "43ff760a63ce82e2276f77dae9c9c34ec976384b144561b8b4090e32696aff5e"
+    },
+    {
+      "path": "geo/bergamot-02.part?rev=1c98a96d43c1",
+      "bytes": 950000,
+      "sha": "1c98a96d43c1f7c6e6f58844d2f5a38a39a0ef6f2c159b69f8eb1157cbcfdf2c"
+    },
+    {
+      "path": "geo/bergamot-03.part?rev=1db189d1de9e",
+      "bytes": 950000,
+      "sha": "1db189d1de9ea3faaa7cb80a60b993e7c9953ea688016bc4ea3f056b782a5af2"
+    },
+    {
+      "path": "geo/bergamot-04.part?rev=5b058f0f1d35",
+      "bytes": 950000,
+      "sha": "5b058f0f1d35c9e390d8c7b75541df5a2909ae7862d0799875287bd47eadb4db"
+    },
+    {
+      "path": "geo/bergamot-05.part?rev=48090593a50d",
+      "bytes": 950000,
+      "sha": "48090593a50d827f8debc3b927ba3b0050f481753f7e96594ada030651f82814"
+    },
+    {
+      "path": "geo/bergamot-06.part?rev=cff8c3451d33",
+      "bytes": 491884,
+      "sha": "cff8c3451d3340abd73b35edfa01a19e104d654afbcab3115e71847fc6e4f49f"
+    }
+  ],
+  "models": {
+    "es-en": {
+      "pair": "es-en",
+      "files": [
+        {
+          "bytes": 31561787,
+          "sha": "4aed7734152ae0045d1a69ae49c86cfda18f53c61f90e95e1d1de1c7c7c3b033",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/es-en/model.esen.intgemm.alphas.bin"
+        },
+        {
+          "bytes": 4636248,
+          "sha": "e2610211d3b9577d012638fe7e7e74ed7b4b708ce96b9e792e67c282a6492daa",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/es-en/lex.50.50.esen.s2t.bin"
+        },
+        {
+          "bytes": 816054,
+          "sha": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/es-en/vocab.esen.spm"
+        }
+      ]
+    },
+    "en-ja": {
+      "pair": "en-ja",
+      "files": [
+        {
+          "bytes": 43849787,
+          "sha": "59ae659f9bb63e4f81f474fe3c03d3f4499434b5f9e779fab7c12a45f31fd562",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-ja/model.enja.intgemm.alphas.bin"
+        },
+        {
+          "bytes": 4128360,
+          "sha": "edfb7eb47b98a2689b804ab3614c31b24f1257aa54b1154da3d85e1ae8152d9f",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-ja/lex.50.50.enja.s2t.bin"
+        },
+        {
+          "bytes": 796275,
+          "sha": "970c98d174fc01e0339fbabbf45af36a4be3f26f819ec1a5ea1189f71e091889",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-ja/srcvocab.enja.spm"
+        },
+        {
+          "bytes": 827144,
+          "sha": "3b3d9f8f3a034d98d0a476f1794fa79c01e4e98a967ceb6777a66ba2d03ec1e1",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-ja/trgvocab.enja.spm"
+        }
+      ]
+    },
+    "ja-en": {
+      "pair": "ja-en",
+      "files": [
+        {
+          "bytes": 43977787,
+          "sha": "3a603e20bfe1be86071913f9e23ab5129075bc0a8490151020ac4821e4f17302",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/ja-en/model.jaen.intgemm.alphas.bin"
+        },
+        {
+          "bytes": 9348172,
+          "sha": "525f412f0d210536c2933c78ae395fa0bf2b5ee6cc5dda61ebc2e79410ebaee4",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/ja-en/lex.50.50.jaen.s2t.bin"
+        },
+        {
+          "bytes": 1443222,
+          "sha": "5cb217758bae05877bb3f0c2f612e4e7c1e4cb03c10db11f4a47098d7ae62919",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/ja-en/vocab.jaen.spm"
+        }
+      ]
+    },
+    "en-es": {
+      "pair": "en-es",
+      "files": [
+        {
+          "bytes": 31561787,
+          "sha": "3b1c399511c01c84c36fae5c0524df44096288efdc8236e182b5c97d7ad2244c",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-es/model.enes.intgemm.alphas.bin"
+        },
+        {
+          "bytes": 4198436,
+          "sha": "7d51237c0a07027dcd61643cfbbb0f8c48597d19907ef53d2cae9d6bec2cf25c",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-es/lex.50.50.enes.s2t.bin"
+        },
+        {
+          "bytes": 816054,
+          "sha": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad",
+          "url": "https://huggingface.co/midudev/firefox-translations/resolve/6f6acd72c26975a06a8e61b72d1fbacbd184c23f/en-es/vocab.enes.spm"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "tokio",
+    "label": "Tokio y DisneySea",
+    "bounds": [
+      139.535,
+      35.6,
+      139.924,
+      35.771
+    ],
+    "bytes": 21992384,
+    "files": [
+      {
+        "path": "geo/tokio-01.part?rev=123fd2bfcf23",
+        "bytes": 950000,
+        "sha": "123fd2bfcf230eea49b1d4d08bb99e03e85bc90ffa6a1c824047dd887e1b9d02"
+      },
+      {
+        "path": "geo/tokio-02.part?rev=bcdfbc48c675",
+        "bytes": 950000,
+        "sha": "bcdfbc48c675ca455dbc91740e2eac0e703bc78c880508d65034ef29a271c588"
+      },
+      {
+        "path": "geo/tokio-03.part?rev=507c480cb523",
+        "bytes": 950000,
+        "sha": "507c480cb523c80abf81703d62456b14c26dafae2b02a0a2b6757df0f30cdc5b"
+      },
+      {
+        "path": "geo/tokio-04.part?rev=78c6d2267e3c",
+        "bytes": 950000,
+        "sha": "78c6d2267e3ca62dc3c19a33e33c4765d3bba425da4483e13550b42d09fe0c0a"
+      },
+      {
+        "path": "geo/tokio-05.part?rev=9eb78bd09e8b",
+        "bytes": 950000,
+        "sha": "9eb78bd09e8b236a89fe05ea4c01060ab27485eb368ce87aff0dc4a9606ed244"
+      },
+      {
+        "path": "geo/tokio-06.part?rev=17ae41732d96",
+        "bytes": 950000,
+        "sha": "17ae41732d9641c8f2f6e9f0b355c8632d2eb4d6e32b36b9dc1042170178cee7"
+      },
+      {
+        "path": "geo/tokio-07.part?rev=293ff649f632",
+        "bytes": 950000,
+        "sha": "293ff649f632701a5bf514d32a65ab257ba82957a88ea137e1476a5df74ddaed"
+      },
+      {
+        "path": "geo/tokio-08.part?rev=e32b2e45482a",
+        "bytes": 950000,
+        "sha": "e32b2e45482aefdeed7266a6bb49cd7aeb2ac312e68f5fb9e6db0b0f5bf4d3d9"
+      },
+      {
+        "path": "geo/tokio-09.part?rev=17022b393cb2",
+        "bytes": 950000,
+        "sha": "17022b393cb21cf58f52c4938ed7df43d048e3e27a6955c7e5acdfb4d949ea96"
+      },
+      {
+        "path": "geo/tokio-10.part?rev=56fa61ef8260",
+        "bytes": 950000,
+        "sha": "56fa61ef8260d721a76be283932a2a1d5a3f009f1fab880a6bb97d539a11bbae"
+      },
+      {
+        "path": "geo/tokio-11.part?rev=006c83438ae8",
+        "bytes": 950000,
+        "sha": "006c83438ae8cedc72f0ee37eca7826adb0fe36053ba74191986574949d2c742"
+      },
+      {
+        "path": "geo/tokio-12.part?rev=c06d3c5bd2d3",
+        "bytes": 950000,
+        "sha": "c06d3c5bd2d3219f40aede674cf69893ae9ef0b36c553259e77cf0183d62458d"
+      },
+      {
+        "path": "geo/tokio-13.part?rev=821bbfa6d119",
+        "bytes": 950000,
+        "sha": "821bbfa6d119cc2819f7cdd77e8cd8e234bc5ff0fb365caec1296a8eb0aace35"
+      },
+      {
+        "path": "geo/tokio-14.part?rev=7a4f423e7abd",
+        "bytes": 950000,
+        "sha": "7a4f423e7abdf4aa324d9b3abdc583dc4d83780a895ee4160d155b2c53ae4578"
+      },
+      {
+        "path": "geo/tokio-15.part?rev=6be8cdd48e8f",
+        "bytes": 950000,
+        "sha": "6be8cdd48e8f7e5b0a6dd2e864703c34b98792ef16a3c38cdd3180ef26b6306d"
+      },
+      {
+        "path": "geo/tokio-16.part?rev=5c4cee801533",
+        "bytes": 950000,
+        "sha": "5c4cee8015331574177f15a40fe7d954d762f0c61d1d2761ce44af48239dec9b"
+      },
+      {
+        "path": "geo/tokio-17.part?rev=206516e3a781",
+        "bytes": 950000,
+        "sha": "206516e3a781348712d8a95589d86ac6d8c8ee1bdb409978d985d650f4e6948a"
+      },
+      {
+        "path": "geo/tokio-18.part?rev=36ccd70655bc",
+        "bytes": 950000,
+        "sha": "36ccd70655bcb27d57a963edc6048556b8d3b0518b79006920e206bb5dc08b34"
+      },
+      {
+        "path": "geo/tokio-19.part?rev=054f6ed2715a",
+        "bytes": 950000,
+        "sha": "054f6ed2715a0c7814e42dca250ceaf3ada8c353e96b0d1c138f69f58bb8ff3c"
+      },
+      {
+        "path": "geo/tokio-20.part?rev=885209e316dc",
+        "bytes": 950000,
+        "sha": "885209e316dcdd609743b1f045f9ec2a536c36bb072447a4e4c6b0e2f20be617"
+      },
+      {
+        "path": "geo/tokio-21.part?rev=a67a076b743c",
+        "bytes": 950000,
+        "sha": "a67a076b743c2b3f1c11880017fa8f366d22a139d95a05460e6592ded307fb4d"
+      },
+      {
+        "path": "geo/tokio-22.part?rev=35e938e84431",
+        "bytes": 950000,
+        "sha": "35e938e844316b6a843cf76e63fc6dd6c1cfaef26e0ef00c8530873e1253bbe8"
+      },
+      {
+        "path": "geo/tokio-23.part?rev=624639f16fd6",
+        "bytes": 950000,
+        "sha": "624639f16fd6108c7a4ff09ce4329510ae5e0b90439bc182d4d1753d73a3bd96"
+      },
+      {
+        "path": "geo/tokio-24.part?rev=a25671742468",
+        "bytes": 142384,
+        "sha": "a25671742468c0c47be66fb3f10b70fc6e197d238e447016f4d65b5d1e8e597e"
+      }
+    ]
+  },
+  {
+    "id": "fuji",
+    "label": "Fuji · lago Kawaguchi",
+    "bounds": [
+      138.696,
+      35.455,
+      138.846,
+      35.552
+    ],
+    "bytes": 1288704,
+    "files": [
+      {
+        "path": "geo/fuji-01.part?rev=f5bf3bd3c45c",
+        "bytes": 950000,
+        "sha": "f5bf3bd3c45cfcd8c847decc4820d6f8d49b0c6d1e84dfefdbe760dc997e2fb5"
+      },
+      {
+        "path": "geo/fuji-02.part?rev=46575472525d",
+        "bytes": 338704,
+        "sha": "46575472525d7fca68ecdaee01a6c2bd8f807e6346fa72098ac7564c970aa6ba"
+      }
+    ]
+  },
+  {
+    "id": "kioto",
+    "label": "Kioto y Uji",
+    "bounds": [
+      135.635,
+      34.865,
+      135.841,
+      35.076
+    ],
+    "bytes": 8894337,
+    "files": [
+      {
+        "path": "geo/kioto-01.part?rev=462e0eccedb5",
+        "bytes": 950000,
+        "sha": "462e0eccedb52e32b4854578465b0b28f95f19b58a885b02cb6cb07de68c663c"
+      },
+      {
+        "path": "geo/kioto-02.part?rev=73128bcf4cbe",
+        "bytes": 950000,
+        "sha": "73128bcf4cbea2426b19593bdda61f8b9970c0a0f8161777e425974b67324071"
+      },
+      {
+        "path": "geo/kioto-03.part?rev=74635d4c7086",
+        "bytes": 950000,
+        "sha": "74635d4c70864e6a821fbb7bfcfaa0ea3eb25e73d4b24978e777acd243366e73"
+      },
+      {
+        "path": "geo/kioto-04.part?rev=b524d67ccd37",
+        "bytes": 950000,
+        "sha": "b524d67ccd374be9158976b7cf5c742aec94cfa79a8baf70b3943a048fa2685d"
+      },
+      {
+        "path": "geo/kioto-05.part?rev=e9888e8c401d",
+        "bytes": 950000,
+        "sha": "e9888e8c401dd16ced888a5937755f9e026722e9c2be4dac2cd68d5ffca7623f"
+      },
+      {
+        "path": "geo/kioto-06.part?rev=43a6c484c4fd",
+        "bytes": 950000,
+        "sha": "43a6c484c4fdf418cbde0feb401226c23640005200c022b8988f669c94660dad"
+      },
+      {
+        "path": "geo/kioto-07.part?rev=517c34587287",
+        "bytes": 950000,
+        "sha": "517c345872871a99f3802e0fd1881cddb1e713c72fb871d185be80c4d85381e2"
+      },
+      {
+        "path": "geo/kioto-08.part?rev=e39277717f46",
+        "bytes": 950000,
+        "sha": "e39277717f46461d1a48b78e2531d8359ca408bd3b414d56a37531632acdda2e"
+      },
+      {
+        "path": "geo/kioto-09.part?rev=832b7bf10ddd",
+        "bytes": 950000,
+        "sha": "832b7bf10ddd2f84d26596d26e59b82d6a5b829359874ea2011a82c70f44f87a"
+      },
+      {
+        "path": "geo/kioto-10.part?rev=86d29f475f70",
+        "bytes": 344337,
+        "sha": "86d29f475f709dce35af6e86615c0f86c56708d060006d2771275feef87d36bf"
+      }
+    ]
+  },
+  {
+    "id": "osaka",
+    "label": "Osaka",
+    "bounds": [
+      135.388,
+      34.582,
+      135.564,
+      34.745
+    ],
+    "bytes": 8607133,
+    "files": [
+      {
+        "path": "geo/osaka-01.part?rev=8c745c2c69f0",
+        "bytes": 950000,
+        "sha": "8c745c2c69f08508add31bf5a1fec16741aa33afddb8b1f8a75e3bde8b620ecd"
+      },
+      {
+        "path": "geo/osaka-02.part?rev=3ed17dba7547",
+        "bytes": 950000,
+        "sha": "3ed17dba7547bd70d4172344aea6fa82a01bcd63e977f76f18cd971f8b336f79"
+      },
+      {
+        "path": "geo/osaka-03.part?rev=6406988d0522",
+        "bytes": 950000,
+        "sha": "6406988d0522548c423b25b67ecbbc23e8463ed65c16e9a4844f58504e84ff14"
+      },
+      {
+        "path": "geo/osaka-04.part?rev=23ad4694d89d",
+        "bytes": 950000,
+        "sha": "23ad4694d89d6ea6cb8bfea5fb54f5421650b14482ff970376efbc31d3e9686e"
+      },
+      {
+        "path": "geo/osaka-05.part?rev=06d5913d6e66",
+        "bytes": 950000,
+        "sha": "06d5913d6e66a27da54a59516ed0e21f82f71a21a4055bcc83ed40fe1c1d70a9"
+      },
+      {
+        "path": "geo/osaka-06.part?rev=290e3f626e7e",
+        "bytes": 950000,
+        "sha": "290e3f626e7e06c97ee8f34d94c4afcf7dde586daa68619619166cc8a2f95235"
+      },
+      {
+        "path": "geo/osaka-07.part?rev=658db0043ed8",
+        "bytes": 950000,
+        "sha": "658db0043ed88e48108f72cf102b83a7999597206d74c1eff5de5a00db7d44eb"
+      },
+      {
+        "path": "geo/osaka-08.part?rev=0673a2eb9ea1",
+        "bytes": 950000,
+        "sha": "0673a2eb9ea1af76f7458806353fe16d1e00850b5d7ce0b82c9dd8cd731d5188"
+      },
+      {
+        "path": "geo/osaka-09.part?rev=d9a67f4903d2",
+        "bytes": 950000,
+        "sha": "d9a67f4903d2c5a8d5f4993a3291649f12c25fee24964e61d565e7ed2ab85d3b"
+      },
+      {
+        "path": "geo/osaka-10.part?rev=23f772562bbc",
+        "bytes": 57133,
+        "sha": "23f772562bbca2dad7ee5bd019b12fbfeb707401395c651a395d8de1475a8de4"
+      }
+    ]
+  },
+  {
+    "id": "nara",
+    "label": "Nara",
+    "bounds": [
+      135.79,
+      34.647,
+      135.875,
+      34.719
+    ],
+    "bytes": 2235334,
+    "files": [
+      {
+        "path": "geo/nara-01.part?rev=b3662bdee7a5",
+        "bytes": 950000,
+        "sha": "b3662bdee7a5917e36c50cb5184b410c8135d9c463b42e81521a33d159d10e4f"
+      },
+      {
+        "path": "geo/nara-02.part?rev=fe04b3330354",
+        "bytes": 950000,
+        "sha": "fe04b33303549859b63011a90c177677461373d9c1a6848bc0165a4dbe99e81d"
+      },
+      {
+        "path": "geo/nara-03.part?rev=e4638343da2b",
+        "bytes": 335334,
+        "sha": "e4638343da2bf354e75e65c628fad289b44db773ff76b8c03616cac05520fcf2"
+      }
+    ]
+  },
+  {
+    "id": "kobe",
+    "label": "Kobe",
+    "bounds": [
+      135.137,
+      34.65,
+      135.242,
+      34.728
+    ],
+    "bytes": 2024379,
+    "files": [
+      {
+        "path": "geo/kobe-01.part?rev=1b2f6c8c4eec",
+        "bytes": 950000,
+        "sha": "1b2f6c8c4eec8acde082afad1286a29daa61b39a2f89aeaa57ae94d7db81cc9d"
+      },
+      {
+        "path": "geo/kobe-02.part?rev=1de6acf2116f",
+        "bytes": 950000,
+        "sha": "1de6acf2116fb0ed1f06965293ec00f7e253ad970201e1a6cde5549de485c1bc"
+      },
+      {
+        "path": "geo/kobe-03.part?rev=028577a6a8e1",
+        "bytes": 124379,
+        "sha": "028577a6a8e1253f2408831ef31a94d6de7decf20a1a605acde4e72eb6d3eeaa"
+      }
+    ]
+  },
+  {
+    "id": "minoh",
+    "label": "Minoh",
+    "bounds": [
+      135.438,
+      34.797,
+      135.527,
+      34.906
+    ],
+    "bytes": 3101254,
+    "files": [
+      {
+        "path": "geo/minoh-01.part?rev=2a093ed4d590",
+        "bytes": 950000,
+        "sha": "2a093ed4d5908604d9ada1368dd60bd1b6eb6a44967f629061b7f6e4ce378504"
+      },
+      {
+        "path": "geo/minoh-02.part?rev=31ffc8b505d3",
+        "bytes": 950000,
+        "sha": "31ffc8b505d3e278137a84da696fe6c893ac921337b43421d81d0eb416e67a32"
+      },
+      {
+        "path": "geo/minoh-03.part?rev=aab67e9973c9",
+        "bytes": 950000,
+        "sha": "aab67e9973c96c9e25aaacbe7b2aa7d736e328e7a582013ca0de8b1676c3f391"
+      },
+      {
+        "path": "geo/minoh-04.part?rev=608c229dc40a",
+        "bytes": 251254,
+        "sha": "608c229dc40a1be509895e789ffa091bc0a5967c54fa4f24152ed8c534cb7120"
+      }
+    ]
+  }
+]

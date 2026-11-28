@@ -1,0 +1,224 @@
+import { megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
+
+const languageNames = {es:'español', ja:'japonés'}
+const routes = {es:['es-en','en-ja'], ja:['ja-en','en-es']}
+let speechInstance
+
+export function speakLocally(text, lang, hint) {
+  const speech = window.speechSynthesis
+  const voice = speech?.getVoices().find(candidate => candidate.localService && candidate.lang.split('-')[0].toLowerCase() === lang)
+  if (!voice || !window.SpeechSynthesisUtterance) {
+    hint.textContent = `Para escuchar, activa una voz de ${languageNames[lang]} en el teléfono. Puedes mostrar el texto mientras tanto.`
+    return
+  }
+  speech.cancel()
+  speechInstance = new SpeechSynthesisUtterance(text)
+  speechInstance.voice = voice
+  speechInstance.lang = voice.lang
+  speechInstance.rate = 0.88
+  speechInstance.onend = () => { hint.textContent = '' }
+  speechInstance.onerror = event => {
+    if (!['canceled','interrupted'].includes(event.error)) hint.textContent = 'La voz del dispositivo no pudo reproducir el texto.'
+  }
+  hint.textContent = `Reproduciendo en ${languageNames[lang]}…`
+  speech.speak(speechInstance)
+}
+
+function translationWorker() {
+  const worker = new Worker(new URL('./vendor/bergamot/worker.js', import.meta.url))
+  let current, counter = 0
+  const finish = (callback,arg) => {
+    if (!current) return
+    const complete = current[callback]
+    clearTimeout(current.timeout)
+    current = undefined
+    complete(arg)
+  }
+  worker.onmessage = ({data}) => {
+    if (data.id !== current?.id) return
+    if (data.error) finish('reject', new Error(data.error.message))
+    else finish('resolve', data.result)
+  }
+  worker.onerror = error => finish('reject',new Error(error.message || 'Falló el motor de traducción'))
+  return {
+    call(name, args, transfer = []) {
+      return new Promise((resolve,reject) => {
+        const id = ++counter
+        const timeout = setTimeout(() => {
+          finish('reject', new Error('El motor tardó demasiado en responder'))
+          worker.terminate()
+        },90000)
+        current = {id,resolve,reject,timeout}
+        worker.postMessage({id,name,args},transfer)
+      })
+    },
+    close() {
+      finish('reject',new DOMException('Operación cancelada','AbortError'))
+      worker.terminate()
+    }
+  }
+}
+
+export function renderTranslation() {
+  return `<div class="wrap tools-page"><header class="page-head">
+    <p class="kicker">Español y japonés</p><h1>Traductor</h1>
+    <p class="muted">Escribe una frase y escúchala. Los textos se procesan en tu teléfono.</p>
+  </header>
+  <section class="card translate-card">
+    <label class="field">Idioma de entrada<select id="translate-language">
+      <option value="es">Español → japonés</option><option value="ja">Japonés → español</option>
+    </select></label>
+    <p class="small muted" id="translate-status" role="status">Comprobando los archivos de traducción…</p>
+    <progress id="translate-progress" aria-label="Descarga de idiomas" hidden></progress>
+    <div><button type="button" class="btn" id="translate-download" disabled>Descargar para usar sin señal</button></div>
+    <form id="translate-form">
+      <label class="field">Texto a traducir<textarea id="translate-input" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea></label>
+      <div class="actions"><button class="btn primary-button" id="translate-submit" type="submit" disabled>Traducir</button>
+        <a class="btn" href="#preparar/idiomas">40 frases de viaje</a></div>
+    </form>
+    <div class="translation-result" id="translation-result" hidden>
+      <p class="kicker">Traducción</p><output id="translate-output" aria-live="polite"></output>
+      <div class="actions"><button type="button" class="btn" id="translate-listen">Escuchar</button></div>
+      <p id="translate-voice" class="small muted" role="status"></p>
+    </div>
+  </section></div>`
+}
+
+export function mountTranslation(panel, phrases) {
+  const $ = id => panel.querySelector('#'+id)
+  const state = $('translate-status'), meter = $('translate-progress'), input = $('translate-input')
+  const lang = $('translate-language'), download = $('translate-download'), submit = $('translate-submit')
+  const output = $('translate-output'), result = $('translation-result')
+  const controller = new AbortController()
+  let cache, catalog, currentWorker, loadedDirection, busy = false, installed = false
+  const direction = () => lang.value
+  const models = () => routes[direction()].map(pair => catalog.models[pair])
+  const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
+  const total = () => files().reduce((n,file) => n+file.bytes,0)
+  const targetLang = () => direction() === 'es' ? 'ja' : 'es'
+
+  function updateButtons() {
+    download.disabled = !catalog || busy || installed
+    submit.disabled = busy
+    lang.disabled = busy
+  }
+
+  async function refresh() {
+    if (!catalog || controller.signal.aborted) return
+    const observed = direction()
+    const bytes = total()
+    const saved = await packageStatus(cache,files())
+    if (observed !== direction() || controller.signal.aborted) return
+    installed = saved === bytes
+    download.textContent = installed ? 'Idiomas guardados' : `Descargar este sentido · ${megabytes(bytes)}`
+    state.textContent = installed ? 'Listo para traducir sin señal.' : 'Descarga los idiomas de este sentido antes de viajar. Las frases guardadas ya funcionan.'
+    updateButtons()
+  }
+
+  async function init() {
+    try {
+      const response = await fetch('./data/translator.json', {signal:controller.signal})
+      if (!response.ok) throw new Error('Catálogo no disponible')
+      const data = await response.json()
+      cache = await optionalCache()
+      catalog = data
+      await refresh()
+    } catch {
+      if (!controller.signal.aborted) {
+        state.textContent = 'No se pudo preparar la descarga. Las frases guardadas siguen disponibles.'
+        updateButtons()
+      }
+    }
+  }
+
+  download.addEventListener('click',async () => {
+    if (!catalog || busy) return
+    busy = true
+    updateButtons()
+    meter.hidden = false
+    meter.max = total()
+    meter.value = 0
+    state.textContent = 'Descargando los idiomas…'
+    try {
+      await savePackage(cache,files(),controller.signal,(loaded,size)=>{
+        meter.value = loaded
+        state.textContent = `${megabytes(loaded)} de ${megabytes(size)} guardados.`
+      })
+      busy = false
+      await refresh()
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        busy = false
+        state.textContent = 'La descarga quedó incompleta. Vuelve a intentarlo con Wi-Fi y espacio disponible.'
+        updateButtons()
+      }
+    } finally { meter.hidden = true }
+  })
+
+  lang.addEventListener('change',() => {
+    currentWorker?.close()
+    currentWorker = undefined
+    loadedDirection = undefined
+    installed = false
+    result.hidden = true
+    input.placeholder = direction() === 'es' ? 'Ej. ¿Tiene una mesa para seis?' : '例：駅はどこですか？'
+    refresh().catch(()=>{ state.textContent = 'No se pudo comprobar la descarga.' })
+  })
+
+  $('translate-form').addEventListener('submit',async event=>{
+    event.preventDefault()
+    if (busy) return
+    const text = input.value.trim()
+    if (!text) return
+    const source = direction() === 'es' ? 1 : 2
+    const exact = phrases.find(phrase => comparable(phrase[source]) === comparable(text))
+    if (!exact && !installed) {
+      state.textContent = 'Descarga este sentido para traducir texto libre. Puedes usar las frases guardadas mientras tanto.'
+      return
+    }
+    busy = true
+    updateButtons()
+    result.hidden = true
+    try {
+      let translated = exact?.[source === 1 ? 2 : 1]
+      if (!translated) {
+        state.textContent = 'Traduciendo en este teléfono…'
+        if (loadedDirection !== direction()) {
+          currentWorker?.close()
+          currentWorker = translationWorker()
+          const raw = await Promise.all(catalog.runtime.map(async file=>(await readPackageFile(cache,file)).blob()))
+          const wasm = await new Blob(raw).arrayBuffer()
+          const runtimePath = new URL('./vendor/bergamot/',import.meta.url).href
+          await currentWorker.call('init',{runtimePath,wasm},[wasm])
+          for (const model of models()) {
+            const buffers = await Promise.all(model.files.map(async file=>(await readPackageFile(cache,file)).arrayBuffer()))
+            const [weights,lex,...vocabs] = buffers
+            await currentWorker.call('loadModel',{key:model.pair,modelName:model.files[0].url.split('/').at(-1),model:weights,lex,vocabs},buffers)
+          }
+          loadedDirection = direction()
+        }
+        ;[translated] = await currentWorker.call('translate',{route:routes[direction()],texts:[text],html:false})
+      }
+      output.textContent = translated
+      output.lang = targetLang()
+      result.hidden = false
+      $('translate-voice').textContent = ''
+      state.textContent = installed ? 'Listo para traducir sin señal.' : 'Frase encontrada en las frases guardadas.'
+    } catch (error) {
+      currentWorker?.close()
+      currentWorker = undefined
+      loadedDirection = undefined
+      if (!controller.signal.aborted) state.textContent = 'El navegador no pudo traducir el texto. Prueba una frase más corta o usa las frases guardadas.'
+    } finally {
+      busy = false
+      updateButtons()
+    }
+  })
+  $('translate-listen').addEventListener('click',()=>speakLocally(output.textContent,targetLang(),$('translate-voice')))
+  init()
+  return () => {controller.abort();currentWorker?.close();window.speechSynthesis?.cancel()}
+}
+
+function comparable(text) {
+  return text.normalize('NFKC').toLocaleLowerCase('es-CL').replace(/[¿?¡!。]/g,'').trim()
+}
