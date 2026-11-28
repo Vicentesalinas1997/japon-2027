@@ -773,9 +773,14 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ],
-      "description": "El templo budista más antiguo de Tokio está en Asakusa. El recorrido de la familia entra por Kaminarimon y continúa por Nakamise hasta el salón principal.",
-      "tip": "Si prefieren un paseo tranquilo, recorran primero el templo y dejen las compras de Nakamise para la vuelta.",
-      "infoSource": "https://www.senso-ji.jp/english/"
+      "description": "Templo budista de Asakusa cuyo recorrido clásico conecta la puerta Kaminarimon, la calle comercial Nakamise y el salón principal.",
+      "tip": "Empiecen por el salón y dejen las compras de Nakamise para la vuelta. Si visitan un santuario o templo, respeten las áreas señalizadas.",
+      "infoSource": "https://www.senso-ji.jp/english/",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      }
     },
     {
       "id": "tokio-1-2",
@@ -792,7 +797,32 @@
       "blocks": [
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Calle especializada en utensilios de cocina, vajilla, moldes y las réplicas de comida que se ven en vitrinas de restaurantes.",
+      "tip": "Comparen dos o tres tiendas antes de comprar. Si alguien compra un cuchillo, guárdenlo en equipaje facturado y revisen las reglas de la aerolínea.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-1-2-1.webp",
+          "caption": "Tokio: entrada al sector de Kappabashi",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_a_sunny_morning_in_Tokyo_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-1-2-2.webp",
+          "caption": "Detalle de la tienda de vajilla en Kappabashi",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Cream_and_red_coffee_cup-shaped_balconies,_Niimi_Tableware,_Kappabashi_Dougu_Street,_Tokyo,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-1-3",
@@ -809,7 +839,34 @@
       "blocks": [
         2
       ],
-      "optional": true
+      "optional": true,
+      "description": "Museo interactivo de Asakusa dedicado a la armadura, las armas históricas y la cultura popular de samuráis y ninjas.",
+      "tip": "Elijan una experiencia concreta de acuerdo con el grupo. Si prefieren un tramo más liviano, pueden seguir directo de Kappabashi al río. Las fotos muestran el sector cercano de Asakusa.",
+      "admission": {
+        "label": "Entrada básica con cupón",
+        "amount": 2970,
+        "from": true,
+        "note": "Es el mínimo publicado con cupón. Si no aplica, el precio es mayor. Las experiencias adicionales se cobran aparte."
+      },
+      "infoSource": "https://mai-ko.com/tour/tokyo-samurai-museum-with-experience-basic-ticket/?locale=en",
+      "photos": [
+        {
+          "file": "media/places/tokio-1-3-1.webp",
+          "caption": "Entorno de la visita: Kappabashi, Asakusa",
+          "credit": "User:Kentin",
+          "source": "https://commons.wikimedia.org/wiki/File:Kappabashi_landmark.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "file": "media/places/tokio-1-3-2.webp",
+          "caption": "Sector de Kappabashi cercano al museo",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Kappabashi-dori_streetcorner_(Kitchen_town_-_southern_end)_Tokyo_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-1-4",
@@ -826,7 +883,32 @@
       "blocks": [
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "Paseo ribereño por Asakusa con puentes y vistas hacia la torre Tokyo Skytree.",
+      "tip": "Como cierre tranquilo, salgan al río cerca del puente Azuma y caminen solo el tramo que les quede cómodo.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-1-4-1.webp",
+          "caption": "Río Sumida desde Asakusa",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Sumida_River_@_Asakusa_(12326727954).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-1-4-2.webp",
+          "caption": "Puentes y ribera del Sumida",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Sumida_River_@_Asakusa_(12326721684).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "tokio-2-1",
@@ -843,7 +925,32 @@
       "blocks": [
         0
       ],
-      "optional": false
+      "optional": false,
+      "description": "El santuario sintoísta Meiji Jingū y el Parque Yoyogi son dos recintos vecinos con paseos arbolados, accesibles desde Harajuku.",
+      "tip": "Empiecen por el santuario para caminar con calma. Si quieren acortar, recorran un tramo de Yoyogi y vuelvan hacia Harajuku.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-2-1-1.webp",
+          "caption": "Puerta del santuario Meiji Jingū",
+          "credit": "MediaByPanda",
+          "source": "https://commons.wikimedia.org/wiki/File:Meiji_Jingu_Tori_Gate_Tokyo_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-2-1-2.webp",
+          "caption": "Parque Yoyogi",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Yoyogi_Park_@_Tokyo_(13406878405).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "tokio-2-2",
@@ -860,7 +967,32 @@
       "blocks": [
         1
       ],
-      "optional": false
+      "optional": false,
+      "description": "Calle peatonal de Harajuku conocida por tiendas de moda, accesorios y puestos de crepes.",
+      "tip": "Para caminar juntos sin detener a todo el grupo, definan un punto de encuentro antes de entrar a la calle.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-2-2-1.webp",
+          "caption": "Calle Takeshita, Harajuku",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Takeshita-Dori_@_Harajuku_(9235292351).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-2-2-2.webp",
+          "caption": "Paseo por Takeshita-dori",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Takeshita-Dori_@_Harajuku_(9235294325).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "tokio-2-3",
@@ -877,7 +1009,32 @@
       "blocks": [
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Omotesandō tiene arquitectura comercial y veredas amplias. Cat Street conecta el sector con Shibuya entre tiendas pequeñas y cafés.",
+      "tip": "Bajen por Cat Street hacia Shibuya. Es buen tramo para una pausa antes del mirador.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-2-3-1.webp",
+          "caption": "Avenida Omotesandō",
+          "credit": "gog.creator",
+          "source": "https://commons.wikimedia.org/wiki/File:Omotesando_Avenue_at_sunset_from_pedestrian_bridge,_Jingumae,_Shibuya,_Tokyo.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-2-3-2.webp",
+          "caption": "Cat Street, Harajuku",
+          "credit": "Rs1421",
+          "source": "https://commons.wikimedia.org/wiki/File:Harajuku-Cat-street-05.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-2-4",
@@ -894,7 +1051,33 @@
       "blocks": [
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "El mirador Shibuya Sky está sobre Shibuya Scramble Square, junto al cruce y la estación.",
+      "tip": "Dejen margen para subir al piso de acceso. Si la azotea cierra por clima, aprovechen la galería interior y pasen por el cruce al bajar.",
+      "admission": {
+        "label": "Shibuya Sky por la tarde",
+        "amount": 3400,
+        "note": "Referencia online para el ingreso desde las 15:00. El cruce se visita gratis."
+      },
+      "infoSource": "https://www.shibuya-scramble-square.com/sky/ticket/",
+      "photos": [
+        {
+          "file": "media/places/tokio-2-4-1.webp",
+          "caption": "Mirador Shibuya Sky",
+          "credit": "Stephen Kelly",
+          "source": "https://commons.wikimedia.org/wiki/File:Shibuya_Sky_Observation_Deck_(53415730632).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-2-4-2.webp",
+          "caption": "Cruce de Shibuya",
+          "credit": "Benh LIEU SONG ( Flickr )",
+          "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     {
       "id": "tokio-3-1",
@@ -911,7 +1094,34 @@
       "blocks": [
         0
       ],
-      "optional": false
+      "optional": false,
+      "description": "Exposición inmersiva en Toyosu con instalaciones que se recorren descalzo, entre superficies reflectantes y salas con agua.",
+      "tip": "Lleven ropa que puedan arremangar. Dejen las pertenencias en el casillero y revisen las indicaciones de la instalación al entrar.",
+      "admission": {
+        "label": "Entrada a teamLab Planets",
+        "amount": 3800,
+        "from": true,
+        "note": "La tarifa cambia con la fecha."
+      },
+      "infoSource": "https://teamlabplanets.dmm.com/en",
+      "photos": [
+        {
+          "file": "media/places/tokio-3-1-1.webp",
+          "caption": "Entrada de teamLab en Toyosu",
+          "credit": "Syced",
+          "source": "https://commons.wikimedia.org/wiki/File:Teamlab_toyosu.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/tokio-3-1-2.webp",
+          "caption": "Entorno de la visita: Parque de Toyosu",
+          "credit": "I, Ryoma35988",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyosu_Park.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "id": "tokio-3-2",
@@ -928,7 +1138,32 @@
       "blocks": [
         1
       ],
-      "optional": false
+      "optional": false,
+      "description": "Complejo junto al mercado de Toyosu con restaurantes, puestos de comida y arquitectura inspirada en Edo.",
+      "tip": "Den una vuelta por los puestos antes de escoger dónde comer. Para seis, una sola mesa será más fácil fuera de la hora punta.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-3-2-1.webp",
+          "caption": "Toyosu Senkyaku Banrai",
+          "credit": "Fred Cherrygarden",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-3-2-2.webp",
+          "caption": "Puestos y pasajes de Senkyaku Banrai",
+          "credit": "Fotointheworld",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai_2F_Mekiki_Yokocho_2024.JPG",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-3-3",
@@ -946,7 +1181,32 @@
         2,
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "DiverCity reúne tiendas y restaurantes junto a la explanada de Odaiba, conocida por su Gundam. El paseo costero queda cerca.",
+      "tip": "Vean la explanada y decidan si quieren entrar al centro comercial o seguir hacia la bahía según el clima.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-3-3-1.webp",
+          "caption": "Exterior de DiverCity Tokyo Plaza",
+          "credit": "Syced",
+          "source": "https://commons.wikimedia.org/wiki/File:DiverCity_Tokyo_Plaza_3.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/tokio-3-3-2.webp",
+          "caption": "Rainbow Bridge desde Odaiba",
+          "credit": "DXR",
+          "source": "https://commons.wikimedia.org/wiki/File:Rainbow_Bridge,_Tokyo,_South_view_from_Odaiba_20190419_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-3-4",
@@ -963,7 +1223,32 @@
       "blocks": [
         3
       ],
-      "optional": true
+      "optional": true,
+      "description": "Complejo de baños termales de Toyosu. El baño de pies y la vista de la bahía dan una pausa después del paseo.",
+      "tip": "Revisen la modalidad de acceso, las reglas sobre tatuajes y qué servicios incluye la tarifa antes de decidir.",
+      "admission": {
+        "label": "Baños Manyo Club",
+        "note": "El costo depende del horario y del tipo de acceso. Revisen qué incluye la tarifa del complejo."
+      },
+      "infoSource": "https://tokyo-toyosu.manyo.co.jp/",
+      "photos": [
+        {
+          "file": "media/places/tokio-3-4-1.webp",
+          "caption": "Terraza con baño de pies en Senkyaku Banrai",
+          "credit": "Fotointheworld",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai_8F_Scenic_Ashiyu_Foot_Bath_Garden_2024.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-3-4-2.webp",
+          "caption": "Plaza del complejo Senkyaku Banrai",
+          "credit": "Fotointheworld",
+          "source": "https://commons.wikimedia.org/wiki/File:Toyosu_Senkyaku_Banrai_2F_Edomae_Plaza_2024.JPG",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-4-2",
@@ -982,7 +1267,34 @@
         1,
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Parque temático marítimo de Tokyo Disney Resort, con áreas ambientadas alrededor de puertos y paisajes de fantasía.",
+      "tip": "Al entrar, elijan dos atracciones prioritarias. Para comer juntos, dejen algo de margen y revisen las opciones del parque.",
+      "admission": {
+        "label": "Pase de un día de DisneySea",
+        "amount": 8900,
+        "from": true,
+        "note": "Referencia del calendario oficial. El valor final cambia con la fecha y la edad."
+      },
+      "infoSource": "https://www.tokyodisneyresort.jp/en/tds/ticket/index/",
+      "photos": [
+        {
+          "file": "media/places/tokio-4-2-1.webp",
+          "caption": "Mediterranean Harbor en DisneySea",
+          "credit": "Cabeza2000",
+          "source": "https://commons.wikimedia.org/wiki/File:Mediterranean_Harbor_(DisneySea)_at_Night_-_Dec_2019.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-4-2-2.webp",
+          "caption": "Arquitectura de Tokyo DisneySea",
+          "credit": "NMaia",
+          "source": "https://commons.wikimedia.org/wiki/File:Disneysea_entrance.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-5-1",
@@ -1000,7 +1312,32 @@
         0,
         1
       ],
-      "optional": false
+      "optional": false,
+      "description": "El mercado exterior de Tsukiji concentra puestos de pescado, tortillas japonesas, alimentos preparados y utensilios.",
+      "tip": "Vayan por la mañana. Para probar varios puestos sin hacer seis pedidos por parada, compartan porciones y coman en las zonas habilitadas.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-5-1-1.webp",
+          "caption": "Pasaje comercial del mercado exterior de Tsukiji",
+          "credit": "Aimaimyi",
+          "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-04.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "file": "media/places/tokio-5-1-2.webp",
+          "caption": "Puestos de Tsukiji",
+          "credit": "Aimaimyi",
+          "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market_-06.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-5-2",
@@ -1017,7 +1354,33 @@
       "blocks": [
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Jardín histórico junto a la bahía con estanque de marea, senderos y una casa de té.",
+      "tip": "Entren por Ōtemon y prioricen el estanque si les queda poco tiempo. Revisen la última hora de ingreso antes de salir de Tsukiji.",
+      "admission": {
+        "label": "Entrada a los jardines",
+        "amount": 300,
+        "note": "La tarifa para visitantes de 65 años o más es ¥150."
+      },
+      "infoSource": "https://www.tokyo-park.or.jp/teien/en/hama-rikyu/outline.html",
+      "photos": [
+        {
+          "file": "media/places/tokio-5-2-1.webp",
+          "caption": "Jardines Hamarikyu",
+          "credit": "MariaAngelesPhotography",
+          "source": "https://commons.wikimedia.org/wiki/File:Hamarikiu_Gardens_in_Tokyo_Japan.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-5-2-2.webp",
+          "caption": "El jardín de Hamarikyu junto a la ciudad",
+          "credit": "Chris 73 / Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Hamarikyu_Garden_as_seen_from_Shiodome.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-5-3",
@@ -1034,7 +1397,32 @@
       "blocks": [
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "Ginza combina grandes tiendas, galerías y gastronomía. GINZA SIX sirve como punto de referencia para el paseo.",
+      "tip": "Si solo quieren mirar, recorran Chūō-dōri y suban al jardín de la azotea de GINZA SIX cuando esté abierto.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-5-3-1.webp",
+          "caption": "Jardín en la azotea de GINZA SIX",
+          "credit": "Kanesue",
+          "source": "https://commons.wikimedia.org/wiki/File:Roof_Garden,_Ginza_Six,_Tokyo_-_Jun_26,_2017_(2).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-5-3-2.webp",
+          "caption": "Otro rincón de GINZA SIX",
+          "credit": "Kanesue",
+          "source": "https://commons.wikimedia.org/wiki/File:Roof_Garden,_Ginza_Six,_Tokyo_-_Jun_26,_2017_(1).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "tokio-6-1",
@@ -1052,7 +1440,32 @@
         1,
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "El entorno de Shinjuku Station reúne restaurantes, grandes tiendas y calles muy concurridas.",
+      "tip": "Almuercen del lado este o sureste si después van hacia Shinjuku Gyoen. Elijan un punto de encuentro claro fuera de la estación.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-6-1-1.webp",
+          "caption": "Sector de la salida este de Shinjuku",
+          "credit": "RuinDig/Yuki Uchida",
+          "source": "https://commons.wikimedia.org/wiki/File:JR-Shinjuku-Station-East---2024-03-27_13.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-6-1-2.webp",
+          "caption": "Calles del barrio de Shinjuku",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Yasukuni-dori_Avenue_at_night_with_vehicles_and_colorful_neon_street_signs,_Shinjuku,_Tokyo,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-6-2",
@@ -1088,10 +1501,13 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ],
-      "description": "Parque con jardín japonés, senderos y un invernadero, al sur de la zona comercial de Shinjuku.",
-      "tip": "Después de almorzar, entren por la puerta Shinjuku. Si quieren ir al invernadero, háganlo al comienzo del paseo.",
-      "price": 500,
-      "infoSource": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/"
+      "description": "Jardín nacional con un sector tradicional japonés, grandes praderas e invernadero.",
+      "tip": "Después del almuerzo, entren por la puerta Shinjuku. Si les interesa el invernadero, pásenlo al inicio del recorrido.",
+      "infoSource": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
+      "admission": {
+        "label": "Entrada general",
+        "amount": 500
+      }
     },
     {
       "id": "tokio-6-3",
@@ -1108,7 +1524,31 @@
       "blocks": [
         4
       ],
-      "optional": false
+      "optional": false,
+      "description": "Golden Gai reúne microbares en pasajes estrechos. Omoide Yokocho es conocido por sus locales de yakitori y barras pequeñas.",
+      "tip": "Para seis, pregunten si hay cobertura o consumo mínimo. Consideren dividirse si quieren entrar a un bar muy chico.",
+      "admission": {
+        "label": "Cafés, bares y restaurantes",
+        "note": "Depende del local y de si tiene cargo de cobertura o consumo mínimo. Pregunten antes de sentarse."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-6-3-1.webp",
+          "caption": "Callejones de Golden Gai",
+          "credit": "てらたにこういち",
+          "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Golden_Gai.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "file": "media/places/tokio-6-3-2.webp",
+          "caption": "Barras y pasajes del sector Omoide Yokocho",
+          "credit": "Yiannis Theologos Michellis",
+          "source": "https://commons.wikimedia.org/wiki/File:Yakitori_shop_lanterns_in_Omoide-Yokoch%C5%8D,_Shinjuku,_Tokyo,_Japan_2011_2_(7024865381).jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "tokio-7-1",
@@ -1126,7 +1566,33 @@
         0,
         1
       ],
-      "optional": false
+      "optional": false,
+      "description": "Centro de exposiciones temporales en Roppongi. El edificio de vidrio es un panorama por sí mismo.",
+      "tip": "Si quieren una visita corta, vean el atrio y elijan una sola exposición que le interese al grupo.",
+      "admission": {
+        "label": "Acceso al edificio",
+        "amount": 0,
+        "note": "Cada exposición puede tener su propia entrada."
+      },
+      "infoSource": "https://www.nact.jp/english/information/qa/",
+      "photos": [
+        {
+          "file": "media/places/tokio-7-1-1.webp",
+          "caption": "Exterior del National Art Center",
+          "credit": "Wiiii",
+          "source": "https://commons.wikimedia.org/wiki/File:National_Art_Center_Tokyo_2008.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "file": "media/places/tokio-7-1-2.webp",
+          "caption": "National Art Center, Tokio",
+          "credit": "Nick-D",
+          "source": "https://commons.wikimedia.org/wiki/File:Foyer_of_the_National_Art_Center,_Tokyo_January_2019.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-7-2",
@@ -1144,7 +1610,32 @@
         2,
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "El Museo de Arte Mori y el observatorio Tokyo City View están en Roppongi Hills. Las exposiciones y el mirador pueden manejar entradas distintas.",
+      "tip": "Elijan arte o mirador si el día va largo. Si desean ambos, consulten qué acceso incluye cada entrada.",
+      "admission": {
+        "label": "Museo Mori y Tokyo City View",
+        "note": "La tarifa cambia con la exposición, el mirador o si se visitan ambos."
+      },
+      "infoSource": "https://www.mori.art.museum/en/",
+      "photos": [
+        {
+          "file": "media/places/tokio-7-2-1.webp",
+          "caption": "Acceso al Mori Art Museum",
+          "credit": "Wing1990hk",
+          "source": "https://commons.wikimedia.org/wiki/File:Mori_Art_Museum_Entrance_2013.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "file": "media/places/tokio-7-2-2.webp",
+          "caption": "Vista desde Tokyo City View",
+          "credit": "Kakidai",
+          "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_(Roppongi_Hills_Mori_Tower_-_TOKYO_CITY_VIEW).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-7-3",
@@ -1161,7 +1652,34 @@
       "blocks": [
         3
       ],
-      "optional": true
+      "optional": true,
+      "description": "Museo inmersivo de Azabudai Hills con salas conectadas y obras que cambian de espacio.",
+      "tip": "Dejen margen para explorar a su ritmo y pongan un punto de reunión. Es una alternativa si todavía tienen energía después de Roppongi.",
+      "admission": {
+        "label": "Entrada a teamLab Borderless",
+        "amount": 3400,
+        "from": true,
+        "note": "Tarifa dinámica por fecha y hora."
+      },
+      "infoSource": "https://www.teamlab.art/e/tokyo/",
+      "photos": [
+        {
+          "file": "media/places/tokio-7-3-1.webp",
+          "caption": "Entorno de teamLab Borderless en Azabudai Hills",
+          "credit": "William L. McGough",
+          "source": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills_(Garden_Plaza_B,_towers,_and_sign;_2025-11-06).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-7-3-2.webp",
+          "caption": "Edificios de Azabudai Hills",
+          "credit": "Syced",
+          "source": "https://commons.wikimedia.org/wiki/File:Azabudai_Hills_Mori_JP_Tower,_February_2023.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "tokio-8-1",
@@ -1178,7 +1696,33 @@
       "blocks": [
         0
       ],
-      "optional": false
+      "optional": false,
+      "description": "Museo dedicado a la animación de Studio Ghibli, ubicado en Mitaka junto al parque Inokashira.",
+      "tip": "Denle tiempo a los detalles del edificio y a la proyección. Revisen qué zonas permiten sacar fotos.",
+      "admission": {
+        "label": "Entrada al Museo Ghibli",
+        "amount": 1000,
+        "note": "Referencia para adultos de 19 años o más."
+      },
+      "infoSource": "https://www.ghibli-museum.jp/en/tickets/",
+      "photos": [
+        {
+          "file": "media/places/tokio-8-1-1.webp",
+          "caption": "Exterior del Museo Ghibli",
+          "credit": "Jakub Hałun",
+          "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum,_Mitaka,_Tokyo,_20240823_1131_5545.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-8-1-2.webp",
+          "caption": "Entrada o fachada del Museo Ghibli",
+          "credit": "© Thibaut120094",
+          "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_sign,_Mitaka_2014-04-23.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-8-2",
@@ -1196,7 +1740,32 @@
         1,
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Inokashira es un parque con estanque cercano a Kichijōji, un barrio con comercios y callejones de comida.",
+      "tip": "Si hace frío, recorran un tramo del estanque y sigan a Kichijōji para almorzar o tomar algo caliente.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-8-2-1.webp",
+          "caption": "Estanque del Parque Inokashira",
+          "credit": "Htanaungg",
+          "source": "https://commons.wikimedia.org/wiki/File:Inokashira_Pond.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-8-2-2.webp",
+          "caption": "Calle comercial de Kichijōji",
+          "credit": "ITA-ATU",
+          "source": "https://commons.wikimedia.org/wiki/File:Gate_of_the_Kichijoji_Sunroad_at_Night.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-9-1",
@@ -1214,7 +1783,33 @@
         0,
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Parque de Tokio con museos de arte, historia y ciencias. El Tokyo National Museum ocupa varios pabellones.",
+      "tip": "Elijan un museo principal y dejen los demás como alternativa. Para ver arte japonés en poco tiempo, prioricen el Honkan.",
+      "admission": {
+        "label": "Tokyo National Museum · colección regular",
+        "amount": 1000,
+        "note": "El parque es de acceso libre. Las exposiciones especiales y los otros museos pueden tener tarifas propias."
+      },
+      "infoSource": "https://www.tnm.jp/modules/r_free_page/index.php?id=113",
+      "photos": [
+        {
+          "file": "media/places/tokio-9-1-1.webp",
+          "caption": "Parque de Ueno y su entorno",
+          "credit": "EllieBellie25",
+          "source": "https://commons.wikimedia.org/wiki/File:Hanami_Matsuri_picknick_in_Ueno_park,_Tokyo_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/tokio-9-1-2.webp",
+          "caption": "Honkan del Tokyo National Museum",
+          "credit": "Wiiii",
+          "source": "https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum,_Honkan_2010.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-9-2",
@@ -1231,7 +1826,32 @@
       "blocks": [
         1
       ],
-      "optional": false
+      "optional": false,
+      "description": "Pasaje comercial entre Ueno y Okachimachi con tiendas y puestos bajo las vías y a su alrededor.",
+      "tip": "Es una buena pausa para comer entre Ueno y Akihabara. Definan un punto de salida porque el pasaje se llena.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-9-2-1.webp",
+          "caption": "Zona comercial de Ameyoko",
+          "credit": "Syced",
+          "source": "https://commons.wikimedia.org/wiki/File:Ameyoko_June_2022.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/tokio-9-2-2.webp",
+          "caption": "Tiendas de Ameyoko",
+          "credit": "Wpcpey",
+          "source": "https://commons.wikimedia.org/wiki/File:Ueno_Ameya-Yokocho_shops_under_track_2015.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-9-3",
@@ -1248,7 +1868,32 @@
       "blocks": [
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "Barrio de electrónica, manga, anime y videojuegos, con muchas tiendas repartidas en varios pisos.",
+      "tip": "Escojan dos o tres tiendas concretas. Revisen en qué piso está lo que buscan antes de recorrer el edificio completo.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-9-3-1.webp",
+          "caption": "Chūō-dōri en Akihabara",
+          "credit": "William J Sisti from Morristown, NJ, USA",
+          "source": "https://commons.wikimedia.org/wiki/File:Ch%C5%AB%C5%8D-d%C5%8Dri_Avenue,_Tokyo_(13002395044).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "file": "media/places/tokio-9-3-2.webp",
+          "caption": "Calles de Akihabara",
+          "credit": "Simo Räsänen",
+          "source": "https://commons.wikimedia.org/wiki/File:Urban_architectural_portrait_from_Chuo-dori_of_Akihabara,_Chiyoda,_Tokyo,_Japan,_2024_May.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "tokio-10-2",
@@ -1267,7 +1912,34 @@
         1,
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "Complejo de Ikebukuro que reúne el Pokémon Center Mega Tokyo y el Sunshine Aquarium.",
+      "tip": "Si a alguien no le interesa uno de los dos, acuerden encontrarse dentro del complejo después. Ambos se pueden combinar sin salir lejos.",
+      "admission": {
+        "label": "Sunshine Aquarium",
+        "amount": 2600,
+        "max": 3200,
+        "note": "Precio sujeto a la fecha. El acceso a la tienda Pokémon Center es libre."
+      },
+      "infoSource": "https://sunshinecity.jp/en/aquarium/ticket/",
+      "photos": [
+        {
+          "file": "media/places/tokio-10-2-1.webp",
+          "caption": "Sunshine Aquarium, Ikebukuro",
+          "credit": "Tohomar",
+          "source": "https://commons.wikimedia.org/wiki/File:Ikebukuro-aquarium.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "media/places/tokio-10-2-2.webp",
+          "caption": "Pokémon Center MEGA TOKYO",
+          "credit": "Maplestrip",
+          "source": "https://commons.wikimedia.org/wiki/File:Mega_Tokyo_Pok%C3%A9mon_Center_1.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-11-2",
@@ -1285,7 +1957,32 @@
         0,
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "Estación de referencia para la excursión al lago Kawaguchi, con conexiones de tren y buses en la zona.",
+      "tip": "Tómenla como punto de reunión y revisen con antelación la hora de regreso, especialmente en invierno.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los pasajes y los andenes se gestionan aparte."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-11-2-1.webp",
+          "caption": "Estación Kawaguchiko y sus alrededores",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Kawaguchiko_station_@_Fujikawaguchiko_(14111477665).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-11-2-2.webp",
+          "caption": "Calle cercana a Kawaguchiko Station",
+          "credit": "そらみみ",
+          "source": "https://commons.wikimedia.org/wiki/File:Street_view_of_Fujikawaguchiko,_Yamanashi_near_Kawaguchiko_Station_2.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "tokio-11-3",
@@ -1303,7 +2000,32 @@
         1,
         2
       ],
-      "optional": false
+      "optional": false,
+      "description": "La orilla del lago ofrece vistas del monte Fuji cuando el cielo está despejado.",
+      "tip": "Si el Fuji está visible, aprovechen la primera ventana de buen tiempo. Abríguense junto al agua y adapten el paseo a la visibilidad.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/tokio-11-3-1.webp",
+          "caption": "Monte Fuji junto al lago Kawaguchi",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_@_Lake_Kawaguchiko_(10862992324).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/tokio-11-3-2.webp",
+          "caption": "Orilla y paisaje del lago Kawaguchi",
+          "credit": "DimiTalen",
+          "source": "https://commons.wikimedia.org/wiki/File:Kawaguchiko_rowing_center_jetties_on_Lake_Kawaguchi,_with_Mount_Setto_in_the_background,_Fujikawaguchiko,_2016.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "tokio-12-2",
@@ -1323,7 +2045,34 @@
         2,
         3
       ],
-      "optional": false
+      "optional": false,
+      "description": "Recorrido interior en Toshimaen con decorados y utilería de las películas de Harry Potter.",
+      "tip": "Es una visita larga. Dejen la Tokyo Tower como opcional hasta saber a qué hora salen y consideren pausas para el grupo.",
+      "admission": {
+        "label": "Entrada estándar al Studio Tour",
+        "amount": 6600,
+        "max": 7300,
+        "note": "Rango de adulto para fechas desde julio de 2026. Comprueben el horario y el valor de su visita."
+      },
+      "infoSource": "https://www.wbstudiotour.jp/en/ticket-information/price/",
+      "photos": [
+        {
+          "file": "media/places/tokio-12-2-1.webp",
+          "caption": "Warner Bros. Studio Tour Tokyo",
+          "credit": "Asanagi",
+          "source": "https://commons.wikimedia.org/wiki/File:Warner_Bros_Studio_Tour_Tokyo_2024-11-03.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/tokio-12-2-2.webp",
+          "caption": "Acceso y entorno del Studio Tour",
+          "credit": "Asanagi",
+          "source": "https://commons.wikimedia.org/wiki/File:Warner_Bros._Studio_Tour_Tokyo_entrance_(2)_2023-08-17.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "tokio-12-3",
@@ -1340,7 +2089,33 @@
       "blocks": [
         2
       ],
-      "optional": true
+      "optional": true,
+      "description": "La torre de Minato puede verse desde las calles aledañas o visitarse desde sus miradores.",
+      "tip": "Para la alternativa de tarde del itinerario, basta verla desde el exterior. El precio indicado corresponde a subir al mirador principal.",
+      "admission": {
+        "label": "Tokyo Tower · Main Deck",
+        "amount": 1500,
+        "note": "Ver la torre desde afuera es gratis. El mirador superior tiene otra tarifa."
+      },
+      "infoSource": "https://ticket.tokyotower.co.jp/en/",
+      "photos": [
+        {
+          "file": "media/places/tokio-12-3-1.webp",
+          "caption": "Tokyo Tower desde Minato",
+          "credit": "David Kernan",
+          "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/tokio-12-3-2.webp",
+          "caption": "Otra perspectiva exterior de Tokyo Tower",
+          "credit": "Simo Räsänen",
+          "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_through_trees_in_Azabu,_Minato,_Tokyo,_Japan,_2024_May.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-fushimi",
@@ -1350,11 +2125,35 @@
       "title": "Fushimi Inari",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Santuario conocido por sus senderos de torii.",
+      "description": "Santuario al pie del monte Inari, conocido por los senderos entre puertas torii bermellón.",
       "note": "Martes 2 al atardecer, después de dejar las maletas.",
       "anchor": "fushimi",
       "optional": false,
-      "when": "2 feb"
+      "when": "2 feb",
+      "tip": "Para la visita de tarde basta con recorrer el primer tramo de torii. Si siguen subiendo, consideren la luz que quedará para bajar.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-fushimi-1.webp",
+          "caption": "Sendero de torii de Fushimi Inari",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-fushimi-2.webp",
+          "caption": "Puertas torii de Fushimi Inari",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Double_torii_path_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-tower",
@@ -1364,11 +2163,35 @@
       "title": "Kyoto Tower",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Torre panorámica junto a la estación.",
+      "description": "Torre panorámica frente a la estación de Kioto, con un mirador circular sobre los barrios cercanos.",
       "note": "Martes 2 por la noche.",
       "anchor": "tower",
       "optional": false,
-      "when": "2 feb"
+      "when": "2 feb",
+      "tip": "Es una parada corta después de Fushimi. Vale más subir si el cielo está despejado y el grupo tiene ganas de ver la ciudad de noche.",
+      "admission": {
+        "label": "Mirador de Kyoto Tower",
+        "amount": 1000
+      },
+      "infoSource": "https://www.kyoto-tower.jp/en/fee/",
+      "photos": [
+        {
+          "file": "media/places/kioto-tower-1.webp",
+          "caption": "Kyoto Tower y su mirador",
+          "credit": "Jakub Hałun",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyoto_Tower_seen_from_Kyoto_Station,_20240821_1036_5227.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/kioto-tower-2.webp",
+          "caption": "Kyoto Tower y su entorno",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Observation_deck_at_Kyoto_Tower_with_staff_cleaning_the_windows,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-station",
@@ -1378,11 +2201,35 @@
       "title": "Estación de Kioto",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Punto de llegada y salida de la ciudad.",
+      "description": "Estación principal de la ciudad y edificio con varios niveles, grandes escalinatas, servicios y restaurantes.",
       "note": "Martes 2: Nozomi desde Tokio, 10:00–12:00 según el mapa. Sábado 6: JR Special Rapid a Osaka (~30 min según el mapa).",
       "anchor": "station",
       "optional": false,
-      "when": "2 y 6 feb"
+      "when": "2 y 6 feb",
+      "tip": "Si tienen un rato, suban hacia la escalinata central. Acuerden de qué lado de la estación se van a encontrar antes de dispersarse.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los pasajes de tren y el acceso a los andenes se gestionan aparte."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-station-1.webp",
+          "caption": "Edificio de la estación de Kioto",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyoto_Station_November_2016_-02.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-station-2.webp",
+          "caption": "Otro ángulo de la estación de Kioto",
+          "credit": "掬茶",
+          "source": "https://commons.wikimedia.org/wiki/File:Skyway_of_Kyoto_Station_Building_at_night_20260921a.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-nintendo",
@@ -1392,11 +2239,36 @@
       "title": "Nintendo Museum (Ogura)",
       "category": "Museos",
       "icon": "🎮",
-      "description": "Museo dedicado a la historia de Nintendo.",
+      "description": "Museo en Uji dedicado a la historia de Nintendo, con consolas, juegos y actividades interactivas.",
       "note": "Miércoles 3 a las 10:00, sujeto al sorteo. El mapa indica resultado el 1 de diciembre y pago hasta el 7 de diciembre a las 23:59 JST; si toca el 4 o 5, reordenar.",
       "anchor": "nintendo",
       "optional": false,
-      "when": "3 feb"
+      "when": "3 feb",
+      "tip": "Dediquen primero tiempo a la exposición y dejen un margen para las actividades que más interesen a los seis.",
+      "admission": {
+        "label": "Entrada al Nintendo Museum",
+        "amount": 3300,
+        "note": "La referencia corresponde a adultos de 18 años o más."
+      },
+      "infoSource": "https://museum.nintendo.com/en/guide/index.html",
+      "photos": [
+        {
+          "file": "media/places/kioto-nintendo-1.webp",
+          "caption": "Acceso al Nintendo Museum",
+          "credit": "Nagomijirap",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Museum_Entrance.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-nintendo-2.webp",
+          "caption": "Señal o acceso del Nintendo Museum en Uji",
+          "credit": "Nori Norisa",
+          "source": "https://commons.wikimedia.org/wiki/File:Nintendo_%E3%83%8B%E3%83%B3%E3%83%86%E3%83%B3%E3%83%89%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0%E7%9D%80%E3%81%84%E3%81%9F%EF%BC%81_(55578677986).jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-kiyomizu",
@@ -1406,11 +2278,35 @@
       "title": "Kiyomizu-dera",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo de Higashiyama.",
+      "description": "Templo de Higashiyama conocido por la terraza de madera que asoma sobre la ladera.",
       "note": "Miércoles 3 por la tarde; combinar con la pagoda Yasaka y Gion.",
       "anchor": "kiyomizu",
       "optional": false,
-      "when": "3 feb"
+      "when": "3 feb",
+      "tip": "Dejen tiempo para la subida desde las calles comerciales. La visita combina bien con caminar después hacia la pagoda Yasaka.",
+      "admission": {
+        "label": "Entrada al templo",
+        "note": "Confirmen el valor del recinto y si hay una apertura especial ese día."
+      },
+      "infoSource": "https://www.kiyomizudera.or.jp/en/visit/",
+      "photos": [
+        {
+          "file": "media/places/kioto-kiyomizu-1.webp",
+          "caption": "Templo Kiyomizu-dera",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-07.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-kiyomizu-2.webp",
+          "caption": "Otro ángulo de Kiyomizu-dera",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-yasaka",
@@ -1420,7 +2316,7 @@
       "title": "Pagoda Yasaka",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Pagoda de Higashiyama, incluida en el recuadro del miércoles.",
+      "description": "La pagoda de cinco pisos del templo Hōkan-ji se ve desde las calles estrechas de Higashiyama.",
       "note": "Miércoles 3 por la tarde, junto con Kiyomizu-dera y Gion.",
       "anchor": "yasaka",
       "optional": false,
@@ -1433,9 +2329,22 @@
           "source": "https://commons.wikimedia.org/wiki/File:Yasaka_Pagode.jpg",
           "license": "CC BY 4.0",
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "file": "media/places/kioto-yasaka-2.webp",
+          "caption": "La pagoda de Yasaka desde Higashiyama",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "tip": "Combinen la pagoda con la caminata desde Kiyomizu-dera hacia Gion y sigan las indicaciones de las calles residenciales."
+      "tip": "La vista exterior basta para una parada corta. Caminen por las calles públicas y respeten los accesos residenciales.",
+      "admission": {
+        "label": "Vista exterior",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      }
     },
     {
       "id": "kioto-gion",
@@ -1445,11 +2354,35 @@
       "title": "Gion",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Barrio histórico de Kioto.",
+      "description": "Barrio histórico con casas tradicionales y calles que llevan a Hanamikoji, Shirakawa y Yasaka.",
       "note": "Miércoles 3 por la tarde, después del Nintendo Museum.",
       "anchor": "gion",
       "optional": false,
-      "when": "3 feb"
+      "when": "3 feb",
+      "tip": "Sigan solo por calles habilitadas. Si ven a una maiko o geiko, respeten su espacio y el paso de los residentes.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-gion-1.webp",
+          "caption": "Hanamikoji, Gion",
+          "credit": "xiquinhosilva",
+          "source": "https://commons.wikimedia.org/wiki/File:Hanamikoji-dori.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/kioto-gion-2.webp",
+          "caption": "Paseo por el barrio de Gion",
+          "credit": "掬茶",
+          "source": "https://commons.wikimedia.org/wiki/File:Night_in_Gion,_Kyoto_(Hanamikoji_St.)_20260922a.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-pontocho",
@@ -1459,11 +2392,35 @@
       "title": "Pontochō",
       "category": "Comida y mercados",
       "icon": "🍜",
-      "description": "Callejón de restaurantes junto al sector del río.",
+      "description": "Callejón de restaurantes paralelo al río Kamo, entre Shijō y Sanjō.",
       "note": "Miércoles 3: cena en Pontochō, después de Higashiyama y Gion.",
       "anchor": "pontocho",
       "optional": false,
-      "when": "3 feb"
+      "when": "3 feb",
+      "tip": "Para cenar seis juntos, revisen las mesas disponibles antes de que todos lleguen al callejón. Cerca del río hay alternativas menos angostas.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-pontocho-1.webp",
+          "caption": "Callejón Pontochō",
+          "credit": "Wolfiewolf from Pontocho street in Nakagyo, Kyoto",
+          "source": "https://commons.wikimedia.org/wiki/File:Pontocho_by_Wolfiewolf_in_Nabeyacho,_Kyoto.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/kioto-pontocho-2.webp",
+          "caption": "Pontochō y su arquitectura",
+          "credit": "Sergiy Galyonkin from Raleigh, USA",
+          "source": "https://commons.wikimedia.org/wiki/File:Pontocho_Alley,_Kyoto_-_Flickr_-_Sergiy_Galyonkin.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     {
       "id": "kioto-toji",
@@ -1473,11 +2430,35 @@
       "title": "Tō-ji",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo y pagoda de Kioto.",
+      "description": "Templo budista al sur de la estación, reconocido por su pagoda de cinco pisos y sus pabellones.",
       "note": "Jueves 4 a las 8:30, antes de Arashiyama.",
       "anchor": "toji",
       "optional": false,
-      "when": "4 feb"
+      "when": "4 feb",
+      "tip": "Con tiempo acotado, vean la pagoda desde el exterior y revisen qué pabellones están incluidos en la entrada del día.",
+      "admission": {
+        "label": "Entradas a pabellones de Tō-ji",
+        "note": "El precio depende de las salas visitadas y de los períodos de apertura especial."
+      },
+      "infoSource": "https://toji.or.jp/admission/",
+      "photos": [
+        {
+          "file": "media/places/kioto-toji-1.webp",
+          "caption": "Pagoda de cinco pisos de Tō-ji",
+          "credit": "Jakub Hałun",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Five-storied_Pagoda_from_the_Lotus_Pond,_T%C5%8D-ji_Temple,_Kyoto,_20240821_1015_5226.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/kioto-toji-2.webp",
+          "caption": "El templo Tō-ji desde Kioto",
+          "credit": "Arta_Shoots",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Five-storied_Pagoda_from_Lotus_Pond,_Toji,_Kyoto_-_May_21,_2014.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kioto-arashiyama",
@@ -1487,11 +2468,35 @@
       "title": "Arashiyama",
       "category": "Parques y naturaleza",
       "icon": "🌿",
-      "description": "Bosque de bambú y paseo junto al río.",
+      "description": "Zona de montaña y río en el oeste de Kioto, con el bosque de bambú y el puente Togetsukyō.",
       "note": "Jueves 4, alrededor de las 10:30, después de Tō-ji.",
       "anchor": "arashiyama",
       "optional": false,
-      "when": "4 feb"
+      "when": "4 feb",
+      "tip": "Pasen primero por el bambú y terminen junto al río. Si el grupo se cansa, dejen los templos adicionales como alternativa.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-arashiyama-1.webp",
+          "caption": "Bosque de bambú de Arashiyama",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-arashiyama-2.webp",
+          "caption": "Puente Togetsukyō y el río en Arashiyama",
+          "credit": "User: (WT-shared) ChubbyWimbus at wts wikivoyage",
+          "source": "https://commons.wikimedia.org/wiki/File:Togetsukyo_Bridge_in_Arashiyama,_Kyoto.jpg",
+          "license": "Public domain",
+          "licenseUrl": ""
+        }
+      ]
     },
     {
       "id": "kioto-kinkaku",
@@ -1501,11 +2506,35 @@
       "title": "Kinkaku-ji",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo del Pabellón Dorado.",
+      "description": "Templo zen cuyo Pabellón Dorado se refleja en el estanque. La visita normalmente sigue un circuito señalizado.",
       "note": "Jueves 4 por la tarde, alrededor de las 15:00.",
       "anchor": "kinkaku",
       "optional": false,
-      "when": "4 feb"
+      "when": "4 feb",
+      "tip": "Hagan la foto desde la primera vista del lago y sigan el recorrido. Combina bien con la tarde tras Arashiyama.",
+      "admission": {
+        "label": "Entrada general",
+        "amount": 500
+      },
+      "infoSource": "https://www.shokoku-ji.jp/en/kinkakuji/access/",
+      "photos": [
+        {
+          "file": "media/places/kioto-kinkaku-1.webp",
+          "caption": "Pabellón Dorado y su reflejo",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-kinkaku-2.webp",
+          "caption": "Templo Kinkaku-ji",
+          "credit": "Nacaru",
+          "source": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_2024.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-sanjusangen",
@@ -1515,11 +2544,35 @@
       "title": "Sanjūsangen-dō",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo conocido por su gran salón de estatuas.",
+      "description": "Templo de Kioto conocido por su largo salón con numerosas figuras de Kannon.",
       "note": "Viernes 5 a las 9:00.",
       "anchor": "sanjusangen",
       "optional": false,
-      "when": "5 feb"
+      "when": "5 feb",
+      "tip": "Recórranlo con calma. Respeten las indicaciones sobre fotografía dentro del salón.",
+      "admission": {
+        "label": "Entrada general",
+        "amount": 600
+      },
+      "infoSource": "https://www.sanjusangendo.jp/visit/",
+      "photos": [
+        {
+          "file": "media/places/kioto-sanjusangen-1.webp",
+          "caption": "Exterior de Sanjūsangen-dō",
+          "credit": "663highland",
+          "source": "https://commons.wikimedia.org/wiki/File:Sanjusangendo_temple01s1408.jpg",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+        },
+        {
+          "file": "media/places/kioto-sanjusangen-2.webp",
+          "caption": "Exterior y entorno de Sanjūsangen-dō",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Sanjusangendo_Temple_@_Kyoto_(13310869964).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kioto-nishiki",
@@ -1529,11 +2582,35 @@
       "title": "Mercado Nishiki",
       "category": "Comida y mercados",
       "icon": "🍜",
-      "description": "Mercado para recorrer puestos y almorzar.",
+      "description": "Mercado cubierto del centro de Kioto donde se venden alimentos, ingredientes y especialidades locales.",
       "note": "Viernes 5, después de Sanjūsangen-dō.",
       "anchor": "nishiki",
       "optional": false,
-      "when": "5 feb"
+      "when": "5 feb",
+      "tip": "Si van a picar, consuman donde cada puesto lo permita. Para almorzar sentados en grupo, consideren calles vecinas.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-nishiki-1.webp",
+          "caption": "Pasillo del Mercado Nishiki",
+          "credit": "Joli Rumi",
+          "source": "https://commons.wikimedia.org/wiki/File:A_view_of_Nishiki_Market,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-nishiki-2.webp",
+          "caption": "Puestos y comida del Mercado Nishiki",
+          "credit": "Joli Rumi",
+          "source": "https://commons.wikimedia.org/wiki/File:A_store_at_Nishiki_market,_Kyoto,_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-imperial",
@@ -1543,11 +2620,36 @@
       "title": "Palacio Imperial",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Recinto imperial en el centro de Kioto.",
+      "description": "Antiguo palacio imperial dentro del parque Kyoto Gyoen, con recintos, puertas y jardines palaciegos.",
       "note": "Viernes 5 por la tarde, como alternativa al Castillo Nijō.",
       "anchor": "imperial",
       "optional": true,
-      "when": "5 feb"
+      "when": "5 feb",
+      "tip": "Ténganlo como alternativa al Castillo Nijō. Revisen el acceso de visitantes y la hora de cierre del día.",
+      "admission": {
+        "label": "Palacio Imperial de Kioto",
+        "amount": 0,
+        "note": "Sujeto a los horarios y condiciones de acceso del palacio."
+      },
+      "infoSource": "https://kyoto-gosho.kunaicho.go.jp/en/visit",
+      "photos": [
+        {
+          "file": "media/places/kioto-imperial-1.webp",
+          "caption": "Jardín y recintos del Palacio Imperial de Kioto",
+          "credit": "Nacaru",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyoto_Imperial_palace_garden.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-imperial-2.webp",
+          "caption": "Salón ceremonial Shishinden del Palacio Imperial",
+          "credit": "Saigen Jiro",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyoto-gosho_Shishinden_zenkei-5.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "kioto-nijo",
@@ -1557,11 +2659,36 @@
       "title": "Castillo Nijō",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Castillo histórico; una de las alternativas de la tarde.",
+      "description": "Castillo relacionado con los shogunes Tokugawa, con el palacio Ninomaru, jardines y fortificaciones.",
       "note": "Viernes 5: Palacio Imperial o Castillo Nijō.",
       "anchor": "nijo",
       "optional": true,
-      "when": "5 feb"
+      "when": "5 feb",
+      "tip": "Si quieren entrar al palacio, revisen que esté incluido en la entrada que comparen. Es la alternativa al Palacio Imperial ese día.",
+      "admission": {
+        "label": "Castillo y palacio Ninomaru",
+        "amount": 1300,
+        "note": "Honmaru y otras modalidades tienen tarifa propia."
+      },
+      "infoSource": "https://nijo-jocastle.city.kyoto.lg.jp/admission/ticket/?lang=en",
+      "photos": [
+        {
+          "file": "media/places/kioto-nijo-1.webp",
+          "caption": "Palacio Ninomaru del castillo Nijō",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Ninomaru_Palace,_November_2016.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kioto-nijo-2.webp",
+          "caption": "Detalles y pabellones del castillo Nijō",
+          "credit": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Kyoto_Nijo-jo_Ninomaru-goten-Palast_R%C3%BCckseite_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-ginkaku",
@@ -1571,11 +2698,36 @@
       "title": "Ginkaku-ji",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo del Pabellón de Plata.",
+      "description": "Templo zen llamado Pabellón de Plata, con jardines de arena y un sendero elevado.",
       "note": "Sábado 6 temprano, junto al Camino del Filósofo, antes de viajar a Osaka.",
       "anchor": "ginkaku",
       "optional": false,
-      "when": "6 feb"
+      "when": "6 feb",
+      "tip": "Empiecen temprano y, al salir, sigan hacia el Camino del Filósofo para hacer ambos en el mismo paseo.",
+      "admission": {
+        "label": "Entrada general",
+        "amount": 1000,
+        "note": "Referencia de la página oficial en inglés. El templo indica que puede cambiar para exposiciones especiales."
+      },
+      "infoSource": "https://www.shokoku-ji.jp/en/ginkakuji/access/",
+      "photos": [
+        {
+          "file": "media/places/kioto-ginkaku-1.webp",
+          "caption": "Pabellón de Plata y su jardín",
+          "credit": "DimiTalen",
+          "source": "https://commons.wikimedia.org/wiki/File:View_of_Ginshadan,_Kogetsudai_and_the_Silver_Pavilion,_Ginkaku-ji,_Kyoto,_2016.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/kioto-ginkaku-2.webp",
+          "caption": "Jardines y pabellones de Ginkaku-ji",
+          "credit": "Basile Morin",
+          "source": "https://commons.wikimedia.org/wiki/File:Dry-sand_Zen_garden_made_of_beige_stripes_a_sunny_day_at_Higashiyama_Jisho-ji_Buddhist_temple_Ginkaku-ji_Kyoto_Japan.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kioto-filosofo",
@@ -1585,11 +2737,35 @@
       "title": "Camino del Filósofo",
       "category": "Parques y naturaleza",
       "icon": "🌿",
-      "description": "Paseo peatonal indicado en el recuadro del sábado.",
+      "description": "Sendero a pie junto a un canal en Higashiyama, cerca del templo Ginkaku-ji.",
       "note": "Sábado 6 temprano, junto a Ginkaku-ji.",
       "anchor": "filosofo",
       "optional": false,
-      "when": "6 feb"
+      "when": "6 feb",
+      "tip": "Recorran solo el tramo que les acomode antes del viaje del día. La gracia en invierno es el paseo tranquilo junto al agua.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kioto-filosofo-1.webp",
+          "caption": "Sendero del Camino del Filósofo",
+          "credit": "Gzzz",
+          "source": "https://commons.wikimedia.org/wiki/File:Tetsugaku-no-michi_-_Philosopher%27s_Walk_-_Kyoto.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "file": "media/places/kioto-filosofo-2.webp",
+          "caption": "Canal del Camino del Filósofo",
+          "credit": "Reggaeman",
+          "source": "https://commons.wikimedia.org/wiki/File:Tetsugaku_no_Michi_02.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ]
     },
     {
       "id": "kansai-nara",
@@ -1599,7 +2775,7 @@
       "title": "Parque de Nara",
       "category": "Parques y naturaleza",
       "icon": "🌿",
-      "description": "Parque conocido por sus ciervos.",
+      "description": "Parque de Nara con senderos y ciervos que se mueven libremente por la zona.",
       "note": "Día 1: Nara y Minami. También aparece en el pequeño mapa inferior izquierdo.",
       "anchor": "nara",
       "optional": false,
@@ -1612,10 +2788,23 @@
           "source": "https://commons.wikimedia.org/wiki/File:20190121_Nara_deer-8.jpg",
           "license": "CC0 1.0",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "media/places/kansai-nara-2.webp",
+          "caption": "Ciervos y paisaje del Parque de Nara",
+          "credit": "Balon Greyjoy",
+          "source": "https://commons.wikimedia.org/wiki/File:20190121_Nara_deer-3.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
         }
       ],
-      "tip": "Si quieren alimentar a los ciervos, usen únicamente las galletas shika senbei disponibles en el parque y guarden el resto de su comida.",
-      "infoSource": "https://www.visitnara.jp/venues/S01487/"
+      "tip": "Si quieren alimentarlos, usen solo shika senbei. Guarden el resto de la comida y dejen espacio a los animales.",
+      "infoSource": "https://www.visitnara.jp/venues/S01487/",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      }
     },
     {
       "id": "kansai-todai",
@@ -1625,11 +2814,36 @@
       "title": "Tōdai-ji",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo de Nara, incluido en la visita al parque.",
+      "description": "Templo de Nara donde el Gran Salón del Buda alberga una gran estatua de bronce.",
       "note": "Día 1, antes de Minami.",
       "anchor": "todai",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "tip": "Desde el parque, prioricen el Gran Salón. Dejen el museo u otros recintos para después si tienen tiempo.",
+      "admission": {
+        "label": "Gran Salón del Buda",
+        "amount": 800,
+        "note": "El museo y el pase combinado tienen otros precios."
+      },
+      "infoSource": "https://www.todaiji.or.jp/en/information/haikan/",
+      "photos": [
+        {
+          "file": "media/places/kansai-todai-1.webp",
+          "caption": "Gran Salón del Buda de Tōdai-ji",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Great_Buddha_Hall_of_T%C5%8Ddai-ji,_Nara,_November_2016.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-todai-2.webp",
+          "caption": "Entrada o recintos de Tōdai-ji",
+          "credit": "Antti T. Nissinen",
+          "source": "https://commons.wikimedia.org/wiki/File:Nandaimon,_Todaiji_2013-01-01.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kansai-kuromon",
@@ -1639,11 +2853,35 @@
       "title": "Mercado Kuromon",
       "category": "Comida y mercados",
       "icon": "🍜",
-      "description": "Mercado de comida y productos locales.",
+      "description": "Mercado cubierto de Minami con pescados, mariscos, frutas y preparaciones listas para comer.",
       "note": "Día 1, sector Minami.",
       "anchor": "kuromon",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "tip": "Comparen precios antes de elegir y compartan algunas porciones si quieren seguir probando comida en Dōtonbori.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-kuromon-1.webp",
+          "caption": "Entrada y calle del Mercado Kuromon",
+          "credit": "Mr.ちゅらさん",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Kuromon_Ichiba_Market_2017-12_(2).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-kuromon-2.webp",
+          "caption": "Comida y puestos de Kuromon",
+          "credit": "Choi2451",
+          "source": "https://commons.wikimedia.org/wiki/File:Seafood_in_Kuromon_Market,_Osaka_on_June_7th,_2017.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     {
       "id": "kansai-shinsaibashi",
@@ -1653,11 +2891,35 @@
       "title": "Shinsaibashi",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Zona comercial de Minami.",
+      "description": "Galería comercial peatonal cubierta entre Shinsaibashi y Dōtonbori, rodeada de calles de compras.",
       "note": "Día 1, junto a Kuromon y Dōtonbori.",
       "anchor": "shinsaibashi",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "tip": "Es buen plan con lluvia. Acuerden un punto de reunión claro para que cada uno mire sus tiendas.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-shinsaibashi-1.webp",
+          "caption": "Galería de Shinsaibashi-suji",
+          "credit": "Mc681",
+          "source": "https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_201408.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-shinsaibashi-2.webp",
+          "caption": "Otro tramo de Shinsaibashi",
+          "credit": "Francisco Restivo from Porto, Portugal",
+          "source": "https://commons.wikimedia.org/wiki/File:Shinsaibashi-suji_(4793145349).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kansai-orange",
@@ -1667,11 +2929,35 @@
       "title": "Orange Street",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Calle de tiendas, diseño y cafés.",
+      "description": "Calle de Horie con tiendas de ropa, muebles, diseño y cafés.",
       "note": "Día 1, marcada en la ruta de Minami.",
       "anchor": "orange",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "tip": "Úsenla como tramo más tranquilo entre zonas de compras. El paseo se puede acortar si el grupo quiere ir directo a cenar. Las fotos muestran el entorno de Minamihorie.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-orange-1.webp",
+          "caption": "Entorno de Orange Street: Minamihorie",
+          "credit": "DVMG",
+          "source": "https://commons.wikimedia.org/wiki/File:Minamihorie_1-chome_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "file": "media/places/kansai-orange-2.webp",
+          "caption": "Calles y plazas de Minamihorie, Horie",
+          "credit": "DVMG",
+          "source": "https://commons.wikimedia.org/wiki/File:Minamihorie_park_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     {
       "id": "kansai-dotonbori",
@@ -1681,11 +2967,35 @@
       "title": "Dōtonbori",
       "category": "Comida y mercados",
       "icon": "🍜",
-      "description": "Zona de ocio, restaurantes y el canal.",
+      "description": "Zona de restaurantes y carteles luminosos alrededor del canal de Dōtonbori.",
       "note": "Día 1, sector Minami.",
       "anchor": "dotonbori",
       "optional": false,
-      "when": "Día 1"
+      "when": "Día 1",
+      "tip": "Vayan a la altura del puente Ebisu para la vista clásica y pasen a una calle lateral si buscan una mesa para seis.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-dotonbori-1.webp",
+          "caption": "Canal de Dōtonbori",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Dotonbori,_Osaka,_at_night,_November_2016.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-dotonbori-2.webp",
+          "caption": "Paseo por la orilla del canal",
+          "credit": "blieusong",
+          "source": "https://commons.wikimedia.org/wiki/File:D%C5%8Dtonbori_canal_at_sunset,_in_Osaka;_October_2018.jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     {
       "id": "kansai-castle",
@@ -1695,7 +3005,7 @@
       "title": "Castillo de Osaka",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Castillo y parque de Osaka.",
+      "description": "Castillo de Osaka con fosos, murallas y un museo dentro de la torre principal.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "castle",
       "optional": false,
@@ -1708,10 +3018,23 @@
           "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg",
           "license": "CC BY 2.5",
           "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+        },
+        {
+          "file": "media/places/kansai-castle-2.webp",
+          "caption": "Foso del castillo de Osaka",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
         }
       ],
-      "tip": "Dejen tiempo para caminar junto a los fosos. La torre principal es un museo con exposiciones sobre la historia del castillo.",
-      "infoSource": "https://www.osakacastle.net/"
+      "tip": "El parque y los fosos ofrecen un paseo útil aunque solo algunos quieran entrar a la torre.",
+      "infoSource": "https://www.osakacastle.net/guide/?lang=ja",
+      "admission": {
+        "label": "Museo de la torre de Osaka",
+        "amount": 1200,
+        "note": "El parque se puede recorrer sin entrar al museo."
+      }
     },
     {
       "id": "kansai-nakazakicho",
@@ -1721,11 +3044,35 @@
       "title": "Nakazakichō",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Barrio de calles pequeñas y cafés.",
+      "description": "Barrio de calles pequeñas con cafés, tiendas independientes y casas de baja altura.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "nakazakicho",
       "optional": false,
-      "when": "Día 2"
+      "when": "Día 2",
+      "tip": "Reserven el paseo para una pausa entre el castillo y Umeda. Algunas tiendas tienen horarios propios.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-nakazakicho-1.webp",
+          "caption": "Calles de Nakazakichō",
+          "credit": "DVMG",
+          "source": "https://commons.wikimedia.org/wiki/File:Nakazakinishi_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "file": "media/places/kansai-nakazakicho-2.webp",
+          "caption": "Sector próximo a Nakazakichō Station",
+          "credit": "Niiryoku2910",
+          "source": "https://commons.wikimedia.org/wiki/File:Nakazakicho_staion_exit_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-umeda",
@@ -1735,11 +3082,36 @@
       "title": "Umeda Sky Building",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Edificio con vistas panorámicas.",
+      "description": "Dos torres unidas en altura con el observatorio Kuchu Teien y vistas hacia Umeda.",
       "note": "Día 2, según el resumen de Kita y Osaka Sur.",
       "anchor": "umeda",
       "optional": false,
-      "when": "Día 2"
+      "when": "Día 2",
+      "tip": "Suban si la visibilidad acompaña. Si van a escoger un solo mirador del día, compárenlo con Abeno Harukas.",
+      "admission": {
+        "label": "Mirador Kuchu Teien",
+        "amount": 2000,
+        "note": "Referencia del mirador. Los paquetes y eventos especiales pueden tener otra tarifa."
+      },
+      "infoSource": "https://www.skybldg.co.jp/observatory/information/",
+      "photos": [
+        {
+          "file": "media/places/kansai-umeda-1.webp",
+          "caption": "Exterior de Umeda Sky Building",
+          "credit": "Martin Falbisoner",
+          "source": "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-02.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-umeda-2.webp",
+          "caption": "Vista desde el observatorio de Umeda",
+          "credit": "Photograph by Don Ramey Logan",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Japan_from_Kuchu_Teien_(Floating_Garden)_atop_Umeda_Sky_building_by_Don_Ramey_Logan.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-tenmangu",
@@ -1749,11 +3121,35 @@
       "title": "Osaka Tenmangū",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Santuario de Osaka.",
+      "description": "Santuario de Osaka dedicado a Sugawara no Michizane y vinculado a la festividad Tenjin Matsuri.",
       "note": "Día 2, marcado en la ruta azul central.",
       "anchor": "tenmangu",
       "optional": false,
-      "when": "Día 2"
+      "when": "Día 2",
+      "tip": "Combínenlo con una pausa corta por Tenjinbashisuji si ya están en el sector norte.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-tenmangu-1.webp",
+          "caption": "Santuario Osaka Tenmangū",
+          "credit": "Sakai Yayoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Tenmangu_Shrine_2026.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/kansai-tenmangu-2.webp",
+          "caption": "Recinto del santuario Tenmangū",
+          "credit": "Sakai Yayoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Tenmangu_Shrine_ao_02.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "kansai-shinsekai",
@@ -1763,11 +3159,35 @@
       "title": "Shinsekai",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Barrio tradicional de ocio y comida.",
+      "description": "Distrito de Osaka sur con restaurantes de kushikatsu y vistas de la torre Tsūtenkaku.",
       "note": "El resumen lo incluye en el día 2; confirmar el orden de Osaka Sur.",
       "anchor": "shinsekai",
       "optional": false,
-      "when": "Día 2 / sur"
+      "when": "Día 2 / sur",
+      "tip": "Paseen por Janjan Yokocho y escojan un local con espacio si quieren comer los seis juntos.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-shinsekai-1.webp",
+          "caption": "Calles de Shinsekai",
+          "credit": "Sakai Yayoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Shinsekai_yoru.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "file": "media/places/kansai-shinsekai-2.webp",
+          "caption": "Shinsekai y la torre del barrio",
+          "credit": "Sakai Yayoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Shinsekai_yoru_02.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "kansai-abeno",
@@ -1777,11 +3197,36 @@
       "title": "Abeno Harukas",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Rascacielos con vistas panorámicas.",
+      "description": "Rascacielos de Tennoji con el mirador Harukas 300, comercio y accesos próximos a la estación.",
       "note": "El resumen lo incluye en el día 2; el mapa usa otros colores para Osaka Sur.",
       "anchor": "abeno",
       "optional": false,
-      "when": "Día 2 / sur"
+      "when": "Día 2 / sur",
+      "tip": "Si ya subieron a Umeda, pueden quedarse en el barrio y evaluar otro mirador según el clima.",
+      "admission": {
+        "label": "Harukas 300 · mirador",
+        "amount": 2200,
+        "note": "Referencia de la tarifa individual publicada en japonés por el operador."
+      },
+      "infoSource": "https://www.abenoharukas-300.jp/observatory/price.html",
+      "photos": [
+        {
+          "file": "media/places/kansai-abeno-1.webp",
+          "caption": "Exterior de Abeno Harukas",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Abeno_Harukas_building_@_Osaka_(13382688313).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/kansai-abeno-2.webp",
+          "caption": "Vista de Osaka desde Harukas 300",
+          "credit": "Mc681",
+          "source": "https://commons.wikimedia.org/wiki/File:Views_from_Abeno_Harukas_in_201512_018.JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-katsuo",
@@ -1791,11 +3236,36 @@
       "title": "Katsuo-ji",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Templo asociado a la visita a Minoh.",
+      "description": "Templo de Minoh conocido por los daruma rojos asociados al esfuerzo y la buena fortuna.",
       "note": "Día 3: templo, cascadas de Minoh y Kobe.",
       "anchor": "katsuo",
       "optional": false,
-      "when": "Día 3"
+      "when": "Día 3",
+      "tip": "Caminen a su ritmo por el recinto y consideren el tiempo de vuelta antes de combinar con las cascadas o Kobe.",
+      "admission": {
+        "label": "Entrada al templo",
+        "amount": 500,
+        "note": "Referencia para adultos y estudiantes desde enseñanza media superior."
+      },
+      "infoSource": "https://katsuo-ji-temple.or.jp/access/index.php",
+      "photos": [
+        {
+          "file": "media/places/kansai-katsuo-1.webp",
+          "caption": "Daruma del templo Katsuo-ji",
+          "credit": "Ouppygirl",
+          "source": "https://commons.wikimedia.org/wiki/File:Daruma_at_Katsu%C5%8D-ji_temple_overlooking_Minoh,_Osaka.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-katsuo-2.webp",
+          "caption": "Recinto del templo Katsuo-ji",
+          "credit": "Hyppolyte de Saint-Rambert",
+          "source": "https://commons.wikimedia.org/wiki/File:Katsu%C5%8D-ji_(Minoh_Osaka)_Temple_hdsr_S5_bs12.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-minoh",
@@ -1805,7 +3275,7 @@
       "title": "Cascadas de Minoh",
       "category": "Parques y naturaleza",
       "icon": "🌿",
-      "description": "Paseo de naturaleza y cascadas.",
+      "description": "Cascada al final de un paseo por el valle arbolado de Minoh.",
       "note": "Día 3, junto a Katsuo-ji; considerar las condiciones de invierno.",
       "anchor": "minoh",
       "optional": false,
@@ -1818,9 +3288,22 @@
           "source": "https://commons.wikimedia.org/wiki/File:Minoh_Falls_Minoh_Osaka_pref_Japan08s3.jpg",
           "license": "CC BY 2.5",
           "licenseUrl": "https://creativecommons.org/licenses/by/2.5/"
+        },
+        {
+          "file": "media/places/kansai-minoh-2.webp",
+          "caption": "Otra perspectiva de la cascada de Minoh",
+          "credit": "663highland",
+          "source": "https://commons.wikimedia.org/wiki/File:Minoh_Falls_Minoh_Osaka_pref_Japan01s5.jpg",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
         }
       ],
-      "tip": "Para el paseo de invierno usen calzado con agarre y revisen el estado del sendero antes de subir."
+      "tip": "Lleven calzado con agarre y comprueben el estado del sendero en invierno. Dense tiempo para volver por el mismo valle.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      }
     },
     {
       "id": "kansai-harborland",
@@ -1830,11 +3313,35 @@
       "title": "Kobe Harborland",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Zona portuaria de Kobe.",
+      "description": "Sector comercial junto al puerto de Kobe con terrazas, paseo costero y vistas hacia Meriken Park.",
       "note": "Día 3; la visita figura en el resumen de la derecha.",
       "anchor": "harborland",
       "optional": false,
-      "when": "Día 3"
+      "when": "Día 3",
+      "tip": "Caminando por umie y Mosaic pueden hacer un paseo corto al atardecer antes de cenar.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-harborland-1.webp",
+          "caption": "Paseo costero Kobe Harborland",
+          "credit": "Mr.ちゅらさん",
+          "source": "https://commons.wikimedia.org/wiki/File:Kobe_Harborland_Winter_2017-12_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-harborland-2.webp",
+          "caption": "Zona comercial Mosaic, Harborland",
+          "credit": "Suicasmo",
+          "source": "https://commons.wikimedia.org/wiki/File:Kobe_mosaic_20131116.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-chinatown",
@@ -1844,11 +3351,35 @@
       "title": "Chinatown de Kobe (Nankinmachi)",
       "category": "Comida y mercados",
       "icon": "🍜",
-      "description": "Barrio chino de Kobe.",
+      "description": "Nankinmachi es el barrio chino de Kobe, con puestos y restaurantes alrededor de una plaza pequeña.",
       "note": "Día 3; figura en el resumen de la derecha.",
       "anchor": "chinatown",
       "optional": false,
-      "when": "Día 3"
+      "when": "Día 3",
+      "tip": "Prueben algo para compartir. Para quedarse a cenar, busquen mesa antes de comprar en varios puestos.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-chinatown-1.webp",
+          "caption": "Barrio chino de Kobe",
+          "credit": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Kobe_Kobe_Chinatown_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-chinatown-2.webp",
+          "caption": "Paseo por Nankinmachi",
+          "credit": "Zairon",
+          "source": "https://commons.wikimedia.org/wiki/File:Kobe_Kobe_Chinatown_1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-kobe",
@@ -1858,7 +3389,7 @@
       "title": "Kobe",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Visita a Kobe después del sector Minoh.",
+      "description": "Kobe tiene un centro transitable entre Nankinmachi y la bahía, con vistas a la torre del puerto.",
       "note": "Día 3: Harborland y Chinatown según el recuadro.",
       "anchor": "kobe",
       "optional": false,
@@ -1871,9 +3402,22 @@
           "source": "https://commons.wikimedia.org/wiki/File:Kobe_skyline_and_Harbor_Highway.jpg",
           "license": "CC0 1.0",
           "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "file": "media/places/kansai-kobe-2.webp",
+          "caption": "Kobe Port Tower y Meriken Park",
+          "credit": "x768",
+          "source": "https://commons.wikimedia.org/wiki/File:K%C5%8Dbe_Port_Tower,_Meriken_Park_(15871783216).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
         }
       ],
-      "tip": "Si quieren hacer un paseo más corto, elijan caminar por Harborland o comer en Nankinmachi según la hora a la que salgan de Minoh."
+      "tip": "Si llegan tarde desde Minoh, elijan solo el paseo del puerto o Chinatown y dejen el otro como opcional.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      }
     },
     {
       "id": "kansai-usj",
@@ -1883,11 +3427,35 @@
       "title": "Universal Studios Japan (USJ)",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Parque temático; jornada completa.",
+      "description": "Parque temático de Osaka con áreas de videojuegos, cine y distintas atracciones.",
       "note": "El resumen de la derecha reserva el día 4 para USJ. La ilustración es esquemática: el parque está en Osaka, no en Kobe.",
       "anchor": "usj",
       "optional": false,
-      "when": "Día 4"
+      "when": "Día 4",
+      "tip": "Antes de entrar, pónganse de acuerdo sobre dos prioridades. Dejen tiempo para comer y revisar la forma de acceso a cada área.",
+      "admission": {
+        "label": "Universal Studios Japan",
+        "note": "El Studio Pass cambia de precio con la fecha y demanda. El Express Pass se cobra aparte."
+      },
+      "infoSource": "https://www.usj.co.jp/web/en/us/news/2026/0630",
+      "photos": [
+        {
+          "file": "media/places/kansai-usj-1.webp",
+          "caption": "Universal Studios Japan, Osaka",
+          "credit": "Momopy~commonswiki",
+          "source": "https://commons.wikimedia.org/wiki/File:USJ_5years.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "file": "media/places/kansai-usj-2.webp",
+          "caption": "Otro sector de Universal Studios Japan",
+          "credit": "Terence Ong",
+          "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_16.JPG",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+        }
+      ]
     },
     {
       "id": "kansai-aquarium",
@@ -1897,11 +3465,37 @@
       "title": "Acuario Kaiyukan",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Acuario de la zona de la bahía de Osaka.",
+      "description": "Acuario de la bahía de Osaka con un recorrido que baja alrededor de grandes tanques.",
       "note": "Día 5: zona de la bahía y templos.",
       "anchor": "aquarium",
       "optional": false,
-      "when": "Día 5"
+      "when": "Día 5",
+      "tip": "Combínenlo con la noria solo si queda tiempo y hay visibilidad. Es una alternativa cubierta para un día de lluvia.",
+      "admission": {
+        "label": "Acuario Kaiyukan",
+        "amount": 2700,
+        "max": 3500,
+        "note": "La tarifa cambia con la fecha. El precio de la noria es aparte."
+      },
+      "infoSource": "https://osaka-info.jp/en/special/dc/event/detail382/",
+      "photos": [
+        {
+          "file": "media/places/kansai-aquarium-1.webp",
+          "caption": "Exterior del Acuario Kaiyukan",
+          "credit": "Dick Thomas Johnson",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Aquarium_Kaiyukan_2022-04-24.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/kansai-aquarium-2.webp",
+          "caption": "Animales del Acuario Kaiyukan",
+          "credit": "TenSafeFrogs",
+          "source": "https://commons.wikimedia.org/wiki/File:KaiyukanOsakaAquariumRay.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kansai-tempozan",
@@ -1911,11 +3505,36 @@
       "title": "Noria Tempozan",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Noria junto al área de la bahía.",
+      "description": "Noria frente al puerto junto al acuario y al mercado de Tempozan.",
       "note": "Día 5, junto al acuario.",
       "anchor": "tempozan",
       "optional": false,
-      "when": "Día 5"
+      "when": "Día 5",
+      "tip": "Si el día está despejado, es una parada corta antes de salir de la bahía. Cuando hay viento, confirmen si opera.",
+      "admission": {
+        "label": "Noria Tempozan · entrada individual",
+        "amount": 1000,
+        "note": "La noria puede suspender su operación por el clima."
+      },
+      "infoSource": "https://osaka-info.jp/en/special/coolosaka/cool-night/350/",
+      "photos": [
+        {
+          "file": "media/places/kansai-tempozan-1.webp",
+          "caption": "Noria Tempozan frente a la bahía",
+          "credit": "TimBray",
+          "source": "https://commons.wikimedia.org/wiki/File:Tempozan_Ferris_Wheel_in_Osaka_at_Dusk.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-tempozan-2.webp",
+          "caption": "La noria desde el sector portuario",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Ferris_wheel_@_Tempozan_@_Osaka_(13382352853).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     },
     {
       "id": "kansai-sumiyoshi",
@@ -1925,11 +3544,35 @@
       "title": "Sumiyoshi Taisha",
       "category": "Templos",
       "icon": "⛩️",
-      "description": "Santuario de Osaka Sur.",
+      "description": "Santuario sintoísta de Osaka conocido por el estilo de sus pabellones y su puente arqueado de entrada.",
       "note": "Día 5, según la ruta naranja y el resumen de la bahía.",
       "anchor": "sumiyoshi",
       "optional": false,
-      "when": "Día 5"
+      "when": "Día 5",
+      "tip": "Paseen primero por el recinto y el puente. Si las escaleras se sienten incómodas, busquen el acceso lateral.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-sumiyoshi-1.webp",
+          "caption": "Pabellón de Sumiyoshi Taisha",
+          "credit": "Imperial Japanese Commission to the Panama-Pacific International Exposition",
+          "source": "https://commons.wikimedia.org/wiki/File:Honden_of_Sumiyoshi_Jinsha_(4).jpg",
+          "license": "Public domain",
+          "licenseUrl": ""
+        },
+        {
+          "file": "media/places/kansai-sumiyoshi-2.webp",
+          "caption": "Otros recintos del santuario Sumiyoshi",
+          "credit": "そらみみ",
+          "source": "https://commons.wikimedia.org/wiki/File:Shrines_in_Sumiyoshi_Grand_Shrine_2.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-bridge",
@@ -1939,11 +3582,35 @@
       "title": "Puente de Sumiyoshi",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Puente arqueado ilustrado en el recinto de Sumiyoshi.",
+      "description": "El puente rojo Sorihashi cruza el estanque en la entrada de Sumiyoshi Taisha.",
       "note": "Día 5, como parte de la visita al santuario.",
       "anchor": "bridge",
       "optional": false,
-      "when": "Día 5"
+      "when": "Día 5",
+      "tip": "Se puede apreciar desde la orilla. Si cruzan la pendiente, caminen despacio, especialmente con lluvia.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-bridge-1.webp",
+          "caption": "Puente Sorihashi de Sumiyoshi Taisha",
+          "credit": "ja:利用者:Stanislaus",
+          "source": "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisya_hashi.jpg",
+          "license": "Public domain",
+          "licenseUrl": ""
+        },
+        {
+          "file": "media/places/kansai-bridge-2.webp",
+          "caption": "Otro ángulo del puente arqueado",
+          "credit": "そらみみ",
+          "source": "https://commons.wikimedia.org/wiki/File:Sorihashi_Bridge_in_Sumiyoshi_Grand_Shrine_6.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     {
       "id": "kansai-nakanoshima",
@@ -1953,11 +3620,35 @@
       "title": "Nakanoshima",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Zona junto al río con edificios y jardines.",
+      "description": "Isla fluvial del centro de Osaka con edificios históricos, jardines y paseos al borde del río.",
       "note": "Figura en el mapa central; el día exacto no queda claro en la ilustración.",
       "anchor": "nakanoshima",
       "optional": false,
-      "when": "Ruta central"
+      "when": "Ruta central",
+      "tip": "Es una buena variante si están por Kita. Para una caminata breve, empiecen cerca del Osaka Central Public Hall.",
+      "admission": {
+        "label": "Paseo por el sector",
+        "amount": 0,
+        "note": "Los comercios, recintos especiales o actividades opcionales pueden tener costo."
+      },
+      "photos": [
+        {
+          "file": "media/places/kansai-nakanoshima-1.webp",
+          "caption": "Osaka Central Public Hall, Nakanoshima",
+          "credit": "Daniel Lu ( User:dllu )",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_City_Central_Public_Hall_main_facade_2026_dllu.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "file": "media/places/kansai-nakanoshima-2.webp",
+          "caption": "Arquitectura de Nakanoshima",
+          "credit": "Sakai Yayoi",
+          "source": "https://commons.wikimedia.org/wiki/File:Osaka_Nakanoshima_Public_Hall.jpg",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
     },
     {
       "id": "kansai-tsutenkaku",
@@ -1967,11 +3658,36 @@
       "title": "Torre Tsūtenkaku",
       "category": "Barrios y panoramas",
       "icon": "📍",
-      "description": "Torre emblemática de Shinsekai.",
+      "description": "Torre emblemática de Shinsekai, rodeada por restaurantes y calles con carteles tradicionales.",
       "note": "Figura en Osaka Sur; confirmar el día junto a Shinsekai.",
       "anchor": "tsutenkaku",
       "optional": false,
-      "when": "Osaka Sur"
+      "when": "Osaka Sur",
+      "tip": "La silueta desde la calle ya vale la parada. Si suben, separen el mirador de otras experiencias con precio propio.",
+      "admission": {
+        "label": "Mirador general",
+        "amount": 1500,
+        "note": "El mirador exterior y las experiencias adicionales se cobran aparte."
+      },
+      "infoSource": "https://tsutenkaku.co.jp/annai/index.html",
+      "photos": [
+        {
+          "file": "media/places/kansai-tsutenkaku-1.webp",
+          "caption": "Torre Tsūtenkaku, Shinsekai",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Tsutentaku_Tower_@_Osaka_(13382457865).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        },
+        {
+          "file": "media/places/kansai-tsutenkaku-2.webp",
+          "caption": "Tsūtenkaku desde el barrio",
+          "credit": "Guilhem Vellut from Annecy, France",
+          "source": "https://commons.wikimedia.org/wiki/File:Tsutenkaku_Tower_@_Shinsekai_@_Osaka_(13382701914).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
     }
   ],
   "maps": [
@@ -2102,5 +3818,247 @@
       "place": "tokio-2-4",
       "price": 3400
     }
+  ],
+  "phrases": [
+    [
+      "Lo básico",
+      "Disculpe",
+      "すみません",
+      "Sumimasen"
+    ],
+    [
+      "Lo básico",
+      "Muchas gracias",
+      "ありがとうございます",
+      "Arigatō gozaimasu"
+    ],
+    [
+      "Lo básico",
+      "Buenos días",
+      "おはようございます",
+      "Ohayō gozaimasu"
+    ],
+    [
+      "Lo básico",
+      "Buenas tardes / Hola",
+      "こんにちは",
+      "Konnichiwa"
+    ],
+    [
+      "Lo básico",
+      "Sí, por favor",
+      "はい、お願いします",
+      "Hai, onegai shimasu"
+    ],
+    [
+      "Lo básico",
+      "No, gracias",
+      "いいえ、結構です",
+      "Iie, kekkō desu"
+    ],
+    [
+      "Lo básico",
+      "No entiendo",
+      "わかりません",
+      "Wakarimasen"
+    ],
+    [
+      "Lo básico",
+      "¿Puede hablar más despacio?",
+      "もう少しゆっくり話していただけますか？",
+      "Mō sukoshi yukkuri hanashite itadakemasu ka?"
+    ],
+    [
+      "Lo básico",
+      "¿Puede escribirlo?",
+      "書いていただけますか？",
+      "Kaite itadakemasu ka?"
+    ],
+    [
+      "Lo básico",
+      "¿Habla inglés?",
+      "英語を話せますか？",
+      "Eigo o hanasemasu ka?"
+    ],
+    [
+      "Comida",
+      "¿Tiene una mesa para seis?",
+      "6人ですが、席はありますか？",
+      "Roku-nin desu ga, seki wa arimasu ka?"
+    ],
+    [
+      "Comida",
+      "¿Tiene un menú en inglés?",
+      "英語のメニューはありますか？",
+      "Eigo no menyū wa arimasu ka?"
+    ],
+    [
+      "Comida",
+      "¿Qué recomienda?",
+      "おすすめは何ですか？",
+      "Osusume wa nan desu ka?"
+    ],
+    [
+      "Comida",
+      "Esto, por favor",
+      "これをお願いします",
+      "Kore o onegai shimasu"
+    ],
+    [
+      "Comida",
+      "Agua, por favor",
+      "お水をお願いします",
+      "Omizu o onegai shimasu"
+    ],
+    [
+      "Comida",
+      "¿Es picante?",
+      "辛いですか？",
+      "Karai desu ka?"
+    ],
+    [
+      "Comida",
+      "Sin picante, por favor",
+      "辛くしないでください",
+      "Karaku shinaide kudasai"
+    ],
+    [
+      "Comida",
+      "¿Tiene algo vegetariano?",
+      "ベジタリアン向けの料理はありますか？",
+      "Bejitarian muke no ryōri wa arimasu ka?"
+    ],
+    [
+      "Comida",
+      "La cuenta, por favor",
+      "お会計をお願いします",
+      "Okaikei o onegai shimasu"
+    ],
+    [
+      "Comida",
+      "Pagaremos juntos",
+      "まとめて払います",
+      "Matomete haraimasu"
+    ],
+    [
+      "Comida",
+      "¿Puedo pagar con tarjeta?",
+      "カードで払えますか？",
+      "Kādo de haraemasu ka?"
+    ],
+    [
+      "Comida",
+      "¿Es solo en efectivo?",
+      "現金のみですか？",
+      "Genkin nomi desu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Dónde está la estación?",
+      "駅はどこですか？",
+      "Eki wa doko desu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Dónde está la salida?",
+      "出口はどこですか？",
+      "Deguchi wa doko desu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Desde qué andén sale?",
+      "何番線から出ますか？",
+      "Nan-bansen kara demasu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Este tren va a este lugar?",
+      "この電車はここに行きますか？",
+      "Kono densha wa koko ni ikimasu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Dónde hago el transbordo?",
+      "どこで乗り換えますか？",
+      "Doko de norikaemasu ka?"
+    ],
+    [
+      "Moverse",
+      "Lléveme a este lugar, por favor",
+      "ここまでお願いします",
+      "Koko made onegai shimasu"
+    ],
+    [
+      "Moverse",
+      "¿Hay ascensor?",
+      "エレベーターはありますか？",
+      "Erebētā wa arimasu ka?"
+    ],
+    [
+      "Moverse",
+      "¿Dónde está el baño?",
+      "トイレはどこですか？",
+      "Toire wa doko desu ka?"
+    ],
+    [
+      "Compras y entradas",
+      "¿Cuánto cuesta?",
+      "いくらですか？",
+      "Ikura desu ka?"
+    ],
+    [
+      "Compras y entradas",
+      "Seis entradas, por favor",
+      "チケットを6枚お願いします",
+      "Chiketto o roku-mai onegai shimasu"
+    ],
+    [
+      "Compras y entradas",
+      "¿A qué hora cierran?",
+      "何時に閉まりますか？",
+      "Nanji ni shimarimasu ka?"
+    ],
+    [
+      "Compras y entradas",
+      "¿Se pueden sacar fotos?",
+      "写真を撮ってもいいですか？",
+      "Shashin o totte mo ii desu ka?"
+    ],
+    [
+      "Compras y entradas",
+      "¿Puede sacarnos una foto?",
+      "写真を撮っていただけますか？",
+      "Shashin o totte itadakemasu ka?"
+    ],
+    [
+      "Ayuda",
+      "¿Puede ayudarme?",
+      "手伝っていただけますか？",
+      "Tetsudatte itadakemasu ka?"
+    ],
+    [
+      "Ayuda",
+      "Me perdí",
+      "道に迷いました",
+      "Michi ni mayoimashita"
+    ],
+    [
+      "Ayuda",
+      "Perdí mi teléfono",
+      "携帯電話をなくしました",
+      "Keitai denwa o nakushimashita"
+    ],
+    [
+      "Ayuda",
+      "¿Dónde está la farmacia?",
+      "薬局はどこですか？",
+      "Yakkyoku wa doko desu ka?"
+    ],
+    [
+      "Ayuda",
+      "¿Puede llamar a un taxi?",
+      "タクシーを呼んでいただけますか？",
+      "Takushī o yonde itadakemasu ka?"
+    ]
   ]
 }

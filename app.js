@@ -22,15 +22,6 @@ const photoCredit = [
   ['Kobe · Dudva','Kobe_skyline_and_Harbor_Highway.jpg','CC0 1.0','zero/1.0'],
   ['Minoh · 663highland','Minoh_Falls_Minoh_Osaka_pref_Japan08s3.jpg','CC BY 2.5','by/2.5']
 ]
-const phrases = [
-  ['Disculpe','すみません','Sumimasen'],
-  ['Muchas gracias','ありがとうございます','Arigatō gozaimasu'],
-  ['¿Dónde está la estación?','駅はどこですか？','Eki wa doko desu ka?'],
-  ['¿Tiene una mesa para seis?','6人ですが、席はありますか？','Roku-nin desu ga, seki wa arimasu ka?'],
-  ['¿Puedo pagar con tarjeta?','カードで払えますか？','Kādo de haraemasu ka?'],
-  ['La cuenta, por favor','お会計をお願いします','Okaikei o onegai shimasu']
-]
-
 let trip, byPlace, byDay, byMap, byCity, state
 let offline = {available:false,count:0,total:0,busy:false,message:''}
 let toastTimer
@@ -228,13 +219,25 @@ function googleMap(place) {
   const query = place.coords?.every(n => Number.isFinite(n)) ? place.coords.join(',') : `${place.title}, ${byCity.get(place.dest).name}, Japón`
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query)
 }
+function admissionHTML(place) {
+  const entry = place.admission
+  if (!entry) return ''
+  if (typeof entry.amount !== 'number') return `<p class="small muted"><b>${safe(entry.label)}.</b> ${safe(entry.note)}</p>`
+  const range = (format,rate) => {
+    const low = format(entry.amount * rate)
+    if (entry.max) return low + '–' + format(entry.max * rate)
+    return (entry.from ? 'Desde ' : '') + low
+  }
+  const price = entry.amount === 0 ? 'Gratis' : range(yen,1) + ' por adulto'
+  const clp = entry.amount ? `<br>Aprox. ${range(pesos,state.rate)} CLP por persona · ${range(pesos,state.rate*6)} CLP por 6 adultos.` : ''
+  return `<p class="small muted"><b>${safe(entry.label)}.</b> ${price}.${clp}${entry.note ? '<br>' + safe(entry.note) : ''}</p>`
+}
 function openPlace(place, restore) {
   if (!place) return
   activePlace = place
   const day = byDay.get(place.day)
   const blocks = place.blocks?.map(index => day.blocks[index]) ?? []
   const map = byMap.get(place.map)
-  const price = place.price ?? trip.alerts.find(alert => alert.place === place.id)?.price
   const photos = place.photos ?? []
   const section = [byCity.get(place.dest).name,day ? dayLabel(day) : place.when,place.category].filter(Boolean).join(' · ')
   dialog.innerHTML = `<div class="dialog-head">
@@ -244,22 +247,44 @@ function openPlace(place, restore) {
       ${place.optional ? '<p class="small muted">Alternativa del itinerario</p>' : ''}
       ${photos.length ? `<div class="place-photos" aria-label="Fotos del lugar">${photos.map(photo => `<figure>
         <a href="${safe(photo.file)}" target="_blank" rel="noopener"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></a>
-        <figcaption>${safe(photo.caption)} · <a href="${safe(photo.source)}" target="_blank" rel="noopener noreferrer">${safe(photo.credit)}</a>
+        <figcaption>${safe(photo.caption)}</figcaption>
+      </figure>`).join('')}</div>
+      <details class="drawer small"><summary>Créditos de las fotos</summary>
+        ${photos.map(photo => `<p>${safe(photo.caption)} · <a href="${safe(photo.source)}" target="_blank" rel="noopener noreferrer">${safe(photo.credit)}</a>
         ${photo.licenseUrl ? ` · <a href="${safe(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${safe(photo.license)}</a>` : ` · ${safe(photo.license)}`}
-        · Tamaño optimizado</figcaption>
-      </figure>`).join('')}</div>` : ''}
+        · Tamaño optimizado</p>`).join('')}
+      </details>` : ''}
       ${place.description ? `<p>${safe(place.description)}</p>` : ''}
-      ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
-      ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
       ${place.tip ? `<p class="muted small"><b>Para la visita.</b> ${safe(place.tip)}</p>` : ''}
-      ${price === 0 ? '<p class="small muted"><b>Entrada.</b> Acceso general gratuito.</p>' : price > 0 ? `<p class="small muted"><b>Entrada de referencia.</b> ${yen(price)} por adulto · aprox. ${pesos(price*state.rate)} CLP por persona · ${pesos(price*state.rate*6)} CLP por 6 adultos.</p>` : ''}
+      ${admissionHTML(place)}
       ${place.infoSource ? `<a class="small" href="${safe(place.infoSource)}" target="_blank" rel="noopener noreferrer">Información oficial del lugar ↗</a>` : ''}
+      ${blocks.length || place.note ? `<details class="drawer"><summary>Horario y plan familiar</summary>
+         ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
+         ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
+      </details>` : ''}
       <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}${out('Google Maps',googleMap(place))}</div>
       <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
       <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
     </div>`
   if (!dialog.open) dialog.showModal()
   if (restore) dialog.querySelector(restore)?.focus()
+}
+
+function showPhrases() {
+  const search = document.querySelector('#phrase-search')
+  const list = document.querySelector('#phrase-list')
+  if (!search || !list) return
+  const query = keyFor(search.value.trim())
+  const groups = new Map()
+  for (const phrase of trip.phrases) {
+    const [category, spanish, japanese, reading] = phrase
+    if (query && !keyFor(phrase.join(' ')).includes(query)) continue
+    if (!groups.has(category)) groups.set(category,[])
+    groups.get(category).push(`<button class="phrase" type="button" data-phrase="${safe(japanese)}" data-title="${safe(spanish)}">
+      ${safe(spanish)}<span lang="ja">${safe(japanese)}</span><small>${safe(reading)}</small></button>`)
+  }
+  list.innerHTML = [...groups].map(([name,buttons]) =>
+    `<div class="grid"><h3>${safe(name)}</h3>${buttons.join('')}</div>`).join('') || '<p class="small muted">No hay frases con esa búsqueda.</p>'
 }
 
 function preparePage() {
@@ -284,14 +309,15 @@ function preparePage() {
         <p class="small muted">Estas descargas quedan en Google Maps. Las rutas en transporte público, a pie y en bicicleta requieren conexión en Google Maps.</p>
         <div>${out('Instrucciones de Google para iPhone','https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=es')}</div>
       </section>
-      <section class="card"><h2>Idiomas</h2>
-        <p>Antes de salir, descarga japonés y español en la app Google Traductor para usar los modos que admitan traducción sin conexión.</p>
+      <section class="card" id="idiomas"><h2>Idiomas y voz</h2>
+        <p>Busca una de las ${trip.phrases.length} frases guardadas y escúchala en japonés si tu dispositivo tiene una voz local. Para traducir texto libre, usa Google Traductor o la app Traducir del iPhone con los idiomas descargados.</p>
+        <div class="actions">${out('Abrir Google Traductor','https://translate.google.com/?sl=es&tl=ja&op=translate')}
+        ${out('Traducir en iPhone','https://support.apple.com/es-cl/guide/iphone/-iphd74cb450f/ios')}</div>
         <div class="actions">${out('Descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
         ${out('Traducir por voz','https://support.google.com/translate/answer/6142468?co=GENIE.Platform%3DiOS&hl=es')}</div>
         <details class="drawer"><summary>Frases listas para mostrar</summary><div class="grid">
-          <p class="small muted">Toca una frase y usa Escuchar si tu teléfono tiene una voz japonesa instalada.</p>
-          ${phrases.map(([title,jp,sound]) => `<button class="phrase" type="button" data-phrase="${safe(jp)}" data-title="${safe(title)}">
-            ${safe(title)}<span lang="ja">${safe(jp)}</span><small>${safe(sound)}</small></button>`).join('')}
+          <label class="field">Buscar una frase <input type="search" id="phrase-search" placeholder="Ej. cuenta, estación o seis"></label>
+          <div id="phrase-list" class="grid" aria-live="polite"></div>
         </div></details>
       </section>
       <section class="card"><h2>Tu progreso</h2><p>Las visitas y los favoritos se guardan en este dispositivo. Puedes respaldarlos o moverlos a otro celular con un archivo JSON.</p>
@@ -340,6 +366,7 @@ function render(fromNavigation = false) {
   const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,preparar:preparePage,creditos:creditsPage}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
   renderPlaces()
+  showPhrases()
   updateOffline()
   const list = document.querySelector('.day-list')
   if (list) {
@@ -397,9 +424,11 @@ async function setupOffline() {
     const registration = await navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
     watchForUpdate(registration)
     if (!registration.active) {
+      offline.message = `Guardando la guía (${JAPON_OFFLINE.size}). Mantén abierta la app.`
+      updateOffline()
       await Promise.race([
         navigator.serviceWorker.ready,
-        new Promise((_,reject) => setTimeout(() => reject(new Error('Service worker no disponible')),60000))
+        new Promise((_,reject) => setTimeout(() => reject(new Error('Service worker no disponible')),120000))
       ])
     }
     offline.message = ''
@@ -606,6 +635,7 @@ root.addEventListener('input',event => {
     filters.query = event.target.value
     renderPlaces()
   }
+  else if (event.target.id === 'phrase-search') showPhrases()
   else if (event.target.id === 'yen-amount' || event.target.id === 'rate') updateConversion()
 })
 document.addEventListener('change',event => {
