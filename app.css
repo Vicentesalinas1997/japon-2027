@@ -226,5 +226,15 @@ body[data-screen="plano"] .update-notice { display:none; }
 .conversion-result:empty { display:none; }
 .place-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
 .place-photos figure { margin:0; }
+.place-photo-open { display:block; width:100%; padding:0; border:0; border-radius:9px; background:transparent; }
+.place-photo-open:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
 .place-photos img { width:100%; height:clamp(105px,32vw,180px); object-fit:cover; border-radius:9px; }
 .place-photos figcaption { margin-top:.25rem; font-size:.74rem; line-height:1.25; color:var(--muted); }
+#foto-grande { width:min(96vw,1100px); max-width:1100px; max-height:94dvh; overflow:hidden; border-radius:16px; border-color:#fff4e2; background:#201a1a; color:#fff4e2; }
+#foto-grande::backdrop { background:#100d0dd9; }
+.photo-view-head { min-height:52px; padding:.4rem .65rem .4rem 1rem; display:flex; justify-content:space-between; align-items:center; gap:.6rem; }
+.photo-view-head form { margin:0; }
+.photo-view-head .close { width:42px; height:42px; background:#ffffff18; color:#fff4e2; border-color:#ffffff44; }
+.photo-view { display:grid; justify-items:center; gap:.45rem; margin:0; padding:0 .65rem .55rem; }
+.photo-view img { display:block; width:auto; max-width:100%; max-height:calc(94dvh - 90px); object-fit:contain; border-radius:8px; }
+.photo-view figcaption { max-width:70ch; padding:.2rem .3rem; color:#f3e3d1; font-size:.83rem; text-align:center; }

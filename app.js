@@ -6,6 +6,7 @@ import { mountPocket, renderPocket, showDayTickets } from './pocket.js'
 
 const root = document.querySelector('#contenido')
 const dialog = document.querySelector('#detalle')
+const photoDialog = document.querySelector('#foto-grande')
 const chip = document.querySelector('#offline-chip')
 const toast = document.querySelector('#mensaje')
 const updateNotice = document.querySelector('#guide-update')
@@ -280,7 +281,7 @@ function openPlace(place, restore) {
       ${place.optional ? '<p class="small muted">Alternativa del itinerario</p>' : ''}
       ${place.otherCategories?.length ? `<p class="small muted">${safe(place.otherCategories.join(' · '))}</p>` : ''}
       ${photos.length ? `<div class="place-photos" aria-label="Fotos del lugar">${photos.map(photo => `<figure>
-        <a href="${safe(photo.file)}" target="_blank" rel="noopener"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></a>
+        <button class="place-photo-open" type="button" data-photo-file="${safe(photo.file)}" data-photo-caption="${safe(photo.caption)}" aria-label="Ampliar foto: ${safe(photo.caption)}"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></button>
         <figcaption>${safe(photo.caption)}</figcaption>
       </figure>`).join('')}</div>
       <details class="drawer small"><summary>Créditos de las fotos</summary>
@@ -303,6 +304,33 @@ function openPlace(place, restore) {
     </div>`
   if (!dialog.open) dialog.showModal()
   if (restore) dialog.querySelector(restore)?.focus()
+}
+
+function openPhoto(file, caption) {
+  const header = document.createElement('div')
+  header.className = 'photo-view-head'
+  const title = document.createElement('span')
+  title.textContent = 'Foto del lugar'
+  const form = document.createElement('form')
+  form.method = 'dialog'
+  const close = document.createElement('button')
+  close.type = 'submit'
+  close.className = 'btn close'
+  close.setAttribute('aria-label','Cerrar foto')
+  close.textContent = '×'
+  form.append(close)
+  header.append(title,form)
+  const figure = document.createElement('figure')
+  figure.className = 'photo-view'
+  const image = document.createElement('img')
+  image.src = file
+  image.alt = caption
+  const text = document.createElement('figcaption')
+  text.textContent = caption
+  figure.append(image,text)
+  photoDialog.replaceChildren(header,figure)
+  photoDialog.showModal()
+  close.focus()
 }
 
 function showPhrases() {
@@ -685,9 +713,10 @@ async function importProgress(file) {
 }
 
 document.addEventListener('click',event => {
-  const button = event.target.closest('button[data-place],button[data-fav],button[data-move],button[data-action],button[data-phrase]')
+  const button = event.target.closest('button[data-place],button[data-fav],button[data-move],button[data-action],button[data-phrase],button[data-photo-file]')
   if (!button || !trip) return
-  if (button.dataset.place) openPlace(byPlace.get(button.dataset.place))
+  if (button.dataset.photoFile) openPhoto(button.dataset.photoFile,button.dataset.photoCaption)
+  else if (button.dataset.place) openPlace(byPlace.get(button.dataset.place))
   else if (button.dataset.fav) toggleFavorite(button.dataset.fav,button)
   else if (button.dataset.move) moveBlock(button)
   else if (button.dataset.phrase) {
@@ -776,6 +805,9 @@ document.addEventListener('change',event => {
 })
 dialog.addEventListener('click',event => {
   if (event.target === dialog) dialog.close()
+})
+photoDialog.addEventListener('click',event => {
+  if (event.target === photoDialog) photoDialog.close()
 })
 dialog.addEventListener('close', () => window.speechSynthesis?.cancel())
 window.addEventListener('hashchange',() => {
