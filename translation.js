@@ -62,7 +62,7 @@ const kanaPairs = {きゃ:'kya',きゅ:'kyu',きょ:'kyo',しゃ:'sha',しゅ:'s
   キャ:'kya',キュ:'kyu',キョ:'kyo',シャ:'sha',シュ:'shu',ショ:'sho',チャ:'cha',チュ:'chu',チョ:'cho',ニャ:'nya',ニュ:'nyu',ニョ:'nyo',
   ヒャ:'hya',ヒュ:'hyu',ヒョ:'hyo',ミャ:'mya',ミュ:'myu',ミョ:'myo',リャ:'rya',リュ:'ryu',リョ:'ryo',ギャ:'gya',ギュ:'gyu',ギョ:'gyo',
   ジャ:'ja',ジュ:'ju',ジョ:'jo',ビャ:'bya',ビュ:'byu',ビョ:'byo',ピャ:'pya',ピュ:'pyu',ピョ:'pyo'}
-const commonKanji = {'元気':'genki','駅':'eki','何':'nani','人':'hito','水':'mizu','店':'mise','今日':'kyō','明日':'ashita','東京':'Tōkyō','日本':'Nihon','日本語':'nihongo','英語':'eigo','大丈夫':'daijōbu','食事':'shokuji','会計':'kaikei','トイレ':'toire','新幹線':'shinkansen','電車':'densha','出口':'deguchi','入口':'iriguchi','時間':'jikan','予約':'yoyaku','六人':'rokunin','六名':'rokumei','ください':'kudasai'}
+const commonKanji = {'こんにちは お元気ですか':'Konnichiwa, ogenki desu ka','お元気ですか':'ogenki desu ka','駅はどこですか':'Eki wa doko desu ka','席はありますか':'Seki wa arimasu ka','何ですか':'nan desu ka','何時ですか':'nanji desu ka','どこですか':'doko desu ka','ありますか':'arimasu ka','いますか':'imasu ka','元気':'genki','駅':'eki','何':'nani','人':'hito','水':'mizu','店':'mise','今日':'kyō','明日':'ashita','東京':'Tōkyō','日本':'Nihon','日本語':'nihongo','英語':'eigo','大丈夫':'daijōbu','食事':'shokuji','会計':'kaikei','トイレ':'toire','新幹線':'shinkansen','電車':'densha','出口':'deguchi','入口':'iriguchi','時間':'jikan','予約':'yoyaku','六人':'rokunin','六名':'rokumei','ください':'kudasai'}
 
 export function japaneseReading(text) {
   let source = String(text)
@@ -421,7 +421,8 @@ export function mountTranslation(panel, phrases, initialMode) {
     output.textContent = text
     output.lang = targetLang()
     reading.hidden = targetLang() !== 'ja'
-    reading.textContent = targetLang() === 'ja' ? `Pronunciación aproximada: ${knownReading || japaneseReading(text)}` : ''
+    const savedReading = knownReading || phrases.find(phrase => phrase[2] === text)?.[3] || ''
+    reading.textContent = targetLang() === 'ja' ? `Pronunciación aproximada: ${savedReading || japaneseReading(text)}` : ''
     result.hidden = false
     $('translate-voice').textContent = ''
   }
