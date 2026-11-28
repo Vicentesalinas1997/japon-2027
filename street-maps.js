@@ -61,7 +61,7 @@ export function renderStreetMap() {
         </div>
         <button class="btn primary-button" id="route-open" type="button">Calcular y ver en este mapa</button>
         <div id="route-result" class="route-result small" role="status" aria-live="polite"><p id="route-message" class="muted">Elige dos lugares y calcula una ruta. Se dibujará sobre el mapa de calles de la app.</p><details id="route-instructions" hidden></details></div>
-        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. No hay rutas de tren ni datos de tráfico. Para ver el trazado, descarga la zona y cambia a Local. El servidor de rutas recibe los puntos consultados.</p>
+        <p class="small muted">Las rutas a pie, en bicicleta o auto requieren internet para calcularse. No hay rutas de tren ni datos de tráfico. Para ver el trazado, descarga la zona y cambia a Local. FOSSGIS recibe las ubicaciones y las guarda en registros del servidor.</p>
         <p class="small muted route-credit">Rutas: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar un error del mapa</a></p>
       </div>
     </section>
