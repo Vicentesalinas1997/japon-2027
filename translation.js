@@ -114,7 +114,7 @@ export function mountTranslation(panel, phrases, initialMode) {
   const account = mountGoogleAccount(panel,controller.signal)
   let cache, catalog, currentWorker, loadedDirection, mode, onlineRequest, busy = false, installed = false
   let localNotice = 'Comprobando los idiomas guardados…'
-  let recognition, recognizing = false, dictatedBase = ''
+  let recognition, recognizing = false, dictatedBase = '', hadDictationResult = false
   const direction = () => lang.value
   const models = () => routes[direction()].map(pair => catalog.models[pair])
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
@@ -146,11 +146,13 @@ export function mountTranslation(panel, phrases, initialMode) {
     recognition.interimResults = true
     recognition.maxAlternatives = 1
     dictatedBase = input.value.trim()
+    hadDictationResult = false
     recognizing = true
     dictate.textContent = '■ Detener'
     dictate.setAttribute('aria-pressed','true')
     dictationStatus.textContent = 'Te escucho… Puedes editar el texto antes de traducirlo.'
     recognition.onresult = event => {
+      hadDictationResult = true
       let transcript = ''
       for (let i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript
       input.value = [dictatedBase,transcript.trim()].filter(Boolean).join(dictatedBase ? ' ' : '')
@@ -171,7 +173,7 @@ export function mountTranslation(panel, phrases, initialMode) {
       recognizing = false
       dictate.textContent = '🎙 Dictar'
       dictate.setAttribute('aria-pressed','false')
-      if (input.value.trim()) dictationStatus.textContent = 'Dictado listo. Corrige el texto si quieres y toca Traducir.'
+      if (hadDictationResult) dictationStatus.textContent = 'Dictado listo. Corrige el texto si quieres y toca Traducir.'
     }
     try { recognition.start() }
     catch {
