@@ -59,10 +59,10 @@ function translationWorker() {
   }
 }
 
-export function renderTranslation() {
+export function renderTranslation(phraseCount) {
   return `<div class="wrap tools-page"><header class="page-head">
     <p class="kicker">Español y japonés</p><h1>Traductor</h1>
-    <p class="muted">Escribe una frase y escúchala. Los textos se procesan en tu teléfono.</p>
+    <p class="muted">Traduce en tu teléfono o abre Google Traductor con conexión.</p>
   </header>
   <section class="card translate-card">
     <label class="field">Idioma de entrada<select id="translate-language">
@@ -74,14 +74,18 @@ export function renderTranslation() {
     <form id="translate-form">
       <label class="field">Texto a traducir<textarea id="translate-input" maxlength="500" rows="4" placeholder="Ej. ¿Tiene una mesa para seis?" required></textarea></label>
       <div class="actions"><button class="btn primary-button" id="translate-submit" type="submit" disabled>Traducir</button>
-        <a class="btn" href="#preparar/idiomas">40 frases de viaje</a></div>
+        <a class="btn" id="translate-online" href="https://translate.google.com/?sl=es&amp;tl=ja&amp;op=translate" target="_blank" rel="noopener noreferrer">Google Traductor ↗</a></div>
     </form>
     <div class="translation-result" id="translation-result" hidden>
       <p class="kicker">Traducción</p><output id="translate-output" aria-live="polite"></output>
       <div class="actions"><button type="button" class="btn" id="translate-listen">Escuchar</button></div>
       <p id="translate-voice" class="small muted" role="status"></p>
     </div>
-  </section></div>`
+  </section>
+  <details class="drawer translation-phrases"><summary>${phraseCount} frases de viaje</summary><div class="grid">
+    <label class="field">Buscar una frase <input type="search" id="phrase-search" placeholder="Ej. cuenta, estación o seis"></label>
+    <div id="phrase-list" class="grid" aria-live="polite"></div>
+  </div></details></div>`
 }
 
 export function mountTranslation(panel, phrases) {
@@ -96,6 +100,13 @@ export function mountTranslation(panel, phrases) {
   const files = () => [...catalog.runtime,...models().flatMap(model => model.files)]
   const total = () => files().reduce((n,file) => n+file.bytes,0)
   const targetLang = () => direction() === 'es' ? 'ja' : 'es'
+
+  function updateGoogleLink() {
+    const url = new URL('https://translate.google.com/')
+    url.search = new URLSearchParams({sl:direction(),tl:targetLang(),text:input.value.trim(),op:'translate'})
+    $('translate-online').href = url.href
+  }
+  input.addEventListener('input',updateGoogleLink)
 
   function updateButtons() {
     download.disabled = !catalog || busy || installed
@@ -156,6 +167,7 @@ export function mountTranslation(panel, phrases) {
   })
 
   lang.addEventListener('change',() => {
+    updateGoogleLink()
     currentWorker?.close()
     currentWorker = undefined
     loadedDirection = undefined

@@ -11,6 +11,7 @@ export function renderStreetMap() {
     <div class="street-controls"><label class="field">Zona del viaje<select id="street-region" disabled></select></label>
     <button type="button" id="street-download" class="btn primary-button" disabled>Descargar zona</button>
     <button type="button" id="street-locate" class="btn" disabled>Mi ubicación</button></div>
+    <div><a class="btn" id="street-google" href="https://www.google.com/maps/search/?api=1&amp;query=Jap%C3%B3n" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
     <p id="street-status" class="small muted" role="status">Comprobando zonas guardadas…</p>
     <progress id="street-progress" aria-label="Descarga de zona" hidden></progress>
     <div class="street-stage" id="street-stage" aria-label="Mapa interactivo"></div>
@@ -125,6 +126,12 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   async function showRegion() {
     const region = current()
     if(!region) return
+    const [west,south,east,north] = region.bounds
+    const center = [(south+north)/2,(west+east)/2].map(coordinate=>coordinate.toFixed(5)).join(',')
+    const coordinates = activePlace?.coords?.join(',')
+    const url = coordinates ? new URL('https://www.google.com/maps/search/') : new URL('https://www.google.com/maps/@')
+    url.search = new URLSearchParams(coordinates ? {api:'1',query:coordinates} : {api:'1',map_action:'map',center,zoom:'12'})
+    $('street-google').href = url.href
     const turn=++viewToken
     stopMap()
     const placeholder=document.createElement('p')

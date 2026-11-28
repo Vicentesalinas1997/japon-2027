@@ -1,10 +1,10 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  cache: 'japon-2027-beta-5',
+  cache: 'japon-2027-beta-6',
   shell: [
     './index.html', './app.css', './app.js', './offline.js', './data/trip.json',
     './travel-tools.css', './tool-storage.js', './translation.js',
-    './street-maps.js', './yen-calculator.js', './data/street-maps.json',
+    './street-maps.js', './yen-calculator.js', './pocket.js', './data/street-maps.json',
     './data/translator.json', './vendor/maplibre-gl.css', './vendor/maplibre-gl.js',
     './vendor/pmtiles.js', './vendor/bergamot/worker.js', './vendor/bergamot/bergamot-translator-worker.js',
     './vendor/glyphs/Noto Sans Regular/0-255.pbf', './vendor/glyphs/Noto Sans Regular/256-511.pbf',

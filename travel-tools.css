@@ -31,6 +31,28 @@
 .calculator-keys { display:flex; gap:.35rem; flex-wrap:wrap; }
 .calculator-keys .btn { min-width:40px; padding:.36rem .53rem; }
 .calc-result-yen { margin:.05rem 0; }
+.calculator-card,.settings-list { max-width:680px; display:grid; gap:.7rem; }
+.setting { scroll-margin-top:5rem; }
+.setting summary { min-height:0; padding:.22rem 0; }
+.setting-body { display:grid; gap:.7rem; margin-top:.45rem; padding:.7rem 0 .18rem; border-top:1px solid var(--line); }
+.setting-body ol { margin:0; padding-inline-start:1.25rem; }
+.translation-phrases { max-width:680px; margin-top:.8rem; }
+.translation-phrases[open] summary { margin-bottom:.5rem; }
+.pocket-entry { margin-top:.65rem; }
+.day-variants { margin:.8rem 0; }
+.day-variants summary,.pocket-page summary { min-height:0; padding:.13rem 0; }
+.day-variants[open] summary,.pocket-page details[open] summary { margin-bottom:.55rem; }
+.pocket-content { max-width:680px; display:grid; gap:.8rem; }
+.pocket-content form { display:grid; gap:.7rem; }
+.pocket-content textarea { width:100%; padding:.58rem; border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); background:var(--paper); resize:vertical; }
+.pocket-content input[type="file"] { padding:.6rem .54rem; }
+.pocket-item { min-width:0; display:grid; gap:.45rem; overflow-wrap:anywhere; }
+.pocket-snippet { white-space:pre-wrap; }
+.pocket-address { white-space:pre-wrap; overflow-wrap:anywhere; font-size:clamp(1.35rem,5vw,2rem); line-height:1.45; user-select:text; }
+.pocket-ticket { width:100%; height:auto; }
+.pocket-pdf { width:100%; height:min(51dvh,420px); border:1px solid var(--line); background:var(--wash); border-radius:6px; }
+#pocket-preview-title { min-width:0; overflow-wrap:anywhere; }
+#pocket-status:empty { display:none; }
 @media(max-width:650px) {
   .mobile-nav { grid-template-columns:repeat(5,1fr); }
   .home-tools-grid { gap:.4rem; }

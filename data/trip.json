@@ -46,7 +46,11 @@
         "tokio-1-3",
         "tokio-1-4"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Templo y río",
+        "text": "Hagan Sensō-ji y Nakamise por la mañana, almuercen en Asakusa y terminen con un paseo corto junto al Sumida. Dejen Kappabashi y el museo como opcionales."
+      }
     },
     {
       "id": "tokio-2",
@@ -93,7 +97,11 @@
         "tokio-2-3",
         "tokio-2-4"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Meiji y Shibuya",
+        "text": "Visiten el santuario y almuercen en Harajuku. Después vayan directo a Shibuya. Si ya tienen horario en el mirador, acomoden el resto alrededor de esa entrada."
+      }
     },
     {
       "id": "tokio-3",
@@ -140,7 +148,11 @@
         "tokio-3-3",
         "tokio-3-4"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Trayecto corto por Toyosu",
+        "text": "Mantengan teamLab si tienen entrada, almuercen en Senkyaku Banrai y dediquen la tarde a la bahía cerca de Toyosu. Odaiba y el baño termal pueden quedar fuera."
+      }
     },
     {
       "id": "tokio-4",
@@ -177,7 +189,11 @@
       "places": [
         "tokio-4-2"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "DisneySea a su ritmo",
+        "text": "Elijan dos atracciones que les entusiasmen y una pausa larga al almuerzo. Agreguen un espectáculo o paseo por el puerto si todavía tienen ganas."
+      }
     },
     {
       "id": "tokio-5",
@@ -223,7 +239,11 @@
         "tokio-5-2",
         "tokio-5-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Mercado y cena",
+        "text": "Desayunen en Tsukiji, descansen en un café y dejen Ginza para el cierre. Los jardines quedan como paseo opcional si el clima y la hora acompañan."
+      }
     },
     {
       "id": "kioto-2",
@@ -242,7 +262,11 @@
         "kioto-fushimi",
         "kioto-tower",
         "kioto-station"
-      ]
+      ],
+      "planB": {
+        "title": "Una salida corta por Kioto",
+        "text": "Después de instalarse, elijan los primeros torii de Fushimi Inari o una vuelta por Kyoto Station y una cena cerca."
+      }
     },
     {
       "id": "kioto-3",
@@ -263,7 +287,11 @@
         "kioto-yasaka",
         "kioto-gion",
         "kioto-pontocho"
-      ]
+      ],
+      "planB": {
+        "title": "Museo o paseo por Higashiyama",
+        "text": "Si tienen Nintendo Museum, mantengan la entrada y sumen solo un paseo corto por Gion. Si el museo queda para otro día, pueden recorrer Kiyomizu-dera y Yasaka con calma."
+      }
     },
     {
       "id": "kioto-4",
@@ -282,7 +310,11 @@
         "kioto-toji",
         "kioto-arashiyama",
         "kioto-kinkaku"
-      ]
+      ],
+      "planB": {
+        "title": "Dos paradas en vez de tres",
+        "text": "Elijan Arashiyama y un templo. Si quieren caminar menos, hagan un tramo corto del bosque de bambú y vuelvan al puente, sin agregar más recintos."
+      }
     },
     {
       "id": "kioto-5",
@@ -302,7 +334,11 @@
         "kioto-nishiki",
         "kioto-imperial",
         "kioto-nijo"
-      ]
+      ],
+      "planB": {
+        "title": "Templo, mercado y tarde libre",
+        "text": "Hagan Sanjūsangen-dō y almuercen en Nishiki. Si quieren seguir, escojan una sola opción de tarde entre el Palacio Imperial y Nijō."
+      }
     },
     {
       "id": "kioto-6",
@@ -320,7 +356,11 @@
       "places": [
         "kioto-ginkaku",
         "kioto-filosofo"
-      ]
+      ],
+      "planB": {
+        "title": "Templo con paseo breve",
+        "text": "Recorran Ginkaku-ji y solo el tramo del canal más cercano. Dejen margen para el plan familiar de la tarde."
+      }
     },
     {
       "id": "tokio-6",
@@ -373,7 +413,11 @@
         "tokio-6-2",
         "tokio-6-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Jardín, café y un solo sector",
+        "text": "Almuercen, recorran el jardín por la entrada de Shinjuku y descansen en un café. Por la noche elijan entre Golden Gai y Omoide Yokocho."
+      }
     },
     {
       "id": "tokio-7",
@@ -419,7 +463,11 @@
         "tokio-7-2",
         "tokio-7-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Una visita de arte",
+        "text": "Elijan un museo y almuercen cerca. City View puede ser una segunda parada si queda tiempo y visibilidad."
+      }
     },
     {
       "id": "tokio-8",
@@ -457,7 +505,11 @@
         "tokio-8-1",
         "tokio-8-2"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Ghibli y una pausa",
+        "text": "Mantengan la entrada al museo si la tienen. Después almuercen en Kichijoji y hagan un tramo corto junto al estanque de Inokashira."
+      }
     },
     {
       "id": "tokio-9",
@@ -503,7 +555,11 @@
         "tokio-9-2",
         "tokio-9-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Un museo y una pausa",
+        "text": "Elijan un museo de Ueno y almuerzo en Ameyoko. Akihabara puede quedar como una vuelta breve de tarde."
+      }
     },
     {
       "id": "tokio-10",
@@ -540,7 +596,11 @@
       "places": [
         "tokio-10-2"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Todo bajo techo",
+        "text": "Quédense en Sunshine City para Pokémon Center, almuerzo y una sola actividad adicional. El acuario queda como opción si el grupo tiene ganas."
+      }
     },
     {
       "id": "tokio-11",
@@ -585,7 +645,11 @@
         "tokio-11-2",
         "tokio-11-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Alternativa si el Fuji no se ve",
+        "text": "Si llevan adelante la salida, hagan un paseo corto junto al lago y una pausa caliente. Si prefieren cambiar el día, usen un panorama pendiente de Tokio que no dependa del cielo despejado."
+      }
     },
     {
       "id": "tokio-12",
@@ -630,7 +694,11 @@
         "tokio-12-2",
         "tokio-12-3"
       ],
-      "base": "Alojamiento por definir"
+      "base": "Alojamiento por definir",
+      "planB": {
+        "title": "Solo el Studio Tour",
+        "text": "Mantengan el horario del Studio Tour y hagan la visita con pausas. Dejen Tokyo Tower como extra si les queda energía al salir."
+      }
     },
     {
       "id": "kansai-1",
@@ -653,7 +721,11 @@
         "kansai-shinsaibashi",
         "kansai-orange",
         "kansai-dotonbori"
-      ]
+      ],
+      "planB": {
+        "title": "Una zona para caminar menos",
+        "text": "Elijan Tōdai-ji y el Parque de Nara, o un paseo por Kuromon y Dōtonbori en Osaka si prefieren pasar el día en una sola zona."
+      }
     },
     {
       "id": "kansai-2",
@@ -675,7 +747,11 @@
         "kansai-tenmangu",
         "kansai-shinsekai",
         "kansai-abeno"
-      ]
+      ],
+      "planB": {
+        "title": "Castillo y una segunda parada",
+        "text": "Recorran el castillo y el parque, y elijan Umeda o Nakazakichō. Si se quedan al norte, Shinsekai y Abeno pueden quedar como opciones para otro momento."
+      }
     },
     {
       "id": "kansai-3",
@@ -697,7 +773,11 @@
         "kansai-harborland",
         "kansai-chinatown",
         "kansai-kobe"
-      ]
+      ],
+      "planB": {
+        "title": "Un solo sector",
+        "text": "Elijan Katsuo-ji y un tramo tranquilo de Minoh, o concéntrense en Harborland y Chinatown si prefieren un paseo urbano con menos traslados."
+      }
     },
     {
       "id": "kansai-4",
@@ -714,7 +794,11 @@
       "blocks": [],
       "places": [
         "kansai-usj"
-      ]
+      ],
+      "planB": {
+        "title": "Un día de parque con pausas",
+        "text": "Escojan dos áreas del parque, dejen tiempo para comer y ajusten el cierre según cómo esté el grupo."
+      }
     },
     {
       "id": "kansai-5",
@@ -734,7 +818,11 @@
         "kansai-tempozan",
         "kansai-sumiyoshi",
         "kansai-bridge"
-      ]
+      ],
+      "planB": {
+        "title": "Acuario y bahía",
+        "text": "Mantengan el acuario como actividad principal y caminen por Tempozan. Si quieren acortar, dejen fuera la noria o el santuario."
+      }
     }
   ],
   "places": [

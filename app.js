@@ -2,6 +2,7 @@ import './offline.js'
 import { mountStreetMap, renderStreetMap } from './street-maps.js'
 import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
 import { evaluateYen } from './yen-calculator.js'
+import { mountPocket, renderPocket, showDayTickets } from './pocket.js'
 
 const root = document.querySelector('#contenido')
 const dialog = document.querySelector('#detalle')
@@ -83,7 +84,9 @@ function message(text) {
 function matchRoute() {
   const [section = 'inicio', id = '', anchor = ''] = location.hash.slice(1).split('/')
   if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
-  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
+  if (section === 'a-mano') return {section,id,anchor}
+  if (section === 'preparar' && id === 'precios') return {section:'calculadora'}
+  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','calculadora','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
 }
 
 function homePage() {
@@ -112,8 +115,9 @@ function homePage() {
         <div class="home-tools-grid">
           <a class="card home-tool" href="#mapa-calles">${tag('⌖')}<div><h3>Mapa de calles</h3><p class="small muted">Lugares y mapas por zona</p></div></a>
           <a class="card home-tool" href="#traducir">${tag('文')}<div><h3>Traductor</h3><p class="small muted">Español y japonés con voz</p></div></a>
-          <a class="card home-tool" href="#preparar/precios">${tag('¥')}<div><h3>Calculadora</h3><p class="small muted">Yenes a pesos chilenos</p></div></a>
+          <a class="card home-tool" href="#calculadora">${tag('¥')}<div><h3>Calculadora</h3><p class="small muted">Yenes a pesos chilenos</p></div></a>
         </div>
+        ${btn('Entradas y direcciones','#a-mano/entradas','pocket-entry')}
       </section>
       <div class="summary-grid">
         <article class="quick">${tag('◷')}<div><span class="kicker">Primer día del itinerario</span><p class="display">${caption}</p><p class="muted small">${dayLabel(trip.days[0])} · Tokio</p></div></article>
@@ -162,7 +166,12 @@ function itineraryPage(id) {
         <h2 id="dia-titulo">${safe(active.title)}</h2><p>${safe(active.summary)}</p>
         ${active.note ? `<p class="muted small">${safe(active.note)}</p>` : ''}
         ${active.base ? `<p class="muted small">${safe(active.base)}</p>` : ''}
-        
+        ${active.planB ? `<details class="drawer day-variants">
+          <summary>Plan A y Plan B</summary>
+          <p><strong>Plan A</strong> · El horario que aparece en este día.</p>
+          <p><strong>Plan B</strong> · ${safe(active.planB.title)}</p>
+          <p class="muted small">${safe(active.planB.text)}</p>
+        </details>` : ''}
         ${order.length > 1 ? `<button class="btn order-toggle" data-action="edit-order" data-day="${active.id}" type="button" aria-pressed="${editing}">${editing ? 'Terminar de ordenar' : 'Editar orden'}</button>` : ''}
         ${order.length ? `<ol class="timeline">${order.map((index, position) => blockHTML(active.blocks[index],
           editing ? `<div class="order-actions">
@@ -173,7 +182,9 @@ function itineraryPage(id) {
           <button class="btn" type="button" data-place="${place.id}"${statusOf(place) === 'visited' ? ' data-visited="true"' : ''}>
             <span aria-hidden="true">${safe(statusOf(place) === 'visited' ? '✓' : place.icon)}</span> ${safe(place.title)}
           </button>`).join('')}</div>` : ''}
-        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,active.anchor),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}</div>
+        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,active.anchor),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}
+          <a class="btn" data-day-tickets="${safe(active.id)}" href="#a-mano/entradas/${safe(active.id)}" hidden></a>
+        </div>
       </article>
     </div>
   </div>`
@@ -300,47 +311,12 @@ function showPhrases() {
     `<div class="grid"><h3>${safe(name)}</h3>${buttons.join('')}</div>`).join('') || '<p class="small muted">No hay frases con esa búsqueda.</p>'
 }
 
-function preparePage() {
-  const photo = '<p class="muted small">Las fichas y las indicaciones del itinerario se guardan con los planos.</p>'
-  return `<div class="wrap">
-    ${pageHead('Instalación y modo avión','Prepara el viaje','Guarda la guía en cada celular antes de viajar. La prueba final es abrirla en modo avión.')}
-    <div class="prepare-grid grid two">
-      <section class="card"><h2>Guía sin conexión</h2>${photo}
-        <p id="offline-status" class="small" role="status"></p>
-        <progress id="offline-progress" aria-label="Archivos guardados" max="1" value="0"></progress>
-        <div class="actions"><button class="btn primary-button" type="button" data-action="download">Descargar para usar sin señal</button>
-        <button class="btn" type="button" data-action="verify">Verificar descarga</button></div>
-        <p class="small muted">${JAPON_OFFLINE.size} · Cuatro mapas, itinerario y fotos.</p>
-      </section>
-      <section class="card"><h2>Instalar en el celular</h2><ol>
-        <li><b>iPhone.</b> Abrir el enlace en Safari. Tocar <b>Compartir → Agregar a inicio</b>. Activar <b>Abrir como app web</b> si aparece.</li>
-        <li><b>Android.</b> Abrir en Chrome. En el menú, tocar <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
-        <li>Abrir la guía desde el ícono, volver a <b>Preparar</b> y tocar <b>Descargar para usar sin señal</b>.</li>
-      </ol><button ${installPrompt ? '' : 'hidden'} class="btn" type="button" data-action="install">Instalar guía</button></section>
-      <section class="card"><h2>Google Maps en Japón</h2>
-        <p>En la app Google Maps, toca tu perfil → <b>Mapas sin conexión → Seleccionar tu propio mapa</b>. Descarga un área para Tokio y las zonas de Kioto y Kansai que necesiten. Incluye Kawaguchiko si mantienen esa salida.</p>
-        <p class="small muted">Estas descargas quedan en Google Maps. Las rutas en transporte público, a pie y en bicicleta requieren conexión en Google Maps.</p>
-        <div>${out('Instrucciones de Google para iPhone','https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=es')}</div>
-      </section>
-      <section class="card" id="idiomas"><h2>Idiomas y voz</h2>
-        <p>Busca una de las ${trip.phrases.length} frases guardadas y escúchala en japonés si tu dispositivo tiene una voz local. Para traducir texto libre, usa Google Traductor o la app Traducir del iPhone con los idiomas descargados.</p>
-        <div class="actions">${btn('Abrir traductor de la guía','#traducir','primary-button')}
-        ${out('Abrir Google Traductor','https://translate.google.com/?sl=es&tl=ja&op=translate')}
-        ${out('Traducir en iPhone','https://support.apple.com/es-cl/guide/iphone/-iphd74cb450f/ios')}</div>
-        <div class="actions">${out('Descargar idiomas','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
-        ${out('Traducir por voz','https://support.google.com/translate/answer/6142468?co=GENIE.Platform%3DiOS&hl=es')}</div>
-        <details class="drawer"><summary>Frases listas para mostrar</summary><div class="grid">
-          <label class="field">Buscar una frase <input type="search" id="phrase-search" placeholder="Ej. cuenta, estación o seis"></label>
-          <div id="phrase-list" class="grid" aria-live="polite"></div>
-        </div></details>
-      </section>
-      <section class="card"><h2>Tu progreso</h2><p>Las visitas y los favoritos se guardan en este dispositivo. Puedes respaldarlos o moverlos a otro celular con un archivo JSON.</p>
-        <div class="actions"><button class="btn" type="button" data-action="export">Exportar progreso</button>
-        <button class="btn" type="button" data-action="import">Importar progreso</button>
-        <input type="file" id="import-file" accept=".json,application/json" hidden></div>
-        <p class="small muted">Al importar se combinan los registros. Para un mismo lugar se usa el estado del archivo.</p>
-      </section>
-      <section class="card" id="precios"><h2>Calculadora de yenes a pesos</h2>
+const rateField = () => `<label class="field">Pesos chilenos por ¥1 <input id="rate" type="number" inputmode="decimal" min="0.01" max="1000" step="any" value="${state.rate}"></label>`
+
+function calculatorPage() {
+  return `<div class="wrap tools-page">
+    ${pageHead('Herramientas del viaje','Calculadora de yenes a pesos','Convierte los precios con el tipo de cambio guardado en este dispositivo.')}
+      <section class="card calculator-card">
         <label class="field">Monto en yenes <input id="yen-amount" type="text" inputmode="decimal" maxlength="96" placeholder="Ej. (1.500 + 300) × 6"></label>
         <div class="calculator-keys" aria-label="Operaciones de la calculadora">
           ${[['+','Sumar'],['−','Restar'],['×','Multiplicar'],['÷','Dividir'],['(','Abrir paréntesis'],[')','Cerrar paréntesis'],['borrar','Borrar']].map(([key,label]) =>
@@ -348,10 +324,48 @@ function preparePage() {
         </div>
         <p id="calc-result-yen" class="small muted calc-result-yen" hidden></p>
         <output class="conversion-result" id="conversion-result" for="yen-amount rate" aria-live="polite"></output>
-        <label class="field">Pesos chilenos por ¥1 <input id="rate" type="number" inputmode="decimal" min="0.01" max="1000" step="any" value="${state.rate}"></label>
-        <p class="small muted">Funciona sin señal. El tipo de cambio inicial es la referencia de la planilla y lo puedes editar.</p>
+        ${rateField()}
+        <p class="small muted">Disponible sin conexión.</p>
       </section>
-      <section class="card"><h2>Pantalla</h2><label class="field">Tema<select id="theme">${options([['auto','Según el dispositivo'],['light','Claro'],['dark','Oscuro']],state.theme)}</select></label></section>
+  </div>`
+}
+
+const setting = (id, title, content) => `<details class="drawer setting" name="ajustes" id="${id}">
+  <summary>${title}</summary><div class="setting-body">${content}</div>
+</details>`
+
+function preparePage() {
+  return `<div class="wrap tools-page">
+    ${pageHead('Japón 2027','Preparar','Configura la guía en cada teléfono antes del viaje.')}
+    <div class="settings-list">
+      ${setting('sin-conexion','Guía sin conexión',`
+        <p id="offline-status" class="small" role="status"></p>
+        <progress id="offline-progress" aria-label="Archivos guardados" max="1" value="0"></progress>
+        <div class="actions"><button class="btn primary-button" type="button" data-action="download">Descargar para usar sin señal</button>
+        <button class="btn" type="button" data-action="verify">Verificar descarga</button></div>
+        <p class="small muted">${JAPON_OFFLINE.size} · Cuatro mapas, itinerario y fotos.</p>`)}
+      ${setting('instalar','Instalar en el celular',`<ol>
+        <li><b>iPhone.</b> Abre el enlace en Safari y toca <b>Compartir → Agregar a inicio</b>. Activa <b>Abrir como app web</b> si aparece.</li>
+        <li><b>Android.</b> En Chrome, toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
+        <li>Abre la guía desde el ícono y descárgala desde <b>Preparar → Guía sin conexión</b>.</li>
+      </ol><div><button ${installPrompt ? '' : 'hidden'} class="btn" type="button" data-action="install">Instalar guía</button></div>`)}
+      ${setting('mapas-offline','Descargar mapas de calles',`
+        <p>En la guía puedes guardar solo las zonas del viaje que necesites.</p>
+        <div class="actions">${btn('Abrir mapa de calles','#mapa-calles','primary-button')}
+        ${out('Instrucciones para Google Maps','https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=es')}</div>`)}
+      ${setting('idiomas','Idiomas y voz',`
+        <p>Descarga español → japonés, japonés → español o ambos. La lectura usa una voz local del teléfono.</p>
+        <div class="actions">${btn('Abrir traductor','#traducir','primary-button')}
+        ${out('Descargar idiomas en Google Traductor','https://support.google.com/translate/answer/6142473?co=GENIE.Platform%3DiOS&hl=es')}
+        ${out('Traducir en iPhone','https://support.apple.com/es-cl/guide/iphone/-iphd74cb450f/ios')}</div>`)}
+      ${setting('tipo-cambio','Tipo de cambio',`${rateField()}
+        <p class="small muted">Este valor se usa en la calculadora y en las fichas de los lugares.</p>`)}
+      ${setting('pantalla','Pantalla',`<label class="field">Tema<select id="theme">${options([['auto','Según el dispositivo'],['light','Claro'],['dark','Oscuro']],state.theme)}</select></label>`)}
+      ${setting('progreso','Respaldo del progreso',`
+        <p>Puedes respaldar tus visitas y favoritos o llevarlos a otro celular con un archivo JSON. Al importar se combinan los registros.</p>
+        <div class="actions"><button class="btn" type="button" data-action="export">Exportar progreso</button>
+        <button class="btn" type="button" data-action="import">Importar progreso</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden></div>`)}
     </div>
   </div>`
 }
@@ -380,15 +394,19 @@ function render(fromNavigation = false) {
   cleanPage = undefined
   document.body.dataset.screen = section
   const scrollTop = document.querySelector('.day-list')?.scrollLeft ?? 0
+  const nav = {'mapa-calles':'mapas',calculadora:'inicio','a-mano':'inicio'}[section] ?? section
   document.querySelectorAll('[data-nav]').forEach(link => {
-    if (link.dataset.nav === (section === 'mapa-calles' ? 'mapas' : section)) link.setAttribute('aria-current','page')
+    if (link.dataset.nav === nav) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
   const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,'mapa-calles':renderStreetMap,
-    traducir:renderTranslation,preparar:preparePage,creditos:creditsPage}
+    traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,creditos:creditsPage,'a-mano':renderPocket}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
   if (section === 'mapa-calles') cleanPage = mountStreetMap(root,trip,id,openPlace)
   if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases)
+  if (section === 'a-mano') cleanPage = mountPocket(root,id,anchor,trip.days,dayLabel)
+  const dayTickets = root.querySelector('[data-day-tickets]')
+  if (dayTickets) showDayTickets(dayTickets,dayTickets.dataset.dayTickets)
   renderPlaces()
   showPhrases()
   updateOffline()
@@ -405,13 +423,12 @@ function render(fromNavigation = false) {
     root.focus({preventScroll:true})
     window.scrollTo(0,0)
   }
-  if (section === 'preparar' && id === 'idiomas') {
-    const panel = document.querySelector('#idiomas')
-    panel.querySelector('details').open = true
-    panel.scrollIntoView({block:'start'})
-  }
-  if (section === 'preparar' && id === 'precios') {
-    document.querySelector('#precios').scrollIntoView({block:'start'})
+  if (section === 'preparar' && id) {
+    const panel = document.getElementById(id)
+    if (panel?.classList.contains('setting')) {
+      panel.open = true
+      panel.scrollIntoView({block:'start'})
+    }
   }
 }
 
