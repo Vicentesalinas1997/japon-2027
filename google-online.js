@@ -13,149 +13,138 @@ function rememberAccount(email) {
   try { localStorage.setItem(accountKey,email.slice(0,254)) } catch {}
 }
 
-function openGoogle(choose = false, force = false) {
-  // On iOS, Safari may report the opener as closed after focus returns to the
-  // installed app even though the authenticated Apps Script frame is alive.
-  // The frame handshake is the reliable signal for reusing that session.
-  // A cross-origin WindowProxy can report `closed` incorrectly on iOS/PWA.
-  // Once the authenticated frame has answered its handshake, keep reusing it.
-  if (!choose && !force && connection?.frame) return connection
-  if (!choose && !force && connection) {
-    if (!connection.frame) { try { connection.popup.focus() } catch {} }
-    return connection
-  }
+function openGoogle(choose) {
   const session = crypto.randomUUID()
   const url = new URL(endpoint)
   url.search = new URLSearchParams({session,origin:location.origin})
   const email = rememberedAccount()
   if (email && !choose) {
-    // Let Google skip its account chooser when this device has already picked an account.
     url.searchParams.set('authuser',email)
     url.searchParams.set('login_hint',email)
   }
   const chooser = new URL('https://accounts.google.com/AccountChooser')
   chooser.searchParams.set('continue',url.href)
-  const popup = window.open(choose ? chooser.href : url.href,'japon-google','popup,width=450,height=640')
+  const popup = window.open(choose ? chooser.href : url.href,'japon-google')
   if (!popup) throw Error('popup')
-  connection?.ready.dispatchEvent(new Event('replaced'))
-  connection = {popup,session,ready:new EventTarget(),frame:null,origin:null,email:''}
+  connection?.events.dispatchEvent(new Event('replaced'))
+  const active = {session, events:new EventTarget(), phase:'connecting', frame:null, origin:null, email:''}
+  connection = active
+  setTimeout(() => {
+    if (connection === active && active.phase === 'connecting') {
+      failConnection(active,'sign-in')
+    }
+  },90000)
   announceAccount()
-  return connection
+}
+
+function failConnection(active, error) {
+  active.phase = 'failed'
+  active.error = error
+  active.events.dispatchEvent(new Event('failed'))
+  announceAccount()
 }
 
 window.addEventListener('message',event => {
   const {data,source,origin} = event
-  if (!connection || !data || data.session !== connection.session) return
-  if (!source || !/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$/.test(origin)) return
+  const active = connection
+  if (!active || !data || data.session !== active.session || !source) return
+  if (!/^https:\/\/(?:[a-z0-9-]+\.)*googleusercontent\.com$/.test(origin)) return
+  if (active.frame && (source !== active.frame || origin !== active.origin)) return
   if (data.type === 'japon-google-ready') {
-    if (connection.frame && (source !== connection.frame || origin !== connection.origin)) return
-    connection.frame = source
-    connection.origin = origin
-    connection.email = typeof data.email === 'string' ? data.email.slice(0,254) : ''
-    rememberAccount(connection.email)
-    connection.pingResolve?.()
-    connection.ready.dispatchEvent(new Event('connected'))
+    active.frame = source
+    active.origin = origin
+    active.email = typeof data.email === 'string' ? data.email.slice(0,254) : ''
+    active.phase = 'ready'
+    rememberAccount(active.email)
+    active.events.dispatchEvent(new Event('ready'))
     announceAccount()
-  } else if (source === connection.frame && origin === connection.origin && data.type === 'japon-google-reply') {
-    pending.get(data.id)?.(data.result)
+  } else if (data.type === 'japon-google-status' && active.phase !== 'ready') {
+    failConnection(active,data.error || 'unavailable')
+  } else if (source === active.frame && ['japon-google-ack','japon-google-reply'].includes(data.type)) {
+    pending.get(data.id)?.(data)
   }
 })
 
 function waitForGoogle(active, signal) {
-  if (active.frame) return Promise.resolve()
+  if (signal.aborted) return Promise.reject(Error('cancelled'))
+  if (active.phase === 'ready') return Promise.resolve()
+  if (active.phase === 'failed') return Promise.reject(Error(active.error))
   return new Promise((resolve,reject) => {
-    function finish(error) {
-      clearInterval(interval)
-      clearTimeout(timeout)
-      active.ready.removeEventListener('connected',onConnected)
-      active.ready.removeEventListener('replaced',onAbort)
-      signal.removeEventListener('abort',onAbort)
-      if (error) reject(error)
+    const events = new AbortController()
+    const finish = error => {
+      events.abort()
+      if (error) reject(Error(error))
       else resolve()
     }
-    const onConnected = () => finish()
-    const onAbort = () => finish(Error('cancelled'))
-    const interval = setInterval(() => {
-      if (active.frame?.closed || (!active.frame && active.popup.closed)) finish(Error('sign-in'))
-    },500)
-    const timeout = setTimeout(() => finish(Error('sign-in')),120000)
-    if (signal.aborted) {onAbort();return}
-    active.ready.addEventListener('connected',onConnected,{once:true})
-    active.ready.addEventListener('replaced',onAbort,{once:true})
-    signal.addEventListener('abort',onAbort,{once:true})
-  })
-}
-
-function pingGoogle(active, signal) {
-  if (!active.frame || !active.origin) return Promise.reject(Error('sign-in'))
-  return new Promise((resolve,reject) => {
-    let settled = false
-    const timeout = setTimeout(() => finish(Error('sign-in')),6000)
-    function finish(error) {
-      if (settled) return
-      settled = true
-      clearTimeout(timeout)
-      signal.removeEventListener('abort',onAbort)
-      if (active.pingResolve === onReply) active.pingResolve = undefined
-      if (error) reject(error)
-      else resolve()
-    }
-    const onReply = () => finish()
-    const onAbort = () => finish(Error('cancelled'))
-    active.pingResolve = onReply
-    if (signal.aborted) {onAbort();return}
-    signal.addEventListener('abort',onAbort,{once:true})
-    try {
-      active.frame.postMessage({type:'japon-google-ping',session:active.session},active.origin)
-    } catch {finish(Error('sign-in'))}
+    const options = {once:true, signal:events.signal}
+    active.events.addEventListener('ready',() => finish(),options)
+    active.events.addEventListener('failed',() => finish(active.error),options)
+    active.events.addEventListener('replaced',() => finish('cancelled'),options)
+    signal.addEventListener('abort',() => finish('cancelled'),options)
   })
 }
 
 export async function consultGoogle(request, signal) {
-  const hasLiveFrame = Boolean(connection?.frame)
-  const hasPendingLogin = connection && !connection.popup.closed && !connection.frame
-  // Reuse an authenticated frame for every request in this app session. If
-  // iOS discarded the page context, resume once with the stored account hint.
-  const active = hasLiveFrame || hasPendingLogin ? connection : openGoogle()
+  const active = connection
+  if (!active) throw Error('sign-in')
   await waitForGoogle(active,signal)
-  if (signal.aborted) throw Error('cancelled')
-  try { await pingGoogle(active,signal) }
-  catch (error) {
-    if (error.message === 'cancelled') throw error
-    if (connection === active) {connection = undefined;announceAccount()}
-    throw Error('sign-in')
-  }
+  if (signal.aborted || active !== connection) throw Error('cancelled')
   return new Promise((resolve,reject) => {
     const id = crypto.randomUUID()
+    const events = new AbortController()
+    const retries = []
+    let acknowledged = false
+    let settled = false
+    let deadline
     function finish(error,result) {
+      if (settled) return
+      settled = true
       pending.delete(id)
-      clearTimeout(timeout)
-      active.ready.removeEventListener('replaced',onAbort)
-      signal.removeEventListener('abort',onAbort)
+      retries.forEach(clearTimeout)
+      clearTimeout(deadline)
+      events.abort()
       if (error) reject(Error(error))
       else resolve(result)
     }
-    const onAbort = () => finish('cancelled')
-    const timeout = setTimeout(() => finish('unavailable'),25000)
-    pending.set(id,result => finish(result?.error,result))
-    active.ready.addEventListener('replaced',onAbort,{once:true})
-    signal.addEventListener('abort',onAbort,{once:true})
-    try {
-      active.frame.postMessage({type:'japon-google-request',session:active.session,id,request},active.origin)
-    } catch {
-      finish('sign-in')
+    function send() {
+      if (acknowledged || settled) return
+      try {
+        active.frame.postMessage({type:'japon-google-request',session:active.session,id,request},active.origin)
+      } catch {
+        finish('sign-in')
+        if (connection === active) failConnection(active,'sign-in')
+      }
     }
+    pending.set(id,message => {
+      if (message.type === 'japon-google-ack') {
+        if (acknowledged) return
+        acknowledged = true
+        clearTimeout(deadline)
+        deadline = setTimeout(() => finish('reply-timeout'),22000)
+      } else {
+        finish(message.result?.error,message.result)
+      }
+    })
+    const options = {once:true, signal:events.signal}
+    active.events.addEventListener('replaced',() => finish('cancelled'),options)
+    signal.addEventListener('abort',() => finish('cancelled'),options)
+    if (signal.aborted) {finish('cancelled');return}
+    deadline = setTimeout(() => {
+      finish('sign-in')
+      if (connection === active) failConnection(active,'sign-in')
+    },11000)
+    retries.push(setTimeout(send,1400),setTimeout(send,4000))
+    send()
   })
 }
 
-export function googleIsConnected() {
-  return Boolean(connection?.frame)
-}
+export const googleCanConsult = () => ['ready','connecting'].includes(connection?.phase)
 
 export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
-  if (error.message === 'sign-in') return 'La pestaña de Google ya no respondió. Toca “Conectar Google” para renovar la conexión y vuelve a traducir.'
+  if (error.message === 'sign-in') return 'Google dejó de responder. Toca “Conectar Google” para retomar la traducción.'
+  if (error.message === 'reply-timeout') return 'Google recibió la frase y tardó demasiado en responder. Puedes volver a traducir.'
   if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
   if (error.message === 'unavailable') return 'La cuenta se conectó, pero Google no devolvió la traducción. Deja abierta la pestaña de Google y vuelve a intentar; si se repite, cambia a Local.'
   return ''
@@ -168,20 +157,26 @@ export function googleAccountRow() {
   </div>`
 }
 
-export function mountGoogleAccount(panel,signal) {
+export function mountGoogleAccount(panel,signal,onConnect) {
   const row = panel.querySelector('[data-google-account]')
   const status = row.querySelector('[data-google-identity]')
   const button = row.querySelector('button')
   function refresh() {
     const saved = rememberedAccount()
-    status.textContent = connection?.frame ?
-      `${connection.email || 'Cuenta de Google'} · sesión activa` : saved ?
-      `${saved} · cuenta guardada; conecta Google para esta sesión` : 'Cuenta de Google sin conectar'
-    button.textContent = connection?.frame ? 'Cambiar cuenta' : 'Conectar Google'
+    const phase = connection?.phase
+    const name = connection?.email || saved || 'Cuenta de Google'
+    if (phase === 'ready') status.textContent = `${name} · traductor conectado`
+    else if (phase === 'connecting') status.textContent = 'Verificando el traductor con tu cuenta de Google…'
+    else if (phase === 'failed') status.textContent = googleError(Error(connection.error))
+    else status.textContent = saved ? `${name} · cuenta guardada` : 'Cuenta de Google sin conectar'
+    button.textContent = phase === 'ready' ? 'Cambiar cuenta' : 'Conectar Google'
+    button.disabled = phase === 'connecting'
   }
   button.addEventListener('click',() => {
-    try {openGoogle(Boolean(connection?.frame),!connection?.frame)}
-    catch (error) {status.textContent=googleError(error)}
+    try {
+      openGoogle(connection?.phase === 'ready')
+      onConnect?.()
+    } catch (error) {status.textContent=googleError(error)}
   },{signal})
   accounts.addEventListener('change',refresh,{signal})
   window.addEventListener('focus',refresh,{signal})
