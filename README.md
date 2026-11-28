@@ -1,6 +1,6 @@
 # Japón 2027 · Guía de viaje familiar
 
-Primera versión funcional. Incluye cuatro mapas ilustrados, seis destinos, fichas de lugares, itinerario por día, reservas por revisar, frases en japonés y respaldo del progreso. Funciona como sitio estático y usa los recursos del propio sitio para el modo avión. No requiere API, tarjeta, período de prueba, base de datos ni cuenta para los viajeros.
+La guía incluye cuatro mapas ilustrados, seis destinos, fichas, itinerario por día, frases en japonés y respaldo del progreso. La guía y las herramientas locales se pueden usar sin cuenta tras guardarlas. Las consultas online usan la cuenta de Google de cada viajero con las cuotas gratuitas de Apps Script.
 
 ## Abrir en este computador
 
