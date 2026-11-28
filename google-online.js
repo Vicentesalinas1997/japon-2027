@@ -20,8 +20,8 @@ function openGoogle(choose = false) {
   // A cross-origin WindowProxy can report `closed` incorrectly on iOS/PWA.
   // Once the authenticated frame has answered its handshake, keep reusing it.
   if (!choose && connection?.frame) return connection
-  if (!choose && connection && !connection.popup.closed) {
-    if (!connection.frame) connection.popup.focus()
+  if (!choose && connection) {
+    if (!connection.frame) { try { connection.popup.focus() } catch {} }
     return connection
   }
   const session = crypto.randomUUID()
@@ -118,7 +118,7 @@ export async function consultGoogle(request, signal) {
 export function googleError(error) {
   if (error.message === 'quota') return 'Se alcanzó el límite temporal de Google. Cambia a Local o vuelve a intentarlo cuando se renueve.'
   if (error.message === 'popup') return 'Permite abrir la ventana de Google y vuelve a intentarlo.'
-  if (error.message === 'sign-in') return 'Inicia sesión en la ventana de Google. Si la cerraste, vuelve a tocar el botón de consulta.'
+  if (error.message === 'sign-in') return 'La conexión de Google se cerró. Toca “Cambiar cuenta” una vez para abrirla de nuevo.'
   if (error.message === 'cancelled') return 'Vuelve a consultar con la cuenta que elijas.'
   return ''
 }
