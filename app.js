@@ -1,5 +1,6 @@
-import './offline.js?v=49'
-import { mountStreetMap, renderStreetMap } from './street-maps.js'
+import './offline.js?v=50'
+import { findPlaces } from './place-search.js?v=50'
+import { mountStreetMap, renderStreetMap } from './street-maps.js?v=50'
 import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
 import { evaluateYen } from './yen-calculator.js'
 import { mountPocket, renderPocket, showDayTickets } from './pocket.js'
@@ -38,7 +39,7 @@ const photoCredit = [
 let trip, byPlace, byDay, byMap, byCity, state
 let offline = {available:false,count:0,total:0,busy:false,message:''}
 let toastTimer
-let filters = {city:'',query:'',day:'',category:'',status:''}
+let filters = {city:'',query:'',day:'',category:''}
 let activePlace
 let installPrompt
 let pendingWorker
@@ -60,7 +61,7 @@ const itineraryGroups = () => trip.maps.flatMap(map => map.phases?.length
   : [{id:map.id,name:map.name,map,days:trip.days.filter(day => day.map === map.id)}])
 const itineraryGroupOf = day => day.phase ?? day.map
 const mapAnchorForDay = day => day.dest.includes('tokio') ? `dia-${Number(day.id.split('-').at(-1))}` : day.anchor
-const mapAnchorForPlace = place => place.dest === 'tokio' ? `dia-${Number(place.day.split('-').at(-1))}` : place.anchor
+const mapAnchorForPlace = place => 'lugar-' + place.id
 const placeCategories = place => [place.category,...(place.otherCategories ?? [])]
 const statusOf = place => state.marks[place.id] ?? 'pending'
 const favorite = place => state.favorites.includes(place.id)
@@ -245,56 +246,51 @@ function itineraryPage(id) {
 
 function mapPage(id) {
   const city = byCity.get(id)
-  if (filters.city !== (city?.id ?? '')) filters = {city:city?.id ?? '',query:'',day:'',category:'',status:''}
   const maps = city ? trip.maps.filter(map => map.dest.includes(city.id)) : trip.maps
   const dayOptions = trip.days.filter(day => !city || day.dest.includes(city.id))
+  const categories = [...new Set(trip.places.filter(place => !city || place.dest === city.id).flatMap(placeCategories))]
+    .sort((a,b) => a.localeCompare(b,'es'))
+  filters.city = city?.id ?? ''
+  if (!dayOptions.some(day => day.id === filters.day)) filters.day = ''
+  if (!categories.includes(filters.category)) filters.category = ''
   return `<div class="wrap">
     ${pageHead('Mapas ilustrados',city?.name ?? 'Mapas y lugares','Abre un plano para ampliar, desplazar y tocar sus puntos. Aquí puedes buscar lugares y guardar tu progreso.')}
     <div class="actions tool-link-row">${btn('Abrir mapa de calles','#mapa-calles','primary-button')}</div>
     <nav class="tabs" aria-label="Filtrar por destino">${[['','Todos'],...trip.destinations.map(city => [city.id,city.name])].map(([key,title]) =>
       `<a class="btn tab" href="#mapas${key ? '/'+key : ''}"${key === filters.city ? ' aria-current="page"' : ''}>${safe(title)}</a>`).join('')}</nav>
     <section class="map-section grid ${maps.length === 1 ? 'one' : 'two'}" aria-label="Planos">${maps.map(map => `<article class="card map-card">
-      ${mapCover(map.id)}
+      ${mapCover(map)}
       <p class="kicker">${safe(map.dates)}</p><h3>${safe(map.name)}</h3>
       <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(absolute(map.file))}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
     </article>`).join('')}</section>
     <section class="section" aria-labelledby="lugares-titulo">
       <div class="section-head"><h2 id="lugares-titulo">Lugares</h2></div>
       <div class="filters" role="search" aria-label="Buscar lugares">
-        <label>Nombre<input id="f-query" type="search" placeholder="Asakusa, Nintendo…" value="${safe(filters.query)}"></label>
+        <label>Nombre<input id="f-query" type="search" placeholder="Asakusa, Nintendo…" autocomplete="off" enterkeyhint="search" value="${safe(filters.query)}"></label>
         <label>Día<select id="f-day">${options([['','Todos los días'],...dayOptions.map(day => [day.id,dayLabel(day)+' · '+day.title])],filters.day)}</select></label>
-        <label>Categoría<select id="f-category">${options([['','Todas'],...[...new Set(trip.places.filter(place => !city || place.dest === city.id).flatMap(placeCategories))].sort((a,b) => a.localeCompare(b,'es')).map(value => [value,value])],filters.category)}</select></label>
+        <label>Categoría<select id="f-category">${options([['','Todas'],...categories.map(value => [value,value])],filters.category)}</select></label>
       </div>
-      <p id="results-count" class="muted small" role="status"></p>
+      <div class="search-feedback"><p id="results-count" class="muted small" role="status"></p>
+      <button type="button" class="btn" data-action="clear-place-search" hidden>Limpiar búsqueda</button></div>
       <div id="results" class="results grid two"></div>
     </section>
   </div>`
 }
 
-function mapCover(id) {
-  const illustrated = {
-    kioto: ['kyoto', 'temple', 'gate'],
-    kansai: ['kansai', 'castle', 'waterfront']
-  }[id]
-  if (!illustrated) return `<div class="cover"><img src="media/map-${id}.jpg" alt="" loading="lazy"></div>`
-  const [base, left, right] = illustrated
-  return `<div class="cover cartographic-cover ${base}">
-    <img src="${safe(absolute(`media/${base}-atlas-base.svg`))}" alt="" loading="lazy">
-    <span class="cover-art ${left}" aria-hidden="true"></span>
-    <span class="cover-art ${right}" aria-hidden="true"></span>
-  </div>`
+function mapCover(map) {
+  const cover = absolute(map.file) + '#vista-previa'
+  return `<a class="cover cover-${safe(map.id)}" href="${safe(mapHref(map))}" aria-label="Abrir plano de ${safe(map.name)}">
+    <iframe src="${safe(cover)}" title="Vista previa de ${safe(map.name)}" loading="lazy" tabindex="-1" inert aria-hidden="true"></iframe>
+  </a>`
 }
 function renderPlaces() {
   const list = document.querySelector('#results')
   if (!list) return
-  const cities = filters.city ? [filters.city] : trip.destinations.map(city => city.id)
-  const term = keyFor(filters.query.trim())
-  const items = trip.places.filter(place => {
-    const day = byDay.get(place.day)
-    return cities.includes(place.dest) && (!filters.day || place.day === filters.day) &&
-      (!filters.category || placeCategories(place).includes(filters.category)) &&
-      (!term || keyFor([place.title,place.description,day?.title,byCity.get(place.dest).name].join(' ')).includes(term))
-  })
+  const eligible = trip.places.filter(place => (!filters.city || place.dest === filters.city)
+    && (!filters.day || place.day === filters.day)
+    && (!filters.category || placeCategories(place).includes(filters.category)))
+  const items = findPlaces(eligible, filters.query, place => byDay.get(place.day)?.title)
+  document.querySelector('[data-action="clear-place-search"]').hidden = !filters.query && !filters.day && !filters.category
   document.querySelector('#results-count').textContent = `${items.length} ${items.length === 1 ? 'lugar' : 'lugares'}`
   list.innerHTML = items.map(place => {
     const day = byDay.get(place.day)
@@ -304,7 +300,7 @@ function renderPlaces() {
       <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(schedule)}</small></span></button>
       <button class="star" type="button" data-fav="${place.id}" aria-label="Favorito · ${safe(place.title)}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'}</button>
     </article>`
-  }).join('') || '<p class="muted">No encontramos lugares con esos filtros.</p>'
+  }).join('') || '<p class="muted">Prueba con un nombre más corto o limpia la búsqueda.</p>'
 }
 
 function googleMap(place) {
@@ -811,6 +807,12 @@ document.addEventListener('click',event => {
   }
   else {
     const handlers = {
+      'clear-place-search':() => {
+        Object.assign(filters,{query:'',day:'',category:''})
+        for (const id of ['f-query','f-day','f-category']) document.getElementById(id).value = ''
+        renderPlaces()
+        document.getElementById('f-query').focus()
+      },
       download:downloadOffline,
       verify:() => verifyOffline(true),
       'check-update':() => checkGuideUpdate(button),
@@ -850,9 +852,16 @@ root.addEventListener('input',event => {
   else if (event.target.matches('[data-flight-ref]')) saveFlightRef(event.target)
   else if (event.target.id === 'yen-amount' || event.target.id === 'rate') updateConversion()
 })
+root.addEventListener('keydown',event => {
+  if (event.target.id !== 'f-query' || event.key !== 'Enter' || event.isComposing || !filters.query.trim()) return
+  const first = document.querySelector('#results .place-open')
+  if (!first) return
+  event.preventDefault()
+  first.click()
+})
 document.addEventListener('change',event => {
   const {id,value} = event.target
-  const filter = {'f-day':'day','f-category':'category','f-status':'status'}[id]
+  const filter = {'f-day':'day','f-category':'category'}[id]
   if (filter) {
     filters[filter] = value
     renderPlaces()

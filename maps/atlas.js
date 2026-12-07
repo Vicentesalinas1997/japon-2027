@@ -1,8 +1,22 @@
+import '../offline.js?v=50'
+import { findPlaces } from '../place-search.js?v=50'
+import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atlas-layout.js?v=50'
+
 (() => {
   const $ = selector => document.querySelector(selector)
   const id = document.body.dataset.atlas
   const layout = atlasLayouts[id]
   const tokyo = id === 'tokio'
+  const embedded = window.self !== window.top
+  const preview = embedded && location.hash === '#vista-previa'
+  if (preview) document.body.classList.add('atlas-preview')
+  if (embedded && !preview && document.referrer) {
+    const guide = new URL(document.referrer)
+    if (guide.origin === location.origin) {
+      guide.hash = 'mapas'
+      $('.atlas-title a').href = guide.href
+    }
+  }
   const stage = $('#stage')
   const world = $('#world')
   const panel = $('#panel')
@@ -11,7 +25,7 @@
   const cards = $('#cards')
   const width = 1320
   const height = id === 'kioto' ? 880 : 720
-  const colors = ['#a64d42','#366685','#397b60','#785494','#a26427','#a44866','#5659a5','#4d7143','#166784','#9e521e','#207477','#60478e']
+  const colors = ['#a13b36','#275d83','#246b4d','#6c448e','#8c511b','#983657','#4c468e','#43642f','#125c79','#873f19','#166867','#55367d']
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[char])
@@ -29,6 +43,7 @@
   let view = {x:0,y:0,z:1}
   let minZoom = 1
   let section = 'days'
+  let placeQuery = ''
   let places, days, extras
   let selectedDay
   let pointerStart
@@ -273,6 +288,20 @@
     applyView()
   }
 
+  function showOnMap(place) {
+    const marker = world.querySelector('[data-place="'+CSS.escape(place.id)+'"]')
+    const point = mapPositions.get(place.id)
+    if (marker && point) {
+      selectDay(days.find(day => day.number === Number(marker.dataset.markerDay)))
+      const [x,y] = point
+      const z = Math.max(view.z, minZoom*2.5)
+      viewPreset = null
+      view = {z, x:(width/2-x)*z, y:(height/2-y)*z}
+      applyView()
+    }
+    showPlace(place)
+  }
+
   const buttons = (items,day) => items.map((place,index)=>'<button class="place-row" type="button" data-place="'+esc(place.id)+'"'
     +(day?' data-context-day="'+day.number+'"><span class="step-number">'+(index+1)+'</span>':'>')
     +artwork(place)+'<span class="place-row-name">'+esc(place.title)+'</span><b aria-hidden="true">›</b></button>').join('')
@@ -281,20 +310,43 @@
       +'<b>'+esc((index+1)+' → '+(index+2)+' · '+short(day.stops[index])+' → '+short(end))+'</b>'
       +'<small>'+esc(describeLeg(day,index))+'</small></button>').join('')
   }
-  function renderPanel() {
-    $('#sections').innerHTML = (tokyo
-      ? [['days','Todos'],['phase1','Fase 1'],['phase2','Fase 2'],['extras','Extras']]
-      : [['days','Días'],['extras','Extras']])
-      .map(([value,label])=>'<button type="button" data-section="'+value+'" aria-pressed="'+(section===value)+'">'+label+'</button>').join('')
-    if (section==='places') {
-      cards.innerHTML = '<label class="search">Buscar lugar<input type="search" placeholder="Ej. templo, museo, estación"></label><div id="results">'+buttons([...places.values()])+'</div>'
-      cards.querySelector('input').addEventListener('input',event=>{
-        const normal = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
-        const query = normal(event.target.value.trim())
-        $('#results').innerHTML = buttons([...places.values()].filter(place=>normal(place.title+' '+place.category).includes(query))) || '<p>No encontramos ese lugar.</p>'
-      })
-      return
+  function renderPlaceSearch() {
+    cards.innerHTML = '<div class="search" role="search"><label for="place-query">Buscar lugar</label>'
+      +'<div class="search-field"><input id="place-query" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ej. templo, Nintendo, estación">'
+      +'<button type="button" class="clear-search" aria-label="Limpiar búsqueda" hidden>×</button></div></div>'
+      +'<p id="place-count" class="map-method" role="status"></p><div id="results"></div>'
+    const input = $('#place-query')
+    const clear = cards.querySelector('.clear-search')
+    const results = $('#results')
+    input.value = placeQuery
+    const update = () => {
+      placeQuery = input.value
+      const matches = findPlaces(places.values(), placeQuery)
+      clear.hidden = !placeQuery
+      $('#place-count').textContent = matches.length + (matches.length === 1 ? ' lugar' : ' lugares')
+      results.innerHTML = matches.map(place =>
+        '<button type="button" class="place-row" data-place="'+esc(place.id)+'" data-search-result>'
+        +artwork(place)+'<span class="place-row-name">'+esc(place.title)+'<small>'+esc(place.category || '')+'</small></span>'
+        +'<b aria-hidden="true">›</b></button>'
+      ).join('') || '<p>Prueba con un nombre más corto o una categoría.</p>'
     }
+    input.addEventListener('input', update)
+    input.addEventListener('keydown', event => {
+      const first = results.querySelector('button')
+      if (event.key !== 'Enter' || event.isComposing || !input.value.trim() || !first) return
+      event.preventDefault()
+      first.click()
+    })
+    clear.addEventListener('click', () => { input.value = ''; update(); input.focus() })
+    update()
+  }
+  function renderPanel() {
+    const tabs = tokyo
+      ? [['days','Todos'],['phase1','Fase 1'],['phase2','Fase 2'],['extras','Extras']]
+      : [['days','Días'],['extras','Extras']]
+    $('#sections').innerHTML = [...tabs,['places','Lugares']]
+      .map(([value,label])=>'<button type="button" data-section="'+value+'" aria-pressed="'+(section===value)+'">'+label+'</button>').join('')
+    if (section==='places') { renderPlaceSearch(); return }
     if (section==='extras') {
       cards.innerHTML = (tokyo?'<details class="day-card" style="--tone:#207477"><summary>'+artwork({title:'Fuji'})+'<span><strong>Fuji y Kawaguchiko</strong><small>Mar 16 feb · día 11</small></span></summary><div class="card-content"><p>Excursión fuera de Tokio. Abran el recuadro para ver el orden de las paradas y el plan del día.</p><button type="button" data-extra="fuji">Ampliar excursión</button></div></details>':'')
         +extras.map(place=>'<details class="day-card" style="--tone:#986349"><summary>'+artwork(place)+'<span><strong>'+esc(place.title)+'</strong><small>'+esc(place.category)+'</small></span></summary><div class="card-content"><p>'+esc(place.description || place.note || '')+'</p><button type="button" data-place="'+esc(place.id)+'">Abrir ficha</button></div></details>').join('')
@@ -303,17 +355,20 @@
     const visible = days.filter(day=>section==='days'||(section==='phase1')===(day.number<=5))
     cards.innerHTML = visible.map(day=>'<details class="day-card" data-card="'+day.number+'" style="--tone:'+day.color+'">'
       +'<summary><span class="day-card-title"><strong>'+day.number+' · '+esc(day.title)+'</strong><small>'+esc(date(day))+(tokyo?' · Fase '+(day.number<=5?'1':'2'):'')+'</small></span>'
-      +'<span class="day-art-strip" aria-hidden="true">'+day.stops.map(place=>artwork(place)).join('<i>›</i>')+'</span></summary>'
-      +'<div class="card-content"><p>'+esc(day.summary || day.note || '')+'</p><div class="day-actions"><button type="button" data-focus="'+day.number+'">'+(tokyo&&day.number===11?'Ampliar excursión':'Centrar recorrido')+'</button><button type="button" data-day="'+day.number+'">Ver horarios</button></div>'
+      +'<span class="day-art-strip" aria-hidden="true">'+day.stops.map(place=>artwork(place)).join('<i>›</i>')+'</span>'
+      +'<span class="day-card-summary">'+esc((day.summary || day.note || '').replace(/^\p{L}{3} \d{1,2} · /u,''))+'</span></summary>'
+      +'<div class="card-content"><div class="day-actions"><button type="button" data-focus="'+day.number+'">'+(tokyo&&day.number===11?'Ampliar excursión':'Centrar recorrido')+'</button><button type="button" data-day="'+day.number+'">Ver horarios</button></div>'
       +buttons(day.stops,day)+(day.stops.length>1?'<details class="leg-list"><summary>Distancias y traslados</summary>'+legButtons(day)+'</details>':'')+'</div></details>').join('')
     updateDayCards()
   }
   function openPanel(value, nextSection) {
-    if (value && nextSection) { section = nextSection; renderPanel() }
+    if (!places) return
+    if (value && nextSection && section !== nextSection) { section = nextSection; renderPanel() }
     document.body.classList.toggle('panel-open',value)
     panel.inert = !value
     $('#shade').hidden = !value
     toggle.setAttribute('aria-expanded',String(value))
+    if (value && nextSection === 'places') $('#place-query')?.focus({preventScroll:true})
     if (!value && panel.contains(document.activeElement)) toggle.focus({preventScroll:true})
   }
   function show(title,content) {
@@ -367,9 +422,18 @@
     const control = event.target.closest('[data-place],[data-day],[data-focus],[data-extra],[data-view],[data-section],[data-leg]')
     if (!control || event.defaultPrevented) return
     const action = control.dataset
-    if (action.section) { section = action.section; renderPanel(); return }
+    if (action.section) {
+      openPanel(true, action.section)
+      if (action.section !== 'places') $('#sections button[aria-pressed=true]')?.focus({preventScroll:true})
+      return
+    }
     if (action.extra==='fuji') { showFuji(days.find(day=>day.number===11)); return }
     if (action.place && places.has(action.place)) {
+      if ('searchResult' in action) {
+        openPanel(false)
+        showOnMap(places.get(action.place))
+        return
+      }
       const number=Number(action.markerDay || action.contextDay)
       if (number) selectDay(days.find(day=>day.number===number))
       showPlace(places.get(action.place))
@@ -480,6 +544,8 @@
   function goToHash() {
     const hash=location.hash.slice(1)
     if(!hash||hash==='mapa') return
+    const place = hash.startsWith('lugar-') && places.get(hash.slice('lugar-'.length))
+    if (place) { showOnMap(place); return }
     const number=hash.match(/^(?:dia-|day|d)(\d+)$/)?.[1]
     const wanted=legacy.get(hash)
     const day=days.find(item=>item.anchor===hash || (number&&item.number===Number(number)))
@@ -519,12 +585,14 @@
     extras=[...places.values()].filter(place=>place.optional||(!planned.has(place.id)&&place.id!=='kansai-kobe'))
     $('#dates').textContent=layout.subtitle
     draw()
-    renderPanel()
     reset()
-    requestAnimationFrame(goToHash)
-    window.addEventListener('hashchange',goToHash)
+    if (!preview) {
+      renderPanel()
+      requestAnimationFrame(goToHash)
+      window.addEventListener('hashchange',goToHash)
+    }
   }).catch(()=>{$('#error').hidden=false})
-  if (window.self === window.top && 'serviceWorker' in navigator) {
+  if (!embedded && 'serviceWorker' in navigator) {
     const workers = navigator.serviceWorker
     const previous = workers.controller
     workers.addEventListener('controllerchange', () => {

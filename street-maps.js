@@ -1,5 +1,6 @@
 import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
 import { connectionButtons, connectionMode } from './google-online.js'
+import { findPlaces } from './place-search.js?v=50'
 
 let mapProtocol
 const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#547130']
@@ -16,7 +17,7 @@ export function renderStreetMap() {
         <label class="field">Buscar lugar o dirección<input type="search" id="street-place-query" maxlength="180" placeholder="Ej. cafetería, museo o estación" required></label>
         <button class="btn primary-button" type="submit">Buscar en el mapa</button>
       </form>
-      <p class="small muted">La búsqueda manual consulta OpenStreetMap. Elige un resultado para guardarlo como punto y agregarlo a las rutas.</p>
+      <p class="small muted">Al escribir verás lugares de la zona. Toca Buscar en el mapa para consultar otras direcciones en OpenStreetMap.</p>
       <div id="street-place-results" class="street-place-results small" role="status" aria-live="polite"></div>
       <div class="route-map-shell" id="route-map-shell">
         <div class="google-map-toolbar"><button class="btn" id="street-map-full" type="button" aria-pressed="false">Pantalla completa</button></div>
@@ -94,7 +95,6 @@ function mapStyle(archiveKey) {
   }
 }
 
-const compare = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
 const closeTo = (c,b) => c[1] >= b[0] && c[1] <= b[2] && c[0] >= b[1] && c[0] <= b[3]
 const customPointsKey = 'japon-2027-puntos-personales-v1'
 function loadCustomPoints() {
@@ -120,7 +120,8 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   let regions, cache, map, routeMap, mode, markers = [], routeMarkers=[], myLocation, mapReady, routeMapReady=false, activePlace, busy=false, viewToken=0
   let customPoints=loadCustomPoints(), editingPointId='', placingPoint=false, selectedPointCoords
   let activeRoute, routeBusy=false, lastRouteRequest=0, lastPlaceSearch=0, placeBusy=false
-  let placeSearchTimer, placeSearchSeq=0, lastPlaceQuery='', lastPlaceResults=[]
+  let placeSearchSeq=0
+  const searchCache=new Map()
   const current=()=>regions?.find(r=>r.id===select.value)
   const spots=()=>trip.places.filter(p=>p.coords && p.streetRegion===current()?.id)
   const customSpots=()=>customPoints.filter(p=>p.region===current()?.id)
@@ -186,8 +187,7 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     openPopup=new maplibregl.Popup({offset:22}).setLngLat([point.coords[1],point.coords[0]]).setDOMContent(popup).addTo(map)
   }
   function renderList() {
-    const term=compare(search.value.trim())
-    const group=allSpots().filter(p=>!term||compare([p.title,p.category,...(p.otherCategories ?? []),p.query].join(' ')).includes(term))
+    const group=findPlaces(allSpots(),search.value)
     const list=$('street-list')
     list.replaceChildren()
     const fragment=document.createDocumentFragment()
@@ -242,11 +242,16 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     const use=document.createElement('button');use.type='button';use.className='btn';use.textContent='Usar como destino'
     use.addEventListener('click',()=>updateRouteOptions(place.id))
     content.append(title,use)
+    if (!place.custom) {
+      const detail=document.createElement('button')
+      detail.type='button';detail.className='btn';detail.textContent='Ver ficha'
+      detail.addEventListener('click',()=>onPlace(place))
+      content.append(detail)
+    }
     openPopup=new maplibregl.Popup({offset:22}).setLngLat([place.coords[1],place.coords[0]]).setDOMContent(content).addTo(routeMap)
   }
 
   function saveSearchResult(result) {
-    clearTimeout(placeSearchTimer)
     placeSearchSeq++
     const title=(result.name || result.display_name.split(',')[0] || placeQuery.value.trim()).trim()
     const id=`osm-${result.osm_type||'place'}-${result.osm_id||result.place_id}`
@@ -281,29 +286,53 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
     placeResults.append(hint,list)
   }
 
-  async function searchOnlinePlace(query=placeQuery.value.trim(), seq=++placeSearchSeq) {
-    if(!query) return
-    if(placeBusy) {
-      placeSearchTimer=setTimeout(()=>searchOnlinePlace(query,seq),350)
-      return
+  function suggestSavedPlaces() {
+    const query=placeQuery.value.trim()
+    placeResults.replaceChildren()
+    if (!query) return
+    const places=findPlaces(allSpots(),query).slice(0,5)
+    if (!places.length) return
+    const hint=document.createElement('p');hint.textContent='Lugares de esta zona'
+    const list=document.createElement('div');list.className='place-search-options'
+    for (const place of places) {
+      const button=document.createElement('button');button.type='button';button.className='btn'
+      button.textContent=place.title
+      button.addEventListener('click',()=>{
+        placeQuery.value=place.title
+        placeSearchSeq++
+        placeResults.replaceChildren()
+        if (place.coords) showOnlineSpot(place)
+        else placeResults.textContent='Este punto guardado aún no tiene ubicación en el mapa.'
+      })
+      list.append(button)
     }
-    if(query===lastPlaceQuery) {if(seq===placeSearchSeq)showPlaceSuggestions(lastPlaceResults,query);return}
-    const wait=Math.max(0,1150-(Date.now()-lastPlaceSearch))
-    if(wait) await new Promise(resolve=>setTimeout(resolve,wait))
-    if(seq!==placeSearchSeq || query!==placeQuery.value.trim()) return
-    lastPlaceSearch=Date.now()
+    placeResults.append(hint,list)
+  }
+
+  async function searchOnlineSubmit(event) {
+    event.preventDefault()
+    const query=placeQuery.value.trim()
+    const region=current()
+    if (!query || !region || placeBusy) return
+    const seq=++placeSearchSeq
+    const key=region.id+'|'+query.toLowerCase()
+    if (searchCache.has(key)) { showPlaceSuggestions(searchCache.get(key),query); return }
     placeBusy=true
     const button=placeForm.querySelector('button[type="submit"]')
     button.disabled=true
-    placeResults.textContent='Buscando sugerencias en OpenStreetMap…'
+    placeResults.textContent='Buscando en OpenStreetMap…'
     try {
-      const region=current(), [west,south,east,north]=region.bounds
+      const wait=Math.max(0,1150-(Date.now()-lastPlaceSearch))
+      if (wait) await new Promise(resolve=>setTimeout(resolve,wait))
+      if (seq!==placeSearchSeq || controller.signal.aborted) return
+      lastPlaceSearch=Date.now()
+      const [west,south,east,north]=region.bounds
       const url=new URL('https://nominatim.openstreetmap.org/search')
       url.search=new URLSearchParams({format:'jsonv2',limit:'6',countrycodes:'jp','accept-language':'es',q:query,viewbox:`${west},${north},${east},${south}`,bounded:'1'})
       const response=await fetch(url,{signal:controller.signal,headers:{Accept:'application/json'}})
       if(!response.ok) throw Error('search')
       const results=await response.json()
-      lastPlaceQuery=query;lastPlaceResults=results
+      searchCache.set(key,results)
       if(seq===placeSearchSeq && query===placeQuery.value.trim()) showPlaceSuggestions(results,query)
     } catch {
       if(!controller.signal.aborted && seq===placeSearchSeq) placeResults.textContent='No se pudo buscar ahora. Revisa la conexión e inténtalo más tarde.'
@@ -311,12 +340,6 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
       placeBusy=false
       button.disabled=false
     }
-  }
-
-  function searchOnlineSubmit(event) {
-    event.preventDefault()
-    clearTimeout(placeSearchTimer)
-    searchOnlinePlace(placeQuery.value.trim(),++placeSearchSeq)
   }
 
   function routePoint(value) {
@@ -597,20 +620,15 @@ export function mountStreetMap(panel, trip, requestedId, onPlace) {
   },requestedId === 'local' ? 'local' : undefined)
   placeForm.addEventListener('submit',searchOnlineSubmit)
   placeQuery.addEventListener('input',()=>{
-    clearTimeout(placeSearchTimer)
-    const query=placeQuery.value.trim(),seq=++placeSearchSeq
-    if(query.length<3){placeResults.replaceChildren();return}
-    placeResults.textContent='Escribe un poco más para ver sugerencias…'
-    placeSearchTimer=setTimeout(()=>searchOnlinePlace(query,seq),700)
+    placeSearchSeq++
+    suggestSavedPlaces()
   })
   mapFull.addEventListener('click',() => fullscreenMap(mapFull.getAttribute('aria-pressed') !== 'true'))
   window.addEventListener('keydown',event => {
     if (event.key === 'Escape' && routeShell.classList.contains('is-fullscreen')) fullscreenMap(false)
   },{signal:controller.signal})
   select.addEventListener('change',()=>{
-    clearTimeout(placeSearchTimer)
     placeSearchSeq++
-    lastPlaceQuery='';lastPlaceResults=[]
     activePlace = undefined
     search.value=''
     placeQuery.value=''
