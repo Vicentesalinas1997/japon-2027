@@ -7,7 +7,6 @@
   const page = location.pathname.split('/').pop() || ''
   const isTokyo = page === 'tokio.html' && typeof window.setTokyoPhase === 'function'
   const city = page === 'tokio.html' ? 'Tokio' : page === 'kioto.html' ? 'Kioto' : 'Osaka y alrededores'
-  const motif = page === 'tokio.html' ? '🗼' : page === 'kioto.html' ? '⛩️' : '🏯'
   const shade = document.createElement('div')
   shade.className = 'map-nav-shade'
   shade.setAttribute('aria-hidden', 'true')
@@ -21,7 +20,7 @@
     </button>
     <section class="map-edge-panel" id="map-day-panel" aria-label="Itinerario por días">
       <header class="map-edge-head">
-        <div><p>${motif} ${city} · Japón 2027</p><h2>Días del viaje</h2></div>
+        <div><p><span class="map-city-motif" aria-hidden="true"></span>${city} · Japón 2027</p><h2>Días del viaje</h2></div>
         <button class="map-edge-close" type="button" aria-label="Cerrar menú">×</button>
       </header>
       <p class="map-edge-help">Elige un día para enfocar la ruta y ver el plan.</p>
@@ -35,9 +34,11 @@
   const list = edge.querySelector('.map-day-list')
   const extraList = edge.querySelector('.map-extra-list')
   const phaseSlot = edge.querySelector('.map-phase-slot')
+  edge.querySelector('.map-city-motif').innerHTML = mapArt(city)
   const jump = document.querySelector('#day-choice')
   let days = []
   let places = []
+  let tripDays = []
   let activeDay = ''
 
   function setOpen(value) {
@@ -59,16 +60,40 @@
   const dateText = day => day.date
     ? new Intl.DateTimeFormat('es-CL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${day.date}T12:00:00Z`))
     : day.label || 'Fecha por confirmar'
-  function dayIcon(title = '') {
-    if (/fuji|kawaguchi/i.test(title)) return '🗻'
-    if (/disney|universal|warner|parque temático/i.test(title)) return '🎡'
-    if (/arte|museo|ghibli/i.test(title)) return '🎨'
-    if (/templo|santuario|kioto/i.test(title)) return '⛩️'
-    if (/ueno|jardín|parque|minoh|nara/i.test(title)) return '🌸'
-    if (/mercado|tsukiji|nishiki|comida/i.test(title)) return '🍣'
-    if (/compras|akihabara|ikebukuro/i.test(title)) return '🛍️'
-    if (/shinjuku|noche|bares/i.test(title)) return '🏮'
-    return motif
+  function artKey(title = '') {
+    if (/fuji|kawaguchi/i.test(title)) return 'fuji'
+    if (/^tokio$/i.test(title)) return 'tower'
+    if (/^osaka/i.test(title)) return 'castle'
+    if (/disney|universal|warner|parque temático|nintendo museum|harry potter|toshimaen|gundam|odaiba/i.test(title)) return 'theme'
+    if (/torre|tower|mirador|sky/i.test(title)) return 'tower'
+    if (/estación|station|tren|traslado/i.test(title)) return 'train'
+    if (/arte|museo|ghibli|borderless/i.test(title)) return 'museum'
+    if (/asakusa|templo|santuario|kioto|castillo|senso/i.test(title)) return 'shrine'
+    if (/ueno|jardín|parque|minoh|nara|yoyogi|inokashira/i.test(title)) return 'garden'
+    if (/mercado|tsukiji|nishiki|comida|almuerzo|cena/i.test(title)) return 'food'
+    if (/compras|akihabara|ikebukuro|harajuku|shibuya/i.test(title)) return 'shop'
+    if (/onsen|baños termales|manyo/i.test(title)) return 'onsen'
+    if (/shinjuku|noche|bares|gai|yokocho/i.test(title)) return 'lantern'
+    return 'sakura'
+  }
+  function mapArt(title = '') {
+    const key = artKey(title)
+    const drawings = {
+      fuji: '<path d="M9 34 20 17l5 7 5-10 10 20H9Z"/><path d="m17 22 3 2 3-2m7-3 3 3 3-1"/><path d="M12 37h25"/>',
+      castle: '<path d="M12 37V24l5-4v-5l7-6 7 6v5l5 4v13H12Z"/><path d="M17 24h14m-12 5h10m-6-20v5m-5 12v-5h10v5m-6 6v7"/>',
+      theme: '<path d="M11 36V23l6-5 6 5v13m0-9 7-7 7 7v9H11Z"/><path d="M19 36v-7h5v7m7 0v-6h3v6M8 13l1.5 3.5L13 18l-3.5 1.5L8 23l-1.5-3.5L3 18l3.5-1.5L8 13Z"/>',
+      tower: '<path d="M24 9 20 15h8l-4-6Zm-5 9h10l4 18H15l4-18Z"/><path d="M19 23h10M17 29h14M24 18v18"/>',
+      train: '<path d="M15 10h18a4 4 0 0 1 4 4v15a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V14a4 4 0 0 1 4-4Z"/><path d="M14 17h20v9H14zM18 30h.1m12 0h.1M18 36l-3 4m15-4 3 4"/>',
+      museum: '<path d="m8 17 16-8 16 8H8Zm3 2v15m7-15v15m12-15v15m7-15v15M8 36h32v4H8z"/>',
+      shrine: '<path d="M9 17h30M12 13l12-6 12 6M14 19v4m20-4v4M12 23h24m-21 2v12m18-12v12M11 37h26"/><path d="m17 29 7-4 7 4v8H17z"/>',
+      garden: '<path d="M24 39V23m0 7c-8 0-12-5-12-12 8 0 12 4 12 12Zm0-5c0-9 5-14 13-14 0 9-5 14-13 14Z"/><path d="M12 40h24"/>',
+      food: '<path d="M9 29c2 7 7 10 15 10s13-3 15-10H9Z"/><path d="M12 24h24M16 18l4 6m8-6-4 6m-8-13 5 6m12-6-5 6"/><circle cx="24" cy="15" r="2"/>',
+      shop: '<path d="M10 19h28l-3-9H13l-3 9Zm2 0v19h24V19M18 38V27h10v11"/><path d="M10 19a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 4 0"/>',
+      onsen: '<path d="M11 26h26l-2 12H13l-2-12Zm4-5c-3-3 3-4 0-8m9 8c-3-3 3-4 0-8m9 8c-3-3 3-4 0-8"/><path d="M18 32h.1m12 0h.1"/>',
+      lantern: '<path d="M17 14h14l3 6-3 17H17l-3-17 3-6Zm-2 8h18M20 10v4m8-4v4M24 7v3m0 27v4"/><path d="M20 27h8v6h-8z"/>',
+      sakura: '<path d="M24 39V25m0 8c-6-1-10-5-10-11 6 0 10 4 10 11Zm0-5c0-7 4-11 10-11 0 7-4 11-10 11Z"/><path d="M10 16c0-3 4-3 4 0 0-3 4-3 4 0s-4 5-4 5-4-2-4-5Zm20-7c0-3 4-3 4 0 0-3 4-3 4 0s-4 5-4 5-4-2-4-5Z"/>'
+    }
+    return `<svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><circle class="map-art-disc" cx="24" cy="24" r="22"/> <g class="map-art-drawing art-${key}">${drawings[key]}</g></svg>`
   }
   function mark(id) {
     activeDay = String(id || '')
@@ -80,9 +105,10 @@
     button.className = 'map-day-card'
     button.dataset.dayId = day.id
     button.style.setProperty('--day-tone', dayTones[((day.number || index + 1) - 1) % dayTones.length])
-    button.innerHTML = '<span class="map-day-num"></span><span class="map-day-copy"><strong></strong><small></small></span><span class="map-day-arrow" aria-hidden="true">›</span>'
+    button.innerHTML = '<span class="map-day-num"></span><span class="map-day-art"></span><span class="map-day-copy"><strong></strong><small></small></span><span class="map-day-arrow" aria-hidden="true">›</span>'
     button.querySelector('.map-day-num').textContent = String(day.number || index + 1)
-    button.querySelector('strong').textContent = `${dayIcon(day.title)} ${day.title}`
+    button.querySelector('.map-day-art').innerHTML = mapArt(day.title)
+    button.querySelector('strong').textContent = day.title
     const phase = isTokyo ? `Fase ${day.number <= 5 ? '1' : '2'}` : ''
     button.querySelector('small').textContent = [dateText(day), phase, day.summary].filter(Boolean).join(' · ')
     button.addEventListener('click', () => {
@@ -189,23 +215,67 @@
   }
   function renderExtras() {
     extraList.replaceChildren()
+    const addDisclosure = ({ title, subtitle, art, paragraphs, actionLabel, activate }) => {
+      const disclosure = document.createElement('details')
+      disclosure.className = 'map-extra-disclosure'
+      const summary = document.createElement('summary')
+      const picture = document.createElement('span')
+      picture.className = 'map-extra-art'
+      picture.innerHTML = mapArt(art || title)
+      const copy = document.createElement('span')
+      copy.className = 'map-extra-copy'
+      const heading = document.createElement('b')
+      heading.textContent = title
+      const hint = document.createElement('small')
+      hint.textContent = subtitle
+      copy.append(heading, hint)
+      const chevron = document.createElement('span')
+      chevron.className = 'map-extra-chevron'
+      chevron.setAttribute('aria-hidden', 'true')
+      chevron.textContent = '⌄'
+      summary.append(picture, copy, chevron)
+      disclosure.append(summary)
+      const content = document.createElement('div')
+      content.className = 'map-extra-detail'
+      for (const paragraph of paragraphs || []) {
+        const line = document.createElement('p')
+        line.textContent = paragraph
+        content.append(line)
+      }
+      const action = document.createElement('button')
+      action.type = 'button'
+      action.className = 'map-extra-action'
+      action.textContent = actionLabel || 'Ver en el mapa'
+      action.addEventListener('click', activate)
+      content.append(action)
+      disclosure.append(content)
+      extraList.append(disclosure)
+    }
     if (isTokyo) {
-      const fuji = document.createElement('button')
-      fuji.type = 'button'
-      fuji.className = 'map-extra-card'
-      fuji.innerHTML = '<span aria-hidden="true">🗻</span><span><b>Fuji y Kawaguchiko</b><small>Extra del día 11 · ruta sujeta al clima</small></span><span aria-hidden="true">↗</span>'
-      fuji.addEventListener('click', openTokyoFuji)
-      extraList.append(fuji)
+      const fujiDay = tripDays.find(day => day.id === 'tokio-11')
+      const fujiDate = fujiDay?.date ? dateText(fujiDay) : 'Día 11'
+      addDisclosure({
+        title: 'Fuji y Kawaguchiko',
+        subtitle: `Extra · ${fujiDate} · sujeto al clima`,
+        art: 'fuji',
+        paragraphs: [
+          'Excursión desde Shinjuku en bus: referencia ¥2.000 por tramo; unos ¥4.000 por persona ida y vuelta (¥24.000 para seis).',
+          'Reservar seis asientos para ambos trayectos. Revisar visibilidad del Fuji antes de salir y considerar el tráfico de regreso.',
+          'Si el pronóstico es malo, usar el plan B urbano de Tokio o mantener solo un paseo corto por el lago.'
+        ],
+        actionLabel: 'Abrir día 11 en el mapa',
+        activate: () => { const detail = extraList.querySelector('.map-extra-disclosure[open]'); if (detail) detail.open = false; openTokyoFuji() }
+      })
     }
     places.filter(place => place.optional).forEach(place => {
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.className = 'map-extra-card'
-      button.innerHTML = '<span class="map-extra-icon" aria-hidden="true"></span><span><b></b><small>Alternativa · abrir ficha del lugar</small></span><span aria-hidden="true">↗</span>'
-      button.querySelector('.map-extra-icon').textContent = place.icon || '✦'
-      button.querySelector('b').textContent = place.title
-      button.addEventListener('click', () => { setOpen(false); setTimeout(() => openPlace(place), 320) })
-      extraList.append(button)
+      addDisclosure({
+        title: place.title,
+        subtitle: `${place.category || 'Alternativa'} · ampliar información`,
+        art: place.title,
+        paragraphs: [place.description, place.tip].filter(Boolean),
+        actionLabel: 'Abrir ficha del lugar',
+        activate: () => { const detail = extraList.querySelector('.map-extra-disclosure[open]'); if (detail) detail.open = false; setOpen(false); setTimeout(() => openPlace(place), 320) }
+      })
     })
     if (!extraList.childElementCount) {
       const note = document.createElement('p')
@@ -247,6 +317,7 @@
   fetch(new URL('../data/trip.json', location.href), { cache: 'default' })
     .then(response => { if (!response.ok) throw Error('trip'); return response.json() })
     .then(trip => {
+      tripDays = trip.days || []
       const dayItems = trip.days.filter(day => {
         if (page === 'tokio.html') return day.dest?.includes('tokio')
         if (page === 'kioto.html') return day.map === 'kioto'
