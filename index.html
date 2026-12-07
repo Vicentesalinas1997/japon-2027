@@ -9,12 +9,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="app.css?v=50">
+  <link rel="stylesheet" href="app.css?v=51">
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <link rel="stylesheet" href="travel-tools.css">
   <script defer src="vendor/maplibre-gl.js"></script>
   <script defer src="vendor/pmtiles.js"></script>
-  <script type="module" src="app.js?v=50"></script>
+  <script type="module" src="app.js?v=51"></script>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -37,6 +37,10 @@
   </aside>
   <main id="contenido" tabindex="-1"><p class="loading">Cargando la guía…</p></main>
   <nav class="mobile-nav" aria-label="Navegación principal">
+    <a href="#inicio" data-nav="inicio">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 11 9-8 9 8M5.5 9v11h13V9M10 20v-5h4v5"/>
+      </svg>Inicio</a>
     <a href="#itinerario" data-nav="itinerario"><span aria-hidden="true">▤</span>Itinerario</a>
     <a href="#mapas" data-nav="mapas"><span aria-hidden="true">◇</span>Mapas</a>
     <a href="#traducir" data-nav="traducir"><span aria-hidden="true">文</span>Traducir</a>

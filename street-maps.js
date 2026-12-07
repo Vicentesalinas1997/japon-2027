@@ -1,6 +1,6 @@
 import { deletePackage, megabytes, optionalCache, packageStatus, readPackageFile, savePackage } from './tool-storage.js'
 import { connectionButtons, connectionMode } from './google-online.js'
-import { findPlaces } from './place-search.js?v=50'
+import { findPlaces } from './place-search.js?v=51'
 
 let mapProtocol
 const colors = ['#a6372e','#236b61','#365a8d','#935586','#a45824','#60538c','#547130']

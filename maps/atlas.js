@@ -1,6 +1,6 @@
-import '../offline.js?v=50'
-import { findPlaces } from '../place-search.js?v=50'
-import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atlas-layout.js?v=50'
+import '../offline.js?v=51'
+import { findPlaces } from '../place-search.js?v=51'
+import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atlas-layout.js?v=51'
 
 (() => {
   const $ = selector => document.querySelector(selector)
