@@ -69,7 +69,7 @@ const out = (label, href, style = '') => `<a class="btn ${style}" href="${safe(h
 const tag = value => `<span class="icon" aria-hidden="true">${safe(value)}</span>`
 const options = (items, current) => items.map(([val, label]) => `<option value="${safe(val)}"${val === current ? ' selected' : ''}>${safe(label)}</option>`).join('')
 const pageHead = (caption,title,description) => `<header class="page-head"><p class="kicker">${safe(caption)}</p><h1>${safe(title)}</h1><p class="muted">${safe(description)}</p></header>`
-const foot = `<footer class="footer"><span>Japón 2027 · Guía de viaje familiar</span><a href="#creditos">Fuentes y créditos</a></footer>`
+const foot = `<footer class="footer"><span>Japón 2027 · Guía de viaje familiar</span></footer>`
 
 function cleanState(value) {
   const marks = Object.fromEntries(Object.entries(value?.marks ?? {}).filter(([id,status]) => byPlace.has(id) && ['visited','skipped'].includes(status)))
@@ -196,8 +196,8 @@ function itineraryPage(id) {
             <button class="btn" type="button" data-move="1" data-index="${index}" data-day="${active.id}"${position === order.length-1 ? ' disabled' : ''} aria-label="Bajar ${safe(active.blocks[index].activity)}">↓</button>
           </div>` : '')).join('')}</ol>` : ''}
         ${places.length ? `<h3>Lugares del día</h3><div class="place-pills">${places.map(place => `
-          <button class="btn" type="button" data-place="${place.id}"${statusOf(place) === 'visited' ? ' data-visited="true"' : ''}>
-            <span aria-hidden="true">${safe(statusOf(place) === 'visited' ? '✓' : place.icon)}</span> ${safe(place.title)}
+          <button class="btn" type="button" data-place="${place.id}">
+            <span aria-hidden="true">${safe(place.icon)}</span> ${safe(place.title)}
           </button>`).join('')}</div>` : ''}
         <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,mapAnchorForDay(active)),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}
           <a class="btn" data-day-tickets="${safe(active.id)}" href="#a-mano/entradas/${safe(active.id)}" hidden></a>
@@ -228,7 +228,6 @@ function mapPage(id) {
         <label>Nombre<input id="f-query" type="search" placeholder="Asakusa, Nintendo…" value="${safe(filters.query)}"></label>
         <label>Día<select id="f-day">${options([['','Todos los días'],...dayOptions.map(day => [day.id,dayLabel(day)+' · '+day.title])],filters.day)}</select></label>
         <label>Categoría<select id="f-category">${options([['','Todas'],...[...new Set(trip.places.filter(place => !city || place.dest === city.id).flatMap(placeCategories))].sort((a,b) => a.localeCompare(b,'es')).map(value => [value,value])],filters.category)}</select></label>
-        <label>Estado<select id="f-status">${options([['','Todos'],...Object.entries(statusText),['favorite','Favoritos']],filters.status)}</select></label>
       </div>
       <p id="results-count" class="muted small" role="status"></p>
       <div id="results" class="results grid two"></div>
@@ -242,15 +241,14 @@ function renderPlaces() {
   const term = keyFor(filters.query.trim())
   const items = trip.places.filter(place => {
     const day = byDay.get(place.day)
-    const matchesStatus = filters.status === 'favorite' ? favorite(place) : !filters.status || statusOf(place) === filters.status
     return cities.includes(place.dest) && (!filters.day || place.day === filters.day) &&
-      (!filters.category || placeCategories(place).includes(filters.category)) && matchesStatus &&
+      (!filters.category || placeCategories(place).includes(filters.category)) &&
       (!term || keyFor([place.title,place.description,day?.title,byCity.get(place.dest).name].join(' ')).includes(term))
   })
   document.querySelector('#results-count').textContent = `${items.length} ${items.length === 1 ? 'lugar' : 'lugares'}`
   list.innerHTML = items.map(place => `<article class="card place-card">
     <button class="place-open" type="button" data-place="${place.id}">${tag(place.icon)}<span>
-    <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(statusText[statusOf(place)])}</small></span></button>
+    <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(dayLabel(byDay.get(place.day)))}</small></span></button>
     <button class="star" type="button" data-fav="${place.id}" aria-label="Favorito · ${safe(place.title)}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'}</button>
   </article>`).join('') || '<p class="muted">No encontramos lugares con esos filtros.</p>'
 }
@@ -290,19 +288,15 @@ function openPlace(place, restore) {
         <button class="place-photo-open" type="button" data-photo-file="${safe(photo.file)}" data-photo-caption="${safe(photo.caption)}" aria-label="Ampliar foto: ${safe(photo.caption)}"><img src="${safe(photo.file)}" alt="${safe(photo.caption)}"></button>
         <figcaption>${safe(photo.caption)}</figcaption>
       </figure>`).join('')}</div>
-      <details class="drawer small"><summary>Créditos de las fotos</summary>
-        ${photos.map(photo => `<p>${safe(photo.caption)} · <a href="${safe(photo.source)}" target="_blank" rel="noopener noreferrer">${safe(photo.credit)}</a>
-        ${photo.licenseUrl ? ` · <a href="${safe(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${safe(photo.license)}</a>` : ` · ${safe(photo.license)}`}
-        · Tamaño optimizado</p>`).join('')}
-      </details>` : ''}
+      ` : ''}
       ${place.description ? `<p>${safe(place.description)}</p>` : ''}
       ${place.tip ? `<p class="muted small"><b>Para la visita.</b> ${safe(place.tip)}</p>` : ''}
       ${admissionHTML(place)}
-      ${place.infoSource ? `<a class="small" href="${safe(place.infoSource)}" target="_blank" rel="noopener noreferrer">Información oficial del lugar ↗</a>` : ''}
-      ${place.visitInfo ? `<details class="drawer practical-details"><summary>Horario, reserva y consejos</summary>
-        ${place.visitInfo.hours ? `<p><b>Horario.</b> ${safe(place.visitInfo.hours)}</p>` : ''}
-        ${place.visitInfo.booking ? `<p><b>Reserva.</b> ${safe(place.visitInfo.booking)}</p>` : ''}
-        ${place.visitInfo.advice ? `<p><b>Ten en cuenta.</b> ${safe(place.visitInfo.advice)}</p>` : ''}
+      ${place.visitInfo || place.infoSource ? `<details class="drawer practical-details"><summary>Horario, reserva y consejos</summary>
+        ${place.visitInfo?.hours ? `<p><b>Horario.</b> ${safe(place.visitInfo.hours)}</p>` : ''}
+        ${place.visitInfo?.booking ? `<p><b>Reserva.</b> ${safe(place.visitInfo.booking)}</p>` : ''}
+        ${place.visitInfo?.advice ? `<p><b>Ten en cuenta.</b> ${safe(place.visitInfo.advice)}</p>` : ''}
+        ${place.infoSource ? `<p><a href="${safe(place.infoSource)}" target="_blank" rel="noopener noreferrer">Información oficial del lugar ↗</a></p>` : ''}
       </details>` : ''}
       ${blocks.length || place.note ? `<details class="drawer"><summary>Horario y plan familiar</summary>
          ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
@@ -310,7 +304,6 @@ function openPlace(place, restore) {
       </details>` : ''}
       <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,mapAnchorForPlace(place)),'primary-button')}
       ${place.coords ? btn('Mapa de calles','#mapa-calles/'+place.id) : ''}${out('Google Maps',googleMap(place))}</div>
-      <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
       <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
     </div>`
   if (!dialog.open) dialog.showModal()
@@ -447,6 +440,7 @@ function preparePage() {
         <div class="actions"><button class="btn" type="button" data-action="export">Exportar progreso</button>
         <button class="btn" type="button" data-action="import">Importar progreso</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden></div>`)}
+      ${setting('fuentes','Fuentes y créditos',`<p>Créditos de las fotografías, licencias y fuentes de información de la guía.</p>${btn('Abrir fuentes y créditos','#creditos','')}`)}
     </div>
   </div>`
 }

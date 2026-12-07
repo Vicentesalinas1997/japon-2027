@@ -1,6 +1,6 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  cache: 'japon-2027-beta-34',
+  cache: 'japon-2027-beta-35',
   shell: [
     './index.html', './app.css', './app.js', './offline.js', './data/trip.json',
     './travel-tools.css', './tool-storage.js', './translation.js', './google-online.js', './browser-client.mjs', './google-config.js', './connection-mode.js',
@@ -12,9 +12,10 @@ globalThis.JAPON_OFFLINE = {
   ],
   extras: [
     './maps/tokio.html', './maps/kioto.html',
-    './maps/osaka-nara-kobe.html', './media/tokyo.jpg', './media/kioto.jpg',
+    './maps/osaka-nara-kobe.html', './maps/map-navigation.css', './maps/map-navigation.js', './media/tokyo.jpg', './media/kioto.jpg',
     './media/osaka.jpg', './media/nara.jpg', './media/kobe.jpg', './media/minoh.jpg',
     './media/map-tokio.jpg',
+    './media/map-tokio-fase-1.jpg', './media/map-tokio-fase-2.jpg',
     './media/map-kioto.jpg', './media/map-kansai.jpg',
     './media/kaminarimon.webp', './media/sensoji.webp', './media/gyoen.webp', './media/gyoen-greenhouse.webp',
     './media/places/kansai-abeno-1.webp', './media/places/kansai-abeno-2.webp', './media/places/kansai-aquarium-1.webp',
@@ -67,5 +68,5 @@ globalThis.JAPON_OFFLINE = {
     './media/places/tokio-9-1-2.webp', './media/places/tokio-9-2-1.webp', './media/places/tokio-9-2-2.webp',
     './media/places/tokio-9-3-1.webp', './media/places/tokio-9-3-2.webp'
   ],
-  size: '≈ 19,8 MB'
+  size: '≈ 20,6 MB'
 }

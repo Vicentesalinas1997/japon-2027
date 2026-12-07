@@ -19,7 +19,7 @@ dialog{border:1px solid #d4bca0;border-radius:22px;background:var(--card);color:
 @media(max-width:760px){.toolbar{align-items:flex-start;flex-wrap:wrap}.brand{font-size:.9rem;padding:6px 11px}.days{order:3;flex-basis:100%;width:100%;background:#fffaf0db;border:1px solid #d0b99d;border-radius:16px}.days button{min-height:40px}.tools{margin-left:auto}.tools button{min-height:42px;padding:7px 10px;font-size:.85rem}.tools .full{display:inline-flex}.hint{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px);left:10px;transform:none;font-size:.75rem}.gallery{grid-template-columns:1fr 1fr}.gallery img{height:150px}.modal-head{padding:13px 14px}.modal-body{padding:13px 14px 16px}}
 @media(max-width:430px){.tools button[data-action="zoom"]{display:none}.tools .full{display:inline-flex}.gallery{grid-template-columns:1fr}.gallery img{height:185px}}
 </style>
-</head>
+<link rel="stylesheet" href="map-navigation.css"></head>
 <body>
 <div class="map-stage" id="stage" aria-label="Mapa ilustrado e interactivo de Kioto">
  <div class="world" id="world"><img src="../media/map-kioto.jpg" alt="Itinerario familiar ilustrado de Kioto del 2 al 6 de febrero de 2027" width="2280" height="1290"></div>
@@ -74,5 +74,5 @@ function init(){try{trip=JSON.parse(document.querySelector('#kyotoData').textCon
 window.addEventListener('hashchange',()=>{if(!trip)return;const h=location.hash.slice(1);if(h.startsWith('d'))showDay('kioto-'+h.slice(1));else if(byAnchor.has(h))showPlace(byAnchor.get(h))});
 init();
 </script>
-</body>
+<script src="map-navigation.js"></script></body>
 </html>

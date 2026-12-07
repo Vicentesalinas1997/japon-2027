@@ -2792,8 +2792,8 @@
       "streetRegion": "kioto",
       "visitInfo": {
         "hours": "Horario oficial: 10:00–20:00; cerrado los martes (si el martes es feriado, cierra el miércoles siguiente).",
-        "booking": "Entrada comprada para seis: viernes 5 de febrero, ventana de acceso 10:00–10:30. Mantener el QR y la identificación requerida a mano.",
-        "advice": "El horario de salida planeado es 13:30–13:45 para alcanzar Fushimi Inari con luz. Las actividades interactivas disponibles pueden depender de la edad/disponibilidad."
+        "booking": "Entrada comprada para seis: viernes 5 de febrero, ventana de acceso 10:00–10:30. El QR se emite desde la cuenta Nintendo de compra a partir del jueves 4 a las 14:00 JST; al emitirlo deja de ser cancelable.",
+        "advice": "Cada visitante extranjero debe llevar su pasaporte físico: es la identificación aceptada para no japoneses. Llegar en tren y a pie; el museo pide no usar taxis. Si quieren el taller de Hanafuda, reservarlo al entrar: hay cupos limitados y una tarifa aparte. Mantener la salida antes de las 13:45 para seguir a Fushimi Inari."
       },
       "hotspot": {
         "x": 335,
@@ -4708,7 +4708,7 @@
       "visitInfo": {
         "hours": "El programa de Setsubun publica actividades el 2 y 3 de febrero; el horario de la visita del 3 se debe seguir en los avisos del evento.",
         "booking": "Acceso general gratuito y sin reserva. Los frijoles de la suerte se ofrecen por ¥300; los actos pueden llenarse y los horarios sujetos a cambios.",
-        "advice": "El programa publicado para 2027 indica actos de Gion a las 13:00 y 15:00 y actividad en comercios a las 16:00. No es realista asistir a todo y visitar Chion-in."
+        "advice": "El programa de Setsubun del santuario lista actos el 3 de febrero a las 11:00, 13:00, 15:00 y 16:00. El plan elige el de las 13:00; comprobar en enero si publican ajustes para 2027. No es realista asistir a todo y visitar Chion-in."
       },
       "photos": [
         {

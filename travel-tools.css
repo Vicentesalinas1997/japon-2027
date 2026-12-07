@@ -83,7 +83,8 @@ body:has(.route-map-shell.is-fullscreen) { overflow:hidden; }
 #route-online-stage[hidden] { display:none; }
 .route-map-shell.is-fullscreen .route-online-stage { min-height:0; height:100%; }
 .street-place-results:empty { display:none; }
-.street-place-results p { margin:.25rem 0; }
+.street-place-results { margin:.35rem 0 .7rem; padding:.6rem; border:1px solid var(--line); border-radius:10px; background:var(--wash); }
+.street-place-results p { margin:.15rem 0 .45rem; }
 .place-search-options { display:grid; gap:.35rem; max-height:220px; overflow:auto; }
 .place-search-options .btn { min-height:42px; text-align:left; }
 .calculator-keys { display:flex; gap:.35rem; flex-wrap:wrap; }
