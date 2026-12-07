@@ -79,6 +79,21 @@
   const describeLeg = (day,index) => (tokyo && tokyoWalks[day.number]?.[index])
     || formatDistance(day.stops[index],day.stops[index+1])
 
+  function vignette({ x,y,size,col,row,boat }) {
+    const boatArt = `<svg viewBox="0 0 100 78" aria-hidden="true">
+      <path d="M5 63q9 -5 18 0t18 0m17 3q9 -4 18 0t18 0" fill="none" stroke="#6d9ca5" stroke-width="1.5"/>
+      <g stroke="#79564a" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M11 50q36 -2 79 0L78 60H22Z" fill="#b97758"/>
+        <path d="M23 49l6 -15h36l10 15Z" fill="#f2e0be"/>
+        <path d="M30 47l4 -9h8v9zm18 -9h11l6 9H48Z" fill="#8caeb5"/>
+        <path d="M49 34V15l16 5-16 5" fill="#bd765d"/>
+        <path d="M23 54h57" fill="none" stroke="#edc7a0"/>
+      </g>
+    </svg>`
+    const drawing = boat ? boatArt : '<span class="art" style="--col:'+col+';--row:'+row+'"></span>'
+    return '<span class="map-vignette" aria-hidden="true" style="left:'+x+'px;top:'+y+'px;--size:'+size+'px">'+drawing+'</span>'
+  }
+
   function draw() {
     const urban = days.filter(day => !(tokyo && day.number === 11))
     const placeDay = new Map(urban.flatMap(day => day.stops.map(place => [place.id,day])))
@@ -133,10 +148,12 @@
     }).join('')
     world.style.width = width+'px'
     world.style.height = height+'px'
-    world.innerHTML = '<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'
+    const background = layout.base ? '<img class="atlas-base" src="'+layout.base+'" alt="" draggable="false">' : ''
+    world.innerHTML = background+'<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'
       +(layout.water?'<polygon class="water" points="'+path(layout.water)+'"/>':'')
-      +'<polyline class="river" points="'+path(layout.river)+'"/>'
+      +(layout.river?'<polyline class="river" points="'+path(layout.river)+'"/>':'')
       +labels+routes+'<g class="leaders">'+leaders.join('')+'</g></svg>'
+      +(layout.vignettes || []).map(vignette).join('')
       +'<span class="garden-detail blossoms" aria-hidden="true"></span><span class="garden-detail blossoms other" aria-hidden="true"></span>'
       +'<span class="north" aria-hidden="true">↑ <b>N</b></span>'+markers
       +(tokyo?'<button type="button" class="fuji-marker" data-extra="fuji">'+artwork({title:'Fuji'})+'<span><b>Fuji y Kawaguchiko</b><small>Excursión · día 11</small></span></button>':'')

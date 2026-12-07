@@ -11,6 +11,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #world{position:absolute;left:0;top:0;transform-origin:0 0;border:2px solid #9b7256;border-radius:25px;background:radial-gradient(circle at 29% 31%,#fff8e4,#f7eace 77%);box-shadow:0 7px 24px #79563735;overflow:hidden}
 #world:after{content:"";position:absolute;inset:7px;border:1px solid #ac896768;border-radius:19px;pointer-events:none}
 #world>svg{position:absolute;inset:0;pointer-events:none}
+.atlas-base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.map-vignette{position:absolute;display:block;width:var(--size);transform:translate(-50%,-50%);opacity:.69;pointer-events:none}
+.map-vignette .art,.map-vignette svg{display:block;width:100%}
+#atlas-credit{position:absolute;right:10px;bottom:68px;padding:2px 5px;border-radius:4px;background:#fff7e6dd;color:#58483c;font-size:10px;text-decoration:none}
 .water{fill:#a8cdd4;stroke:#7ca7b2;stroke-width:2}
 .river{fill:none;stroke:#91bdc9;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 .route-edge,.route-stroke,.route-hit{fill:none;stroke-linecap:round;stroke-linejoin:round}
