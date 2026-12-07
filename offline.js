@@ -1,6 +1,6 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  cache: 'japon-2027-beta-43',
+  cache: 'japon-2027-beta-44',
   shell: [
     './index.html', './app.css', './app.js', './offline.js', './data/trip.json',
     './travel-tools.css', './tool-storage.js', './translation.js', './google-online.js', './browser-client.mjs', './google-config.js', './connection-mode.js',
@@ -12,7 +12,7 @@ globalThis.JAPON_OFFLINE = {
   ],
   extras: [
     './maps/tokio.html', './maps/kioto.html',
-    './maps/osaka-nara-kobe.html', './maps/map-navigation.css', './maps/map-navigation.js', './media/tokyo.jpg', './media/kioto.jpg',
+    './maps/osaka-nara-kobe.html', './maps/atlas.css', './maps/atlas-layout.js', './maps/atlas.js', './media/atlas-illustrations.webp', './maps/map-navigation.css', './maps/map-navigation.js', './media/tokyo.jpg', './media/kioto.jpg',
     './media/osaka.jpg', './media/nara.jpg', './media/kobe.jpg', './media/minoh.jpg',
     './media/map-tokio.jpg',
     './media/map-tokio-fase-1.jpg', './media/map-tokio-fase-2.jpg',
