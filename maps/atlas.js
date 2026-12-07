@@ -11,7 +11,7 @@
   const cards = $('#cards')
   const width = 1320
   const height = id === 'kioto' ? 880 : 720
-  const colors = ['#a64d42','#277063','#365e88','#785494','#a26427','#a44866','#5659a5','#4d7143','#166784','#9e521e','#207477','#60478e']
+  const colors = ['#a64d42','#366685','#397b60','#785494','#a26427','#a44866','#5659a5','#4d7143','#166784','#9e521e','#207477','#60478e']
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   })[char])
@@ -30,6 +30,7 @@
   let minZoom = 1
   let section = 'days'
   let places, days, extras
+  let selectedDay
   let pointerStart
   let suppressUntil = 0
   let firstResize = true
@@ -39,7 +40,13 @@
   const shortLabels = {
     'tokio-2-4':'Shibuya Sky', 'tokio-6-2':'Shinjuku Gyoen',
     'tokio-7-2':'Mori · City View','tokio-9-1':'Ueno · museos',
-    'tokio-12-2':'Warner · Harry Potter','kansai-usj':'Universal Studios'
+    'tokio-12-2':'Warner · Harry Potter','kansai-usj':'Universal Studios',
+    'kioto-nintendo':'Nintendo Museum','kansai-aquarium':'Kaiyukan'
+  }
+  const artByPlace = {
+    'kioto-nintendo':15, 'kioto-kinkaku':2, 'kioto-ginkaku':2, 'kioto-ryoanji':7,
+    'kioto-tenryuji':1, 'kioto-pontocho':16, 'kansai-chinatown':16,
+    'kansai-harborland':11, 'kansai-tempozan':10, 'kansai-dotonbori':16
   }
 
   const artwork = place => {
@@ -65,9 +72,10 @@
       /golden gai|yokocho|shinjuku|dotonbori|pontocho|manyo|onsen/
     ]
     const priority = [10,9,11,12,13,6,7,14,15,2,3,1,0,4,5,8,16]
-    const tile = priority.find(index => patterns[index].test(name))
+    const tile = artByPlace[place.id] ?? priority.find(index => patterns[index].test(name))
       ?? (/templo|santuario/i.test(place.category) ? 0 : /museo/i.test(place.category) ? 4 : 17)
-    return '<span class="art" aria-hidden="true" style="--col:'+(tile%6)+';--row:'+Math.floor(tile/6)+'"></span>'
+    const tint = place.id==='kioto-kinkaku' ? ' golden-pavilion' : ''
+    return '<span class="art'+tint+'" aria-hidden="true" style="--col:'+(tile%6)+';--row:'+Math.floor(tile/6)+'"></span>'
   }
   const path = coords => coords.map(project).map(point => point.map(n=>n.toFixed(1)).join(',')).join(' ')
   const formatDistance = (a,b) => {
@@ -76,11 +84,15 @@
     const distance = Math.hypot(dx,dy)
     return (distance<1 ? Math.round(distance*1000/10)*10+' m' : distance.toFixed(1).replace('.',',')+' km')+' en línea recta'
   }
-  const describeLeg = (day,index) => (tokyo && tokyoWalks[day.number]?.[index])
-    || formatDistance(day.stops[index],day.stops[index+1])
+  const describeLeg = (day,index) => {
+    const tokyoEstimate = tokyo ? tokyoWalks[day.number]?.[index] : null
+    const estimate = atlasLegEstimates[day.id]?.[index]
+    const straight = formatDistance(day.stops[index],day.stops[index+1])
+    return tokyoEstimate || [straight, estimate ? '≈ '+estimate : ''].filter(Boolean).join(' · ')
+  }
 
-  function vignette({ x,y,size,col,row,boat }) {
-    const boatArt = `<svg viewBox="0 0 100 78" aria-hidden="true">
+  const vignetteArt = {
+    boat: `<svg viewBox="0 0 100 78" aria-hidden="true">
       <path d="M5 63q9 -5 18 0t18 0m17 3q9 -4 18 0t18 0" fill="none" stroke="#6d9ca5" stroke-width="1.5"/>
       <g stroke="#79564a" stroke-width="1.8" stroke-linejoin="round">
         <path d="M11 50q36 -2 79 0L78 60H22Z" fill="#b97758"/>
@@ -89,8 +101,28 @@
         <path d="M49 34V15l16 5-16 5" fill="#bd765d"/>
         <path d="M23 54h57" fill="none" stroke="#edc7a0"/>
       </g>
+    </svg>`,
+    train: `<svg viewBox="0 0 100 70" aria-hidden="true">
+      <g stroke="#806754" stroke-width="2" stroke-linejoin="round">
+        <path d="M15 57h71M8 63h71m-49-9-7 10m25-10-7 10m25-10-7 10" fill="none" opacity=".66"/>
+        <path d="M12 47V32q0-9 10-12h42q14 0 24 15l5 12Z" fill="#f0dcb2"/>
+        <path d="M13 43h78l2 4H12Z" fill="#7cbbb5"/>
+        <path d="M22 27h12v10H19v-6zm19 0h13v10H41zm21 0h9q7 5 11 10H62z" fill="#a7c8ce"/>
+        <circle cx="28" cy="49" r="5" fill="#806754"/><circle cx="73" cy="49" r="5" fill="#806754"/>
+      </g>
+    </svg>`,
+    trees: `<svg viewBox="0 0 100 70" aria-hidden="true">
+      <ellipse cx="51" cy="57" rx="40" ry="7" fill="#dacc9e" opacity=".55"/>
+      <g stroke="#7e7457" stroke-width="2" stroke-linejoin="round">
+        <path d="m27 56 2-16m22 19V29m22 27-1-15" fill="none" stroke="#8c6b52"/>
+        <path d="M12 43q-6-8 5-12-1-8 10-9 9 0 11 7 12 3 8 12z" fill="#bac489"/>
+        <path d="M32 28q-3-9 7-12-1-10 12-10 8 0 11 7 11-2 13 8 7 6 1 11z" fill="#9daf7f"/>
+        <path d="M59 42q-3-7 7-12-1-7 9-8 10 0 12 9 9 5 5 12z" fill="#cfcb92"/>
+      </g>
     </svg>`
-    const drawing = boat ? boatArt : '<span class="art" style="--col:'+col+';--row:'+row+'"></span>'
+  }
+  function vignette({ x,y,size,col,row,scene }) {
+    const drawing = vignetteArt[scene] || '<span class="art" style="--col:'+col+';--row:'+row+'"></span>'
     return '<span class="map-vignette" aria-hidden="true" style="left:'+x+'px;top:'+y+'px;--size:'+size+'px">'+drawing+'</span>'
   }
 
@@ -150,13 +182,11 @@
     world.style.height = height+'px'
     const background = layout.base ? '<img class="atlas-base" src="'+layout.base+'" alt="" draggable="false">' : ''
     world.innerHTML = background+'<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'
-      +(layout.water?'<polygon class="water" points="'+path(layout.water)+'"/>':'')
-      +(layout.river?'<polyline class="river" points="'+path(layout.river)+'"/>':'')
       +labels+routes+'<g class="leaders">'+leaders.join('')+'</g></svg>'
       +(layout.vignettes || []).map(vignette).join('')
       +'<span class="garden-detail blossoms" aria-hidden="true"></span><span class="garden-detail blossoms other" aria-hidden="true"></span>'
       +'<span class="north" aria-hidden="true">↑ <b>N</b></span>'+markers
-      +(tokyo?'<button type="button" class="fuji-marker" data-extra="fuji">'+artwork({title:'Fuji'})+'<span><b>Fuji y Kawaguchiko</b><small>Excursión · día 11</small></span></button>':'')
+      +(tokyo?'<button type="button" class="fuji-marker" data-extra="fuji" data-marker-day="11">'+artwork({title:'Fuji'})+'<span><b>Fuji y Kawaguchiko</b><small>Excursión · día 11</small></span></button>':'')
   }
 
   function applyView() {
@@ -188,13 +218,30 @@
     view = {x:ox-(ox-view.x)*ratio,y:oy-(oy-view.y)*ratio,z}
     applyView()
   }
-  function focus(day) {
-    if (tokyo && day.number===11) { showFuji(day); return }
-    world.dataset.selected = String(day.number)
+  function selectDay(day) {
+    selectedDay = day
+    if (day) world.dataset.selected = String(day.number)
+    else delete world.dataset.selected
     for (const item of world.querySelectorAll('[data-marker-day],[data-route-day],[data-leader-day]')) {
       const value = item.dataset.markerDay || item.dataset.routeDay || item.dataset.leaderDay
-      item.classList.toggle('is-selected', Number(value)===day.number)
+      item.classList.toggle('is-selected', Number(value)===day?.number)
     }
+    const active = $('#selection')
+    active.hidden = !day
+    if (day) {
+      active.style.setProperty('--tone', day.color)
+      $('#selection-label').textContent = 'Día '+day.number+' · '+day.title
+    }
+    updateDayCards()
+  }
+  function updateDayCards() {
+    for (const card of cards.querySelectorAll('[data-card]')) {
+      card.classList.toggle('is-selected', Number(card.dataset.card)===selectedDay?.number)
+    }
+  }
+  function focus(day) {
+    if (tokyo && day.number===11) { showFuji(day); return }
+    selectDay(day)
     const points = day.stops.map(place=>mapPositions.get(place.id)).filter(Boolean)
     if (!points.length) return
     const xs = points.map(p=>p[0]), ys = points.map(p=>p[1])
@@ -204,7 +251,14 @@
     applyView()
   }
 
-  const buttons = items => items.map(place=>'<button class="place-row" type="button" data-place="'+esc(place.id)+'">'+artwork(place)+'<span>'+esc(place.title)+'</span><b aria-hidden="true">›</b></button>').join('')
+  const buttons = (items,day) => items.map((place,index)=>'<button class="place-row" type="button" data-place="'+esc(place.id)+'"'
+    +(day?' data-context-day="'+day.number+'"><span class="step-number">'+(index+1)+'</span>':'>')
+    +artwork(place)+'<span class="place-row-name">'+esc(place.title)+'</span><b aria-hidden="true">›</b></button>').join('')
+  function legButtons(day) {
+    return day.stops.slice(1).map((end,index)=>'<button class="leg-row" type="button" data-leg="'+day.number+':'+index+'">'
+      +'<b>'+esc((index+1)+' → '+(index+2)+' · '+short(day.stops[index])+' → '+short(end))+'</b>'
+      +'<small>'+esc(describeLeg(day,index))+'</small></button>').join('')
+  }
   function renderPanel() {
     $('#sections').innerHTML = (tokyo
       ? [['days','Todos'],['phase1','Fase 1'],['phase2','Fase 2'],['extras','Extras']]
@@ -226,10 +280,11 @@
     }
     const visible = days.filter(day=>section==='days'||(section==='phase1')===(day.number<=5))
     cards.innerHTML = visible.map(day=>'<details class="day-card" data-card="'+day.number+'" style="--tone:'+day.color+'">'
-      +'<summary>'+artwork(day.stops.find(place=>layout.primary.includes(place.id)) || day.stops[0] || day)
-      +'<span><strong>'+day.number+' · '+esc(day.title)+'</strong><small>'+esc(date(day))+(tokyo?' · Fase '+(day.number<=5?'1':'2'):'')+'</small></span></summary>'
+      +'<summary><span class="day-card-title"><strong>'+day.number+' · '+esc(day.title)+'</strong><small>'+esc(date(day))+(tokyo?' · Fase '+(day.number<=5?'1':'2'):'')+'</small></span>'
+      +'<span class="day-art-strip" aria-hidden="true">'+day.stops.map(place=>artwork(place)).join('<i>›</i>')+'</span></summary>'
       +'<div class="card-content"><p>'+esc(day.summary || day.note || '')+'</p><div class="day-actions"><button type="button" data-focus="'+day.number+'">'+(tokyo&&day.number===11?'Ampliar excursión':'Centrar recorrido')+'</button><button type="button" data-day="'+day.number+'">Ver horarios</button></div>'
-      +buttons(day.stops)+'</div></details>').join('')
+      +buttons(day.stops,day)+(day.stops.length>1?'<details class="leg-list"><summary>Distancias y traslados</summary>'+legButtons(day)+'</details>':'')+'</div></details>').join('')
+    updateDayCards()
   }
   function openPanel(value, nextSection) {
     if (value && nextSection) { section = nextSection; renderPanel() }
@@ -247,13 +302,14 @@
   }
   function dayContent(day) {
     const blocks = day.blocks || []
-    const plan = blocks.length ? '<ol class="timeline">'+blocks.map(block=>'<li><b>'+esc([block.start,block.end].filter(Boolean).join('– '))+'</b><span>'+esc(block.activity)+(block.note?'<small>'+esc(block.note)+'</small>':'')+'</span></li>').join('')+'</ol>' : buttons(day.stops)
-    const legs = day.stops.slice(1).map((end,i)=>'<li>'+esc(short(day.stops[i])+' → '+short(end)+' · '+describeLeg(day,i))+'</li>').join('')
+    const plan = blocks.length ? '<ol class="timeline">'+blocks.map(block=>'<li><b>'+esc([block.start,block.end].filter(Boolean).join('– '))+'</b><span>'+esc(block.activity)+(block.note?'<small>'+esc(block.note)+'</small>':'')+'</span></li>').join('')+'</ol>' : '<p>'+esc(day.note || '')+'</p>'+buttons(day.stops,day)
+    const legs = legButtons(day)
     return '<p class="eyebrow">'+esc('Día '+day.number+' · '+date(day))+'</p><p>'+esc(day.summary || '')+'</p>'+plan
-      +(legs?'<h3>Tramos</h3><ul>'+legs+'</ul>':'')
+      +(legs?'<h3>Tramos</h3><p class="map-method">Las líneas unen las paradas en orden. Los tiempos son de referencia e incluyen traslados cuando se indica.</p>'+legs:'')
       +(day.planB?'<h3>'+esc(day.planB.title)+'</h3><p>'+esc(day.planB.text)+'</p>':'')
   }
   function showFuji(day) {
+    selectDay(day)
     show(day.title,'<div class="fuji-scene">'+artwork({title:'Fuji'})
       +'<svg viewBox="0 0 520 130" aria-label="Recuadro esquemático de Fuji" role="img"><path d="M440 39 Q323 21 250 74 T102 99" stroke="#23767c" stroke-width="4" stroke-dasharray="6 7" fill="none"/><circle cx="440" cy="39" r="5"/><circle cx="250" cy="74" r="5"/><circle cx="102" cy="99" r="5"/><text x="439" y="23">Shinjuku</text><text x="250" y="57">Kawaguchiko</text><text x="105" y="120">Lago Kawaguchi</text></svg></div>'+dayContent(day)+buttons(day.stops))
   }
@@ -271,20 +327,36 @@
       +(place.infoSource?'<a href="'+esc(place.infoSource)+'" target="_blank" rel="noopener noreferrer">Sitio oficial ↗</a>':''))
   }
   function showLeg(day,index) {
-    show(short(day.stops[index])+' → '+short(day.stops[index+1]),'<p class="eyebrow">Día '+day.number+' · tramo '+(index+1)+'</p><p>'+esc(describeLeg(day,index))+'</p>')
+    selectDay(day)
+    const start=day.stops[index], end=day.stops[index+1]
+    const time=(end.blocks || []).map(block=>day.blocks?.[block]).filter(Boolean)
+      .map(block=>[block.start,block.end].filter(Boolean).join('–')).filter(Boolean)
+    show(short(start)+' → '+short(end),'<p class="eyebrow">Día '+day.number+' · parada '+(index+1)+' a '+(index+2)+'</p>'
+      +'<p>'+esc(describeLeg(day,index))+'</p>'
+      +(time.length?'<p><b>Bloque en destino.</b> '+esc(time.join(' · '))+'</p>':'')
+      +'<p class="map-method">Tramo orientativo entre paradas.</p>'+buttons([end]))
   }
 
   document.addEventListener('click',event=>{
+    const daySummary=event.target.closest('[data-card] > summary')
+    if (daySummary && !daySummary.parentElement.open) {
+      selectDay(days.find(day=>day.number===Number(daySummary.parentElement.dataset.card)))
+    }
     const control = event.target.closest('[data-place],[data-day],[data-focus],[data-extra],[data-view],[data-section],[data-leg]')
     if (!control || event.defaultPrevented) return
     const action = control.dataset
     if (action.section) { section = action.section; renderPanel(); return }
     if (action.extra==='fuji') { showFuji(days.find(day=>day.number===11)); return }
-    if (action.place && places.has(action.place)) { showPlace(places.get(action.place)); return }
+    if (action.place && places.has(action.place)) {
+      const number=Number(action.markerDay || action.contextDay)
+      if (number) selectDay(days.find(day=>day.number===number))
+      showPlace(places.get(action.place))
+      return
+    }
     if (action.day) {
       const day=days.find(item=>item.number===Number(action.day))
       if (tokyo&&day.number===11) showFuji(day)
-      else show(day.title,dayContent(day))
+      else { selectDay(day); show(day.title,dayContent(day)) }
       return
     }
     if (action.focus) {
@@ -301,11 +373,8 @@
     if (action.view==='in') zoom(1.35)
     if (action.view==='out') zoom(1/1.35)
     if (action.view==='places') openPanel(true,'places')
-    if (action.view==='fit'||action.view==='fill') {
-      world.removeAttribute('data-selected')
-      for (const item of world.querySelectorAll('.is-selected')) item.classList.remove('is-selected')
-      reset(action.view==='fill')
-    }
+    if (action.view==='fit'||action.view==='fill') reset(action.view==='fill')
+    if (action.view==='clear') selectDay(null)
   })
   toggle.addEventListener('click',()=>openPanel(true,section==='places'?'days':section))
   $('#close-panel').addEventListener('click',()=>openPanel(false))
@@ -404,7 +473,7 @@
     places=new Map(trip.places.filter(place=>region.dest.includes(place.dest)).map(place=>[place.id,place]))
     days=trip.days.filter(day=>day.map===id||day.id.startsWith(id+'-')).map((day,index)=>{
       const number=index+1
-      const stops=day.places.map(key=>places.get(key)).filter(Boolean)
+      const stops=day.places.filter(key=>key!=='kansai-kobe').map(key=>places.get(key)).filter(Boolean)
       if(tokyo&&stationStops[number]) {
         const station=stationStops[number]
         places.set(station.id,station)
@@ -422,7 +491,7 @@
     })
     for(const place of places.values()) if(place.anchor) legacy.set(place.anchor,{place})
     const planned=new Set(days.flatMap(day=>day.stops.map(place=>place.id)))
-    extras=[...places.values()].filter(place=>place.optional||!planned.has(place.id))
+    extras=[...places.values()].filter(place=>place.optional||(!planned.has(place.id)&&place.id!=='kansai-kobe'))
     $('#dates').textContent=layout.subtitle
     draw()
     renderPanel()

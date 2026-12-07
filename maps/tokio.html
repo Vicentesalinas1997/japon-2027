@@ -19,6 +19,10 @@
       <div><h1>Tokio</h1><p id="dates">Japón 2027</p></div>
     </header>
     <button id="toggle" type="button" aria-controls="panel" aria-expanded="false">☰ <span>Días y extras</span></button>
+    <div id="selection" hidden>
+      <span id="selection-label" aria-live="polite"></span>
+      <button type="button" data-view="clear" aria-label="Quitar selección del día" title="Quitar selección">×</button>
+    </div>
     <div id="controls" aria-label="Controles del mapa">
       <button type="button" data-view="out" aria-label="Alejar">−</button>
       <button type="button" data-view="in" aria-label="Acercar">+</button>

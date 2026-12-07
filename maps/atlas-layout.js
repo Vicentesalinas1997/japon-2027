@@ -20,6 +20,19 @@ const stationStops = {
   11: waypoint('busta', 'Busta Shinjuku', [35.6886,139.7008]),
   12: waypoint('toshimaen', 'Estación Toshimaen', [35.7423,139.6485])
 }
+// Planning ranges between adjacent map stops, including access and transfers.
+// The interface displays these separately from the measured straight line.
+const atlasLegEstimates = {
+  'kioto-2': ['25–35 min · a pie o metro', '25–35 min · a pie', '30–45 min · bus o taxi', '30–45 min · a pie o bus'],
+  'kioto-3': ['10–15 min · a pie', '5–10 min · a pie', '8–15 min · a pie', '5–10 min · a pie', '10–20 min · a pie'],
+  'kioto-4': ['40–60 min · tren y caminata', '10–20 min · a pie', '30–45 min · transporte y caminata', '15–25 min · a pie o bus'],
+  'kioto-5': ['45–60 min · tren y caminata', '20–30 min · tren y caminata'],
+  'kioto-6': ['5–10 min · a pie', '25–40 min · paseo a pie'],
+  'kansai-1': ['15–25 min · a pie dentro del parque', '55–80 min · Kintetsu y caminatas', '15–25 min · a pie', '10–15 min · a pie', '10–15 min · a pie'],
+  'kansai-2': ['25–40 min · transporte y caminata', '15–25 min · a pie', '25–35 min · a pie o metro', '25–40 min · metro y caminata', '15–25 min · a pie'],
+  'kansai-3': ['80 min aprox. · sendero vía centro de visitantes, verificar estado', '90–130 min · regreso a estación y conexión hacia Kobe', '15–25 min · a pie'],
+  'kansai-5': ['3–8 min · a pie', '40–60 min · transporte y caminata', '3–8 min · a pie dentro del recinto']
+}
 const atlasLayouts = {
   tokio: {
     title: 'Tokio', subtitle: '28 ene – 1 feb · 11 – 17 feb · 2027', bounds: [35.608,139.541,35.763,139.912],
@@ -34,23 +47,42 @@ const atlasLayouts = {
     ],
     vignettes: [
       {x:170,y:166,size:100,col:1,row:1},
-      {x:349,y:476,size:81,col:0,row:1},
+      {x:349,y:476,size:88,scene:'train'},
       {x:1143,y:303,size:90,col:2,row:1},
-      {x:975,y:630,size:120,boat:true}
+      {x:1030,y:105,size:72,scene:'trees'},
+      {x:975,y:630,size:120,scene:'boat'}
     ],
     primary: ['tokio-1-1','tokio-2-4','tokio-3-3','tokio-4-2','tokio-5-3','tokio-6-2','tokio-7-2','tokio-8-1','tokio-9-1','tokio-10-2','tokio-12-2']
   },
   kioto: {
     title: 'Kioto', subtitle: '2 – 6 feb · 2027', bounds: [34.877,135.651,35.057,135.822],
-    river: [[35.057,135.777],[35.034,135.767],[35.022,135.771],[35.007,135.772],[34.985,135.768],[34.960,135.755],[34.939,135.744],[34.922,135.734]],
-    labels: [['ARASHIYAMA',35.032,135.677],['HIGASHIYAMA',34.981,135.804],['CENTRO',35.026,135.747],['OGURA',34.883,135.775]],
+    base: '../media/kyoto-atlas-base.svg',
+    labels: [
+      ['ARASHIYAMA',35.040,135.679],['HIGASHIYAMA',34.980,135.810],['CENTRO',35.023,135.750],
+      ['RÍO KAMO',34.946,135.759],['FUSHIMI',34.941,135.758],['OGURA',34.883,135.774],
+      ['RÍO KATSURA',34.968,135.712],['UJI',34.880,135.813]
+    ],
+    vignettes: [
+      {x:246,y:319,size:98,col:2,row:2}, {x:280,y:574,size:81,scene:'trees'},
+      {x:1040,y:119,size:96,scene:'trees'}, {x:1080,y:588,size:84,scene:'train'},
+      {x:437,y:753,size:97,col:1,row:1}
+    ],
     primary: ['kioto-nishiki','kioto-nijo','kioto-kiyomizu','kioto-yasaka-shrine','kioto-arashiyama','kioto-kinkaku','kioto-fushimi','kioto-nintendo','kioto-ginkaku']
   },
   kansai: {
     title: 'Osaka, Nara, Kobe y Minoh', subtitle: '5 días · febrero 2027', bounds: [34.588,135.135,34.904,135.904],
-    water: [[34.588,135.135],[34.666,135.135],[34.682,135.180],[34.694,135.217],[34.707,135.280],[34.717,135.353],[34.697,135.410],[34.670,135.446],[34.635,135.447],[34.608,135.430],[34.588,135.393]],
-    river: [[34.852,135.586],[34.787,135.549],[34.752,135.524],[34.728,135.473],[34.711,135.451],[34.684,135.409]],
-    labels: [['KOBE',34.713,135.184],['MINOH',34.885,135.455],['OSAKA',34.751,135.537],['NARA',34.720,135.836],['BAHÍA DE OSAKA',34.623,135.296]],
+    base: '../media/kansai-atlas-base.svg',
+    labels: [
+      ['KOBE',34.723,135.198],['MINOH',34.889,135.465],['OSAKA',34.749,135.534],
+      ['NARA',34.719,135.841],['BAHÍA DE OSAKA',34.608,135.270],
+      ['AMAGASAKI',34.753,135.387],['SUITA',34.796,135.553],
+      ['IKOMA',34.726,135.696],['YAO',34.607,135.627],['RÍO YODO',34.786,135.593]
+    ],
+    vignettes: [
+      {x:302,y:224,size:102,scene:'trees'}, {x:840,y:210,size:92,scene:'trees'},
+      {x:380,y:583,size:129,scene:'boat'}, {x:1002,y:481,size:86,scene:'train'},
+      {x:1108,y:208,size:100,col:1,row:1}
+    ],
     primary: ['kansai-nara','kansai-dotonbori','kansai-castle','kansai-umeda','kansai-katsuo','kansai-harborland','kansai-usj','kansai-aquarium','kansai-sumiyoshi']
   }
 }
