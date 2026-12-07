@@ -97,6 +97,20 @@ function message(text) {
   toast.hidden = false
   toastTimer = setTimeout(() => {toast.hidden = true},4500)
 }
+async function copyLocation(text) {
+  if (!text) return
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text)
+    else {
+      const field=document.createElement('textarea')
+      field.value=text;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0'
+      document.body.append(field);field.select()
+      const copied=document.execCommand('copy');field.remove()
+      if (!copied) throw new Error('copy unavailable')
+    }
+    message('Ubicación copiada. Puedes pegarla en el mapa o enviarla al grupo.')
+  } catch {message('No se pudo copiar. Mantén presionada la ubicación para seleccionarla.')}
+}
 function matchRoute() {
   const [section = 'inicio', id = '', anchor = ''] = location.hash.slice(1).split('/')
   if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
@@ -160,6 +174,27 @@ function blockHTML(block, controls = '') {
     <div><h3>${safe(block.activity)}</h3>${block.note ? `<p class="muted small">${safe(block.note)}</p>` : ''}${controls}</div>
   </li>`
 }
+function dayOverview(day, order) {
+  if (!day.blocks?.length) return `<div class="day-overview day-overview-pending" aria-label="Resumen del día"><span>🗓️ Fechas y horarios por confirmar</span><span>Las paradas están en el mapa y el orden puede cambiar.</span></div>`
+  const blocks = order.map(index => day.blocks[index]).filter(Boolean)
+  const start = blocks[0]?.start, end = blocks.at(-1)?.end
+  const keyBlocks = blocks.filter(block => /reserva|reservar|entrada|programa publicado|ceremonia|actuación|actuacion|última entrada|ultima entrada|salir a más tardar|salir a mas tardar|comprar seis|tour/i.test(`${block.activity} ${block.note ?? ''}`))
+  const keyNames = [...new Set(keyBlocks.map(block => block.activity.replace(/\s*\([^)]*\)\s*/g,' ').trim()))].slice(0,2)
+  return `<section class="day-overview" aria-label="Resumen rápido del día">
+    <div class="day-overview-facts"><span>🕒 <b>${safe(start)}–${safe(end)}</b></span><span>📍 <b>${blocks.length} tramos</b></span>${keyBlocks.length ? `<span>🎟️ <b>${keyBlocks.length} punto${keyBlocks.length===1?'':'s'} clave${keyBlocks.length===1?'':'s'}</b></span>` : ''}</div>
+    ${keyNames.length ? `<details><summary>Horarios y reservas clave</summary><ul>${keyNames.map(name=>`<li>${safe(name)}</li>`).join('')}</ul></details>` : ''}
+  </section>`
+}
+function placePlanWindow(place, day) {
+  const blocks = (place.blocks ?? []).map(index=>day?.blocks?.[index]).filter(Boolean)
+  if (!blocks.length) return ''
+  const total = blocks.reduce((sum,block)=>{
+    const [sh,sm]=block.start.split(':').map(Number),[eh,em]=block.end.split(':').map(Number)
+    return sum + Math.max(0,eh*60+em-(sh*60+sm))
+  },0)
+  const duration = total >= 60 ? `${Math.floor(total/60)} h${total%60 ? ` ${total%60} min` : ''}` : `${total} min`
+  return `<p class="place-plan-window"><b>En el plan familiar.</b> ${safe(blocks[0].start)}–${safe(blocks.at(-1).end)} · ${safe(duration)} asignados.</p>`
+}
 function itineraryPage(id) {
   const active = byDay.get(id) ?? today() ?? trip.days[0]
   const currentMap = byMap.get(active.map)
@@ -183,6 +218,7 @@ function itineraryPage(id) {
         <h2 id="dia-titulo">${safe(active.title)}</h2><p>${safe(active.summary)}</p>
         ${active.note ? `<p class="muted small">${safe(active.note)}</p>` : ''}
         ${active.base ? `<p class="muted small">${safe(active.base)}</p>` : ''}
+        ${dayOverview(active,order)}
         ${active.planB ? `<details class="drawer day-variants">
           <summary>Plan A y Plan B</summary>
           <p><strong>Plan A</strong> · El horario que aparece en este día.</p>
@@ -291,7 +327,9 @@ function openPlace(place, restore) {
       ` : ''}
       ${place.description ? `<p>${safe(place.description)}</p>` : ''}
       ${place.tip ? `<p class="muted small"><b>Para la visita.</b> ${safe(place.tip)}</p>` : ''}
+      ${placePlanWindow(place,day)}
       ${admissionHTML(place)}
+      ${place.addressJa || place.address || place.coords?.every(Number.isFinite) ? `<section class="place-location" aria-label="Ubicación del lugar"><div><b>${place.addressJa || place.address ? 'Dirección' : 'Ubicación'}</b><p>${safe(place.addressJa || place.address || place.coords.map(n=>Number(n).toFixed(5)).join(', '))}</p></div>${place.coords?.every(Number.isFinite) ? `<button class="btn" type="button" data-action="copy-location" data-copy-location="${safe(place.addressJa || place.address || place.coords.join(', '))}">${place.addressJa || place.address ? 'Copiar dirección' : 'Copiar coordenadas'}</button>` : ''}</section>` : ''}
       ${place.visitInfo || place.infoSource ? `<details class="drawer practical-details"><summary>Horario, reserva y consejos</summary>
         ${place.visitInfo?.hours ? `<p><b>Horario.</b> ${safe(place.visitInfo.hours)}</p>` : ''}
         ${place.visitInfo?.booking ? `<p><b>Reserva.</b> ${safe(place.visitInfo.booking)}</p>` : ''}
@@ -742,6 +780,7 @@ document.addEventListener('click',event => {
       install:() => installPrompt?.prompt(),
       'apply-update':() => applyUpdate(button),
       'play-phrase':playPhrase,
+      'copy-location':() => copyLocation(button.dataset.copyLocation),
       'calc-key':() => insertCalculatorKey(button.dataset.key),
       'toggle-flight-refs':() => {
         const fields = root.querySelectorAll('[data-flight-ref]')

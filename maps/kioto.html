@@ -44,7 +44,7 @@ function paint(){frame=0;view.x=bound(view.x,rect.width,2280*view.scale);view.y=
 function update(x,y,scale=view.scale){view={x:bound(x,rect.width,2280*scale),y:bound(y,rect.height,1290*scale),scale};if(!frame)frame=requestAnimationFrame(paint)}
 function center(scale){update((rect.width-2280*scale)/2,(rect.height-1290*scale)/2,scale)}
 function zoom(scale,x=rect.width/2,y=rect.height/2){scale=clamp(scale,fitScale(),Math.max(2,coverScale()*3.4));const f=scale/view.scale;update(x-(x-view.x)*f,y-(y-view.y)*f,scale)}
-function resize(){const before=rect,wasFit=view&&view.scale<=fitScale()*1.01;rect=stage.getBoundingClientRect();if(!view){center(coverScale());return}const s=clamp(view.scale,fitScale(),Math.max(2,coverScale()*3.4)),f=s/view.scale;if(wasFit)center(fitScale());else update(rect.width/2-(before.width/2-view.x)*f,rect.height/2-(before.height/2-view.y)*f,s)}
+function resize(){const before=rect,wasFit=view&&view.scale<=fitScale()*1.01;rect=stage.getBoundingClientRect();if(!view){center(fitScale());return}const s=clamp(view.scale,fitScale(),Math.max(2,coverScale()*3.4)),f=s/view.scale;if(wasFit)center(fitScale());else update(rect.width/2-(before.width/2-view.x)*f,rect.height/2-(before.height/2-view.y)*f,s)}
 window.addEventListener('resize',resize);resize();
 const pointerMap=new Map();let gesture=null,previousTap=null,moved=false;
 function point(e){return{x:e.clientX-rect.left,y:e.clientY-rect.top}}
@@ -57,7 +57,7 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 stage.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation()}},true);
 stage.addEventListener('wheel',e=>{e.preventDefault();const p=point(e);zoom(view.scale*Math.exp(-e.deltaY*(e.ctrlKey ? 0.009 : 0.002)),p.x,p.y)},{passive:false});
 document.querySelectorAll('[data-action="zoom"]').forEach(b=>b.onclick=()=>zoom(view.scale*(b.dataset.delta==='1'?1.35:1/1.35)));
-document.querySelector('[data-action="fit"]').onclick=()=>center(view.scale<=fitScale()*1.01?coverScale():fitScale());
+document.querySelector('[data-action="fit"]').onclick=()=>center(fitScale());
 
 const yen=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'JPY',maximumFractionDigits:0}).format(n);
 const clp=n=>new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n);
