@@ -55,6 +55,12 @@ const dayLabel = day => day.date ? dateLabel(day.date) : day.label
 const currentDay = day => day?.date === japanDate()
 const mapHref = (map, anchor) => '#plano/' + map.id + (anchor ? '/' + anchor : '')
 const placesOf = day => day.places.map(id => byPlace.get(id))
+const itineraryGroups = () => trip.maps.flatMap(map => map.phases?.length
+  ? map.phases.map(phase => ({...phase,map,days:trip.days.filter(day => day.phase === phase.id)}))
+  : [{id:map.id,name:map.name,map,days:trip.days.filter(day => day.map === map.id)}])
+const itineraryGroupOf = day => day.phase ?? day.map
+const mapAnchorForDay = day => day.dest.includes('tokio') ? `dia-${Number(day.id.split('-').at(-1))}` : day.anchor
+const mapAnchorForPlace = place => place.dest === 'tokio' ? `dia-${Number(place.day.split('-').at(-1))}` : place.anchor
 const placeCategories = place => [place.category,...(place.otherCategories ?? [])]
 const statusOf = place => state.marks[place.id] ?? 'pending'
 const favorite = place => state.favorites.includes(place.id)
@@ -157,16 +163,16 @@ function blockHTML(block, controls = '') {
 function itineraryPage(id) {
   const active = byDay.get(id) ?? today() ?? trip.days[0]
   const currentMap = byMap.get(active.map)
-  const days = trip.days.filter(day => day.map === active.map)
+  const activeGroup = itineraryGroupOf(active)
+  const days = trip.days.filter(day => itineraryGroupOf(day) === activeGroup)
   const order = state.orders[active.id] ?? active.blocks.map((_,index) => index)
   const places = placesOf(active)
   const editing = editingOrder === active.id
   return `<div class="wrap">
     ${pageHead('Enero y febrero · 2027','Itinerario','Consulta el horario por día. Las fechas sin confirmar siguen en el orden del mapa familiar.')}
-    <nav class="tabs" aria-label="Bloques del itinerario">${trip.maps.map(map => {
-      const first = trip.days.find(day => day.map === map.id)
-      return `<a class="btn tab" href="#itinerario/${first.id}"${currentMap.id === map.id ? ' aria-current="page"' : ''}>${safe(map.name)}</a>`
-    }).join('')}</nav>
+    <nav class="tabs" aria-label="Fases y destinos del itinerario">${itineraryGroups().filter(group => group.days.length).map(group =>
+      `<a class="btn tab" href="#itinerario/${group.days[0].id}"${group.id === activeGroup ? ' aria-current="page"' : ''}>${safe(group.name)}</a>`
+    ).join('')}</nav>
     <div class="itinerary">
       <nav class="day-list" aria-label="Días del bloque">${days.map(day => `
         <a class="day-link" href="#itinerario/${day.id}"${day.id === active.id ? ' aria-current="date"' : ''}>
@@ -193,7 +199,7 @@ function itineraryPage(id) {
           <button class="btn" type="button" data-place="${place.id}"${statusOf(place) === 'visited' ? ' data-visited="true"' : ''}>
             <span aria-hidden="true">${safe(statusOf(place) === 'visited' ? '✓' : place.icon)}</span> ${safe(place.title)}
           </button>`).join('')}</div>` : ''}
-        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,active.anchor),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}
+        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,mapAnchorForDay(active)),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}
           <a class="btn" data-day-tickets="${safe(active.id)}" href="#a-mano/entradas/${safe(active.id)}" hidden></a>
         </div>
       </article>
@@ -211,7 +217,7 @@ function mapPage(id) {
     <div class="actions tool-link-row">${btn('Abrir mapa de calles','#mapa-calles','primary-button')}</div>
     <nav class="tabs" aria-label="Filtrar por destino">${[['','Todos'],...trip.destinations.map(city => [city.id,city.name])].map(([key,title]) =>
       `<a class="btn tab" href="#mapas${key ? '/'+key : ''}"${key === filters.city ? ' aria-current="page"' : ''}>${safe(title)}</a>`).join('')}</nav>
-    <section class="map-section grid two" aria-label="Planos">${maps.map(map => `<article class="card map-card">
+    <section class="map-section grid ${maps.length === 1 ? 'one' : 'two'}" aria-label="Planos">${maps.map(map => `<article class="card map-card">
       <div class="cover"><img src="media/map-${map.id}.jpg" alt="" loading="lazy"></div>
       <p class="kicker">${safe(map.dates)}</p><h3>${safe(map.name)}</h3>
       <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(map.file)}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
@@ -302,7 +308,7 @@ function openPlace(place, restore) {
          ${blocks.length ? `<ul class="timeline">${blocks.map(block => blockHTML(block)).join('')}</ul>` : ''}
          ${place.note ? `<p class="small muted">${safe(place.note)}</p>` : ''}
       </details>` : ''}
-      <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,place.anchor),'primary-button')}
+      <div class="actions">${btn('Ver en mapa ilustrado',mapHref(map,mapAnchorForPlace(place)),'primary-button')}
       ${place.coords ? btn('Mapa de calles','#mapa-calles/'+place.id) : ''}${out('Google Maps',googleMap(place))}</div>
       <label class="field">Estado en el itinerario<select id="place-state">${options(Object.entries(statusText),statusOf(place))}</select></label>
       <div><button type="button" class="btn" data-fav="${place.id}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'} Favorito</button></div>
@@ -418,7 +424,7 @@ function preparePage() {
         <progress id="offline-progress" aria-label="Archivos guardados" max="1" value="0"></progress>
         <div class="actions"><button class="btn primary-button" type="button" data-action="download">Descargar para usar sin señal</button>
         <button class="btn" type="button" data-action="verify">Verificar descarga</button></div>
-        <p class="small muted">${JAPON_OFFLINE.size} · Cuatro mapas, itinerario y fotos.</p>`)}
+        <p class="small muted">${JAPON_OFFLINE.size} · Tres mapas, itinerario y fotos.</p>`)}
       ${setting('instalar','Instalar en el celular',`<ol>
         <li><b>iPhone.</b> Abre el enlace en Safari y toca <b>Compartir → Agregar a inicio</b>. Activa <b>Abrir como app web</b> si aparece.</li>
         <li><b>Android.</b> En Chrome, toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
@@ -448,7 +454,7 @@ function creditsPage() {
   return `<div class="wrap"><div class="section">
     ${pageHead('Japón 2027','Fuentes y créditos','El programa del viaje puede cambiar. Revisa los avisos y sitios oficiales antes de reservar.')}
     <div class="grid two">
-      <section class="card"><h3>Itinerario familiar</h3><p>Tokio sigue la hoja 04 y los dos planos de las fases. Kioto y Kansai incorporan el programa de los HTML familiares. El bloque de Kansai conserva cinco jornadas numeradas, con fechas y algunos tramos por confirmar.</p></section>
+      <section class="card"><h3>Itinerario familiar</h3><p>Tokio conserva sus dos fases en el itinerario y reúne los días 1–12 en un solo mapa interactivo. Kioto y Kansai incorporan el programa de los HTML familiares. El bloque de Kansai conserva cinco jornadas numeradas, con fechas y algunos tramos por confirmar.</p></section>
       <section class="card"><h3>Fotografías</h3><ul>${photoCredit.map(([author,file,license,path]) => `<li>
         <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">${safe(author)}</a> ·
         <a href="https://creativecommons.org/${path.startsWith('zero') ? 'publicdomain' : 'licenses'}/${path}/" target="_blank" rel="noopener noreferrer">${safe(license)}</a>. Tamaño optimizado; recorte en pantalla.</li>`).join('')}</ul></section>

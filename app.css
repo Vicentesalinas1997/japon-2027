@@ -91,6 +91,7 @@ main:focus { outline:none; }
 .page-head .kicker { margin-bottom:.55rem; }
 .page-head p:not(.kicker) { margin-top:.65rem; max-width:60ch; }
 .grid { display:grid; gap:1rem; }
+.grid.one { grid-template-columns:minmax(0,1fr); }
 .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .summary-grid { display:grid; grid-template-columns:1.05fr 1.3fr 1fr; gap:1rem; margin-block:1.55rem 0; }

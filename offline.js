@@ -1,6 +1,6 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  cache: 'japon-2027-beta-30',
+  cache: 'japon-2027-beta-34',
   shell: [
     './index.html', './app.css', './app.js', './offline.js', './data/trip.json',
     './travel-tools.css', './tool-storage.js', './translation.js', './google-online.js', './browser-client.mjs', './google-config.js', './connection-mode.js',
@@ -11,10 +11,10 @@ globalThis.JAPON_OFFLINE = {
     './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'
   ],
   extras: [
-    './maps/tokio-fase-1.html', './maps/tokio-fase-2.html', './maps/kioto.html',
+    './maps/tokio.html', './maps/kioto.html',
     './maps/osaka-nara-kobe.html', './media/tokyo.jpg', './media/kioto.jpg',
     './media/osaka.jpg', './media/nara.jpg', './media/kobe.jpg', './media/minoh.jpg',
-    './media/map-tokio-1.jpg', './media/map-tokio-2.jpg',
+    './media/map-tokio.jpg',
     './media/map-kioto.jpg', './media/map-kansai.jpg',
     './media/kaminarimon.webp', './media/sensoji.webp', './media/gyoen.webp', './media/gyoen-greenhouse.webp',
     './media/places/kansai-abeno-1.webp', './media/places/kansai-abeno-2.webp', './media/places/kansai-aquarium-1.webp',
@@ -42,7 +42,10 @@ globalThis.JAPON_OFFLINE = {
     './media/places/kioto-pontocho-1.webp', './media/places/kioto-pontocho-2.webp', './media/places/kioto-sanjusangen-1.webp',
     './media/places/kioto-sanjusangen-2.webp', './media/places/kioto-station-1.webp', './media/places/kioto-station-2.webp',
     './media/places/kioto-toji-1.webp', './media/places/kioto-toji-2.webp', './media/places/kioto-tower-1.webp',
-    './media/places/kioto-tower-2.webp', './media/places/kioto-yasaka-2.webp', './media/places/tokio-1-2-1.webp',
+    './media/places/kioto-tower-2.webp', './media/places/kioto-yasaka-2.webp',
+    './media/places/kioto-yoshida-1.webp', './media/places/kioto-kodai-1.webp', './media/places/kioto-yasaka-shrine-1.webp',
+    './media/places/kioto-chion-1.webp', './media/places/kioto-tenryuji-1.webp', './media/places/kioto-ryoanji-1.webp',
+    './media/places/kioto-nanzenji-1.webp', './media/places/tokio-1-2-1.webp',
     './media/places/tokio-1-2-2.webp', './media/places/tokio-1-3-1.webp', './media/places/tokio-1-3-2.webp',
     './media/places/tokio-1-4-1.webp', './media/places/tokio-1-4-2.webp', './media/places/tokio-10-2-1.webp',
     './media/places/tokio-10-2-2.webp', './media/places/tokio-11-2-1.webp', './media/places/tokio-11-2-2.webp',
@@ -64,5 +67,5 @@ globalThis.JAPON_OFFLINE = {
     './media/places/tokio-9-1-2.webp', './media/places/tokio-9-2-1.webp', './media/places/tokio-9-2-2.webp',
     './media/places/tokio-9-3-1.webp', './media/places/tokio-9-3-2.webp'
   ],
-  size: '≈ 18,7 MB'
+  size: '≈ 19,8 MB'
 }

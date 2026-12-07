@@ -1,6 +1,6 @@
 # Japón 2027 · Guía de viaje familiar
 
-La guía incluye cuatro mapas ilustrados, seis destinos, fichas, itinerario por día, frases en japonés y respaldo del progreso. La guía y las herramientas locales se pueden usar sin cuenta tras guardarlas. Las consultas online usan la cuenta de Google de cada viajero con las cuotas gratuitas de Apps Script.
+La guía reúne el itinerario de Japón 2027, mapas ilustrados interactivos, fichas con fotos, herramientas offline y respaldo del progreso. Tokio conserva dos fases en el itinerario y muestra sus días 1–12 en un plano común; Kioto tiene su propio mapa con el cronograma familiar actualizado, navegación táctil y fichas emergentes. La guía y las herramientas locales se pueden usar sin cuenta tras guardarlas. Las consultas online usan la cuenta de Google de cada viajero con las cuotas gratuitas de Apps Script.
 
 ## Abrir en este computador
 
@@ -10,7 +10,7 @@ Desde la carpeta de este archivo:
 python3 -m http.server 4177 --bind 127.0.0.1
 ```
 
-Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servidor estático por HTTPS o localhost para instalarse y comprobar la descarga. Los cuatro archivos originales de la carpeta `maps/` también se pueden abrir de forma independiente.
+Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servidor estático por HTTPS o localhost para instalarse y comprobar la descarga. Los mapas HTML de la carpeta `maps/` se pueden abrir de forma independiente.
 
 ## Compartir por WhatsApp gratuitamente
 
@@ -23,7 +23,7 @@ Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servid
 
 ## Qué queda guardado
 
-- La portada, los cuatro planos ilustrados, 73 fichas con dos fotos cada una, los horarios y las frases. El paquete base ocupa cerca de 18,7 MB.
+- La portada, los planos ilustrados, las fichas con fotos, los horarios y las frases quedan guardados en el teléfono. El paquete base pesa aproximadamente 19,8 MB; puede variar un poco según caché y navegador.
 - En **Mapa de calles → Local**, descarga cada zona con señal. Tokio y DisneySea pesan 22 MB, Kioto y Uji 8,9 MB, Osaka 8,6 MB y las otras cuatro zonas juntas 8,6 MB. El mapa reúne los puntos del itinerario y puede mostrar la ubicación del teléfono con permiso. Las calles vienen de OpenStreetMap y Protomaps.
 - En **Traductor → Local**, descarga los idiomas por sentido. Español → japonés ocupa cerca de 92 MB y japonés → español cerca de 97 MB, con un motor compartido de 5,2 MB. Los dos sentidos juntos ocupan alrededor de 183 MB. Las 40 frases guardadas están disponibles desde la guía. La lectura requiere una voz local del sistema para el idioma de salida.
 - Las marcas de visitado o descartado, favoritos, orden de actividades, tema y tipo de cambio viven en el navegador. Los respaldos JSON se pueden compartir entre los teléfonos. La importación combina las visitas y da prioridad al archivo si existe una marca para el mismo lugar. Un ajuste de tema o cambio de moneda permanece en el teléfono donde se eligió.
@@ -37,9 +37,9 @@ Visita [http://127.0.0.1:4177](http://127.0.0.1:4177). La app necesita un servid
 
 - `data/trip.json` reúne los destinos, mapas, días, fichas y avisos en español. Conserva el identificador de cada lugar que siga vigente para que los respaldos de progreso funcionen en versiones futuras.
 - Cada día del itinerario puede ofrecer una variante en `planB`, dentro de **Plan A y Plan B**. El Plan A usa el horario diario vigente.
-- `maps/` contiene los planos originales de Tokio, Kioto y Kansai con controles táctiles y buscador de lugares. Cada archivo HTML sigue siendo autónomo. La vista integrada permite volver a la guía.
+- `maps/tokio.html` une las ilustraciones de ambas fases en un plano panorámico, con selector para enfocar cada día del 1 al 12, gestos táctiles, zoom y búsqueda de lugares. `maps/kioto.html` muestra la actualización familiar del 2 al 6 de febrero con días, horarios, paradas tocables, zoom, desplazamiento y fichas emergentes con fotos, precios y consejos. Ambos planos se guardan para usarlos sin señal.
 - Tokio adopta la programación usada para los planos con ambos alojamientos por definir. Los cinco días de Kansai mantienen la numeración del mapa hasta que la familia fije las fechas. Las visitas opcionales siguen identificadas. La cuenta regresiva apunta al 28 de enero, el primer día de actividades en Tokio. El Yen a pesos parte de la referencia familiar de 6,34 CLP/JPY, editable en Preparar.
 - Si cambias código, datos o recursos, incrementa la versión de caché en `offline.js` y el parámetro `v` de su importación en `sw.js`. Actualiza la lista de recursos si agregas fotos o mapas. Al abrir la guía con señal se guarda la nueva versión y, cuando está completa, aparece **Abrir versión nueva**. La primera actualización desde la beta anterior puede requerir cerrar todas las pestañas de la guía y volver a abrirla.
 - La calculadora de **Inicio → Herramientas** admite suma, resta, multiplicación, división y paréntesis. La tasa guardada en el dispositivo se puede cambiar allí o en **Preparar → Tipo de cambio**.
 - Las licencias de mapas, motor de traducción y componentes están en vendor/LICENCIAS.md.
-- Las fotos proceden de Wikimedia Commons. Cada ficha indica autor, fuente y licencia de sus dos imágenes. Algunos panoramas usan fotos del entorno, identificadas en el pie de foto. Las tarifas son referencias consultadas el 28 de noviembre de 2026 y se distinguen de los precios variables. Las conversiones usan la tasa editable guardada por la persona.
+- Las fotos proceden de Wikimedia Commons. Cada ficha indica autor, fuente y licencia de sus dos imágenes. Algunos panoramas usan fotos del entorno, identificadas en el pie de foto. Las tarifas son referencias consultadas el 6 de diciembre de 2026 y se distinguen de los precios variables. Las conversiones usan la tasa editable guardada por la persona.
