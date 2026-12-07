@@ -1,6 +1,7 @@
-import '../offline.js?v=51'
-import { findPlaces } from '../place-search.js?v=51'
-import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atlas-layout.js?v=51'
+import '../offline.js?v=52'
+import { findPlaces } from '../place-search.js?v=52'
+import { atlasLayouts } from './atlas-layout.js?v=52'
+import { blockTime, describeLeg as legEstimate, routeStops } from '../trip-schedule.js?v=52'
 
 (() => {
   const $ = selector => document.querySelector(selector)
@@ -32,7 +33,7 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
   const short = place => place.title.split(' · ')[0]
   const date = day => day.date
     ? new Intl.DateTimeFormat('es-CL', { weekday:'short', day:'numeric', month:'short', timeZone:'UTC' }).format(new Date(day.date+'T12:00:00Z'))
-    : 'Fecha por confirmar'
+    : day.label || 'Fecha por confirmar'
   const [south, west, north, east] = layout.bounds
   const longitudeFactor = Math.cos((south+north) * Math.PI / 360)
   const perDegree = Math.min((width-135)/((east-west)*longitudeFactor), (height-108)/(north-south))
@@ -93,18 +94,7 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     return '<span class="art'+tint+'" aria-hidden="true" style="--col:'+(tile%6)+';--row:'+Math.floor(tile/6)+'"></span>'
   }
   const path = coords => coords.map(project).map(point => point.map(n=>n.toFixed(1)).join(',')).join(' ')
-  const formatDistance = (a,b) => {
-    const dy = (b.coords[0]-a.coords[0])*111.2
-    const dx = (b.coords[1]-a.coords[1])*111.2*longitudeFactor
-    const distance = Math.hypot(dx,dy)
-    return (distance<1 ? Math.round(distance*1000/10)*10+' m' : distance.toFixed(1).replace('.',',')+' km')+' en línea recta'
-  }
-  const describeLeg = (day,index) => {
-    const tokyoEstimate = tokyo ? tokyoWalks[day.number]?.[index] : null
-    const estimate = atlasLegEstimates[day.id]?.[index]
-    const straight = formatDistance(day.stops[index],day.stops[index+1])
-    return tokyoEstimate || [straight, estimate ? '≈ '+estimate : ''].filter(Boolean).join(' · ')
-  }
+  const describeLeg = (day,index) => legEstimate(day,index,day.stops)
 
   const vignetteArt = {
     boat: `<svg viewBox="0 0 100 78" aria-hidden="true">
@@ -379,10 +369,11 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
   }
   function dayContent(day) {
     const blocks = day.blocks || []
-    const plan = blocks.length ? '<ol class="timeline">'+blocks.map(block=>'<li><b>'+esc([block.start,block.end].filter(Boolean).join('– '))+'</b><span>'+esc(block.activity)+(block.note?'<small>'+esc(block.note)+'</small>':'')+'</span></li>').join('')+'</ol>' : '<p>'+esc(day.note || '')+'</p>'+buttons(day.stops,day)
+    const plan = blocks.length ? '<ol class="timeline">'+blocks.map(block=>'<li><b>'+esc(blockTime(block))+'</b><span>'+esc(block.activity)+(block.note?'<small>'+esc(block.note)+'</small>':'')+'</span></li>').join('')+'</ol>' : '<p>'+esc(day.note || '')+'</p>'+buttons(day.stops,day)
     const legs = legButtons(day)
     return '<p class="eyebrow">'+esc('Día '+day.number+' · '+date(day))+'</p><p>'+esc(day.summary || '')+'</p>'+plan
       +(legs?'<h3>Tramos</h3><p class="map-method">Las líneas unen las paradas en orden. Los tiempos son de referencia e incluyen traslados cuando se indica.</p>'+legs:'')
+      +(day.review?'<p><a href="../?v=52#variantes/'+esc(day.id)+'" target="_top">Ver ajustes y variantes ↗</a></p>':'')
       +(day.planB?'<h3>'+esc(day.planB.title)+'</h3><p>'+esc(day.planB.text)+'</p>':'')
   }
   function showFuji(day) {
@@ -395,7 +386,7 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     const admission = place.admission
     const day = days.find(item=>item.id===place.day) || days.find(item=>item.stops.some(stop=>stop.id===place.id))
     const time = (place.blocks || []).map(index=>day?.blocks?.[index]).filter(Boolean)
-      .map(block=>[block.start,block.end].filter(Boolean).join('–')).filter(Boolean)
+      .map(block=>blockTime(block)).filter(Boolean)
     show(place.title,'<div class="place-hero">'+artwork(place)+(firstPhoto?'<figure><img src="../'+esc(firstPhoto.file)+'" alt="'+esc(firstPhoto.caption || place.title)+'"><figcaption>'+esc(firstPhoto.caption || '')+'</figcaption></figure>':'')+'</div>'
       +'<p class="eyebrow">'+esc(place.category || '')+'</p><p>'+esc(place.description || place.note || '')+'</p>'
       +(time.length?'<p><b>En el itinerario.</b> '+esc(time.join(' · '))+'</p>':'')
@@ -407,7 +398,7 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     selectDay(day)
     const start=day.stops[index], end=day.stops[index+1]
     const time=(end.blocks || []).map(block=>day.blocks?.[block]).filter(Boolean)
-      .map(block=>[block.start,block.end].filter(Boolean).join('–')).filter(Boolean)
+      .map(block=>blockTime(block)).filter(Boolean)
     show(short(start)+' → '+short(end),'<p class="eyebrow">Día '+day.number+' · parada '+(index+1)+' a '+(index+2)+'</p>'
       +'<p>'+esc(describeLeg(day,index))+'</p>'
       +(time.length?'<p><b>Bloque en destino.</b> '+esc(time.join(' · '))+'</p>':'')
@@ -547,13 +538,14 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     const place = hash.startsWith('lugar-') && places.get(hash.slice('lugar-'.length))
     if (place) { showOnMap(place); return }
     const number=hash.match(/^(?:dia-|day|d)(\d+)$/)?.[1]
+    const stableId = hash.startsWith('jornada-') && hash.slice('jornada-'.length)
     const wanted=legacy.get(hash)
-    const day=days.find(item=>item.anchor===hash || (number&&item.number===Number(number)))
+    const day=days.find(item=>item.id===stableId || item.anchor===hash || (number&&item.number===Number(number)))
     if(wanted?.place) showPlace(wanted.place)
     else if(wanted?.day) showLeg(wanted.day,wanted.index)
     else if(day) {
       focus(day)
-      if (!tokyo) show(day.title,dayContent(day))
+      if (!(tokyo && day.number===11)) show(day.title,dayContent(day))
     }
   }
   fetch(JAPON_OFFLINE.assetURL('../data/trip.json', document.baseURI)).then(response=>{
@@ -564,13 +556,9 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     places=new Map(trip.places.filter(place=>region.dest.includes(place.dest)).map(place=>[place.id,place]))
     days=trip.days.filter(day=>day.map===id||day.id.startsWith(id+'-')).map((day,index)=>{
       const number=index+1
-      const stops=day.places.filter(key=>key!=='kansai-kobe').map(key=>places.get(key)).filter(Boolean)
-      if(tokyo&&stationStops[number]) {
-        const station=stationStops[number]
-        places.set(station.id,station)
-        stops.unshift(station)
-      }
-      return {...day,number,stops:stops.filter(place=>place.coords),color:colors[index]}
+      const stops=routeStops(day, places)
+      stops.forEach(place => places.set(place.id, place))
+      return {...day,number,stops,color:colors[index]}
     })
     // Old map URLs can still open the corresponding place or route.
     const tokyoLegacy = [days.slice(0,5),days.slice(5)]
@@ -583,7 +571,7 @@ import { atlasLayouts, atlasLegEstimates, stationStops, tokyoWalks } from './atl
     for(const place of places.values()) if(place.anchor) legacy.set(place.anchor,{place})
     const planned=new Set(days.flatMap(day=>day.stops.map(place=>place.id)))
     extras=[...places.values()].filter(place=>place.optional||(!planned.has(place.id)&&place.id!=='kansai-kobe'))
-    $('#dates').textContent=layout.subtitle
+    $('#dates').textContent=region.dates + ' · 2027'
     draw()
     reset()
     if (!preview) {

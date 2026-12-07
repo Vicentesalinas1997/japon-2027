@@ -51,7 +51,15 @@
         "title": "Templo y río",
         "text": "Hagan Sensō-ji y Nakamise por la mañana, almuercen en Asakusa y terminen con un paseo corto junto al Sumida. Dejen Kappabashi y el museo como opcionales."
       },
-      "phase": "tokio-1"
+      "phase": "tokio-1",
+      "review": {
+        "title": "Dejar Asakusa compacto",
+        "main": "Lleguen temprano al templo y vuelvan a Nakamise para tiendas. Mantener Kappabashi para cuchillería y cerámica.",
+        "change": "Cambien el museo por Sumida, Mizumachi y Skytree. Versión intensa: templo temprano → Ueno (≈2,1 km en línea recta, 25–35 min puerta a puerta) → Ameyoko → Akihabara. Libera el 14 feb, con museo Samurái y río fuera del plan.",
+        "sources": [
+          "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/index.html"
+        ]
+      }
     },
     {
       "id": "tokio-2",
@@ -88,7 +96,7 @@
           "start": "16:00",
           "end": "21:00",
           "activity": "Shibuya Sky al atardecer, cruce y cena",
-          "note": "Venta para el 29/01 desde el 15/01 a las 00:00 JST (14/01, 12:00 en Santiago); cupos para seis.",
+          "note": "Entrada sugerida a Shibuya Sky a las 16:30, sujeta a cupo. Llegar al edificio antes y dejar el cruce y la cena para después.",
           "period": "Noche"
         }
       ],
@@ -103,7 +111,15 @@
         "title": "Meiji y Shibuya",
         "text": "Visiten el santuario y almuercen en Harajuku. Después vayan directo a Shibuya. Si ya tienen horario en el mirador, acomoden el resto alrededor de esa entrada."
       },
-      "phase": "tokio-1"
+      "phase": "tokio-1",
+      "review": {
+        "title": "Fijar el mirador y mover lo demás alrededor",
+        "main": "Apunten a Shibuya Sky a las 16:30 si hay cupo. Omotesando y Cat Street permiten una pausa o rato de ropa por separado.",
+        "change": "Si salen tarde de Meiji o quieren ir con calma, acorten Yoyogi y el museo opcional. Conserven el cruce y cena si se agota el mirador.",
+        "sources": [
+          "https://www.shibuya-scramble-square.com/sky/ticket/"
+        ]
+      }
     },
     {
       "id": "tokio-3",
@@ -155,7 +171,16 @@
         "title": "Trayecto corto por Toyosu",
         "text": "Mantengan teamLab si tienen entrada, almuercen en Senkyaku Banrai y dediquen la tarde a la bahía cerca de Toyosu. Odaiba y el baño termal pueden quedar fuera."
       },
-      "phase": "tokio-1"
+      "phase": "tokio-1",
+      "review": {
+        "title": "Un solo cruce de la bahía",
+        "main": "Planets y Senkyaku Banrai se hacen juntos. DiverCity es una segunda zona: 20–30 min de conexión, más si vuelven al onsen después.",
+        "change": "Después de almorzar, elijan Odaiba o Manyo Club. Si quieren ambos, divídanse o hagan el onsen mientras están en Toyosu. Mantengan Tsukiji en otro día.",
+        "sources": [
+          "https://www.teamlab.art/e/planets/",
+          "https://www.yurikamome.co.jp/en/"
+        ]
+      }
     },
     {
       "id": "tokio-4",
@@ -197,7 +222,15 @@
         "title": "DisneySea a su ritmo",
         "text": "Elijan dos atracciones que les entusiasmen y una pausa larga al almuerzo. Agreguen un espectáculo o paseo por el puerto si todavía tienen ganas."
       },
-      "phase": "tokio-1"
+      "phase": "tokio-1",
+      "review": {
+        "title": "Reservar el día para DisneySea",
+        "main": "El parque y el regreso ya llenan el día. Elijan dos atracciones por persona y una hora de encuentro para almorzar.",
+        "change": "Quien quiera descansar puede volver antes. No planifiquen una reserva de cena que obligue a todos a salir al mismo tiempo.",
+        "sources": [
+          "https://www.tokyodisneyresort.jp/en/tds/monthly/calendar/"
+        ]
+      }
     },
     {
       "id": "tokio-5",
@@ -248,7 +281,16 @@
         "title": "Mercado y cena",
         "text": "Desayunen en Tsukiji, descansen en un café y dejen Ginza para el cierre. Los jardines quedan como paseo opcional si el clima y la hora acompañan."
       },
-      "phase": "tokio-1"
+      "phase": "tokio-1",
+      "review": {
+        "title": "Liberar la tarde en Ginza",
+        "main": "Hagan Tsukiji temprano y Hamarikyu a las 10:30–11:00, antes de almorzar. Después, rato libre en Ginza o Tokyo Station, con encuentro a las 17:30.",
+        "change": "Versión intensa: tras el almuerzo, Ginza → Roppongi (≈3,5 km en línea recta, 25–40 min). Elijan dos recintos como máximo. Si adelantan ese día el arte, el 12 feb puede quedar libre. La muestra de shōjo manga del NACT figura hasta el 8 feb.",
+        "sources": [
+          "https://www.tokyo-park.or.jp/park/hama-rikyu/index.html",
+          "https://www.nact.jp/english/exhibition_special/"
+        ]
+      }
     },
     {
       "id": "kioto-2",
@@ -259,14 +301,14 @@
       "date": "2027-02-02",
       "label": "Día 1",
       "title": "Llegada, Nishiki y Setsubun en Yoshida",
-      "summary": "Mar 2 · Tren desde Tokio, comida en Nishiki, Nijō solo si el tren llega puntual y ceremonia de Setsubun a las 18:00 en Yoshida.",
-      "note": "Día intenso por la llegada. Nijō es condicional: el último ingreso es a las 16:00. Mantengan Yoshida como prioridad para la ceremonia de la tarde. Alojamiento cerca de Kyoto Station aún por definir.",
+      "summary": "Tren desde Tokio, comida en Nishiki, Nijō si llegan con margen y Setsubun en Yoshida por la tarde.",
+      "note": "Usen 10:30 como referencia de planificación para el Nozomi, con servicio pendiente. En Yoshida, 18:00 es una referencia del ritual y la hora de 2027 queda por reconfirmar con el santuario.",
       "anchor": "d2",
       "blocks": [
         {
           "start": "10:30",
           "end": "12:45",
-          "activity": "Nozomi Tokio → Kyoto",
+          "activity": "Nozomi Tokio → Kioto · horario de referencia",
           "note": "Duración aproximada 2 h 15 min según servicio. Reservar seis asientos juntos; para maletas cuya suma alto+ancho+fondo supere 160 cm, revisar la reserva de asiento con espacio para equipaje sobredimensionado.",
           "period": "Mañana"
         },
@@ -302,7 +344,7 @@
           "start": "18:00",
           "end": "19:00",
           "activity": "Setsubun: ceremonia Tsuina en Yoshida Jinja",
-          "note": "El programa publicado para el 2 de febrero indica ceremonia a las 18:00. Esperar afluencia; llegar antes y seguir instrucciones del recinto.",
+          "note": "Guardar margen para llegar antes. Las 18:00 son orientativas hasta verificar la programación del santuario para 2027.",
           "period": "Noche"
         },
         {
@@ -323,6 +365,15 @@
       "planB": {
         "title": "Llegada sin apuros",
         "text": "Dejen equipaje, coman en Nishiki y vayan directamente a Yoshida para Setsubun. Nijō se elimina si llegan tarde; terminen con una cena sencilla por Kyoto Station o Pontochō."
+      },
+      "review": {
+        "title": "Primer día sin carreras",
+        "main": "Nishiki y Yoshida sobreviven a un atraso del tren. Desde Nishiki a Nijō hay ≈2 km en línea recta; el ingreso al castillo corta antes del cierre.",
+        "change": "Mantengan Nijō solo con margen. Si lo quieren mover al 3 feb, saquen Chion-in o Kōdai-ji en vez de sumar otra visita. Confirmen la hora de Yoshida cerca del viaje.",
+        "sources": [
+          "https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en",
+          "https://www.yoshidajinja.com/gyouji.htm"
+        ]
       }
     },
     {
@@ -335,7 +386,7 @@
       "label": "Día 2",
       "title": "Higashiyama y Setsubun en Yasaka",
       "summary": "Mié 3 · Kiyomizu temprano, calles históricas, Kōdai-ji, actuación de Setsubun en Yasaka, Chion-in antes del cierre y Gion al atardecer.",
-      "note": "La jornada coincide con Setsubun y puede estar concurrida. El programa publica actos a las 11:00, 13:00, 15:00 y 16:00; para incluir Chion-in, prioricen el acto de las 13:00 y salgan de Yasaka antes de las 14:30. Los jardines de Chion-in cierran a las 16:00; si el festival se alarga, omitir Chion-in.",
+      "note": "Yasaka publica el acto de Gion Kōbu a las 13:00 del 3 de febrero. Confirmen el programa cerca del viaje y salgan antes de las 14:30 si quieren incluir Chion-in.",
       "anchor": "d3",
       "blocks": [
         {
@@ -377,7 +428,7 @@
           "start": "14:45",
           "end": "15:45",
           "activity": "Chion-in (si alcanzan a salir a tiempo)",
-          "note": "Puertas 6:20–16:00; jardines 9:00–16:00. La visita propuesta cabe con margen corto. Entrada a jardines desde ¥300; si el festival se retrasa, dejarlo para otra ocasión.",
+          "note": "La visita especial de invierno a los aposentos y al jardín tiene último acceso a las 15:30 y cierra a las 16:00. Si se atrasa Setsubun, hagan el exterior o sigan a Gion.",
           "period": "Tarde"
         },
         {
@@ -399,6 +450,16 @@
       "planB": {
         "title": "Setsubun y paseo corto",
         "text": "Kiyomizu temprano, calles de Higashiyama y la actuación de las 13:00 en Yasaka. Después elijan solo Chion-in o Gion según el horario y la energía; no intenten encajar todos los actos del festival."
+      },
+      "review": {
+        "title": "Un solo acto de Setsubun",
+        "main": "Kiyomizu, calles históricas, Yasaka y Gion funcionan como recorrido a pie. Usen el acto de las 13:00 como ancla y Chion-in como el primer recorte.",
+        "change": "Si Nijō se vuelve imprescindible, empieza allí o hazlo en un subgrupo. No muevan Kiyomizu a un horario de máxima afluencia para encajar todo. En Chion-in hay apertura invernal de los aposentos y el jardín hasta las 16:00, con último acceso a las 15:30. Vale la pena si salen de Yasaka a tiempo.",
+        "sources": [
+          "https://www.yasaka-jinja.or.jp/event/setsubun/",
+          "https://kyoto.travel/en/travel-inspiration/kyoto-shrines-and-temples-open-to-morning-prayers-and-visits/",
+          "https://kyoto.travel/en/travel-inspiration/winter-openings/"
+        ]
       }
     },
     {
@@ -411,14 +472,14 @@
       "label": "Día 3",
       "title": "Tō-ji, Arashiyama y templos del noroeste",
       "summary": "Jue 4 · Tō-ji 8:30, Arashiyama y Tenryū-ji, luego Ryōan-ji y Kinkaku-ji. Día intenso, con traslados que hay que cuidar.",
-      "note": "Cinco visitas en dos sectores separados: salir puntual de Arashiyama hacia Ryōan-ji. Si se atrasan, omitir Ryōan-ji y conservar Kinkaku-ji antes de su cierre a las 17:00. El acceso especial al interior de la pagoda de Tō-ji para 2027 no está publicado. Recordatorio: el QR del museo se habilita el jueves 4 a las 14:00 JST (02:00 en Chile); guardarlo en un teléfono.",
+      "note": "Cinco visitas en dos sectores separados: salir puntual de Arashiyama hacia Ryōan-ji. Si se atrasan, omitir Ryōan-ji y conservar Kinkaku-ji antes de su cierre a las 17:00. La apertura invernal permite ver el primer nivel de la pagoda de Tō-ji desde las 08:30, con entrada de ¥1.200 por adulto. Recordatorio: el QR del museo se habilita el jueves 4 a las 14:00 JST (02:00 en Chile); guardarlo en un teléfono.",
       "anchor": "d4",
       "blocks": [
         {
           "start": "08:30",
           "end": "09:30",
           "activity": "Tō-ji",
-          "note": "Recinto 5:00–17:00; salas Kondo/Kōdō 8:00–17:00, última entrada 16:30. La pagoda se puede ver desde fuera; su apertura especial interior para febrero 2027 está por confirmar.",
+          "note": "Apertura de invierno del primer nivel de la pagoda desde las 08:30. Entrada adulta ¥1.200 incluida la general; si entran, cuiden la salida a las 09:30.",
           "period": "Mañana"
         },
         {
@@ -474,6 +535,16 @@
       "planB": {
         "title": "Arashiyama y Kinkaku con calma",
         "text": "Empiecen por Tō-ji y dediquen la mañana a Arashiyama/Tenryū-ji. Vayan directo a Kinkaku-ji y omitan Ryōan-ji si el trayecto o el almuerzo toma más tiempo."
+      },
+      "review": {
+        "title": "Quitar un templo para ganar una tarde",
+        "main": "Tō-ji → Arashiyama son ≈8 km en línea recta. Arashiyama y Tenryū-ji se hacen juntos. Corten Ryōan-ji si tienen poco margen hacia Kinkaku-ji. La apertura de invierno permite visitar el primer nivel de la pagoda de Tō-ji a las 08:30.",
+        "change": "Si quieren una tarde completa libre, hagan Arashiyama y Tenryū-ji por la mañana y renuncien a Ryōan-ji y Kinkaku-ji ese día. Alternativa de intensidad: agrupar Ryōan-ji y Kinkaku-ji como bloque norte y hacer el bosque sin visitas largas.",
+        "sources": [
+          "https://www.shokoku-ji.jp/en/kinkakuji/",
+          "https://www.tenryuji.com/en/",
+          "https://kyoto.travel/en/travel-inspiration/winter-openings/"
+        ]
       }
     },
     {
@@ -533,6 +604,14 @@
       "planB": {
         "title": "Museo y primera parte de Fushimi",
         "text": "Mantengan la entrada del museo. Si salen cansados, suban solo por los primeros túneles de torii y vuelvan antes de oscurecer; Kyoto Tower queda como alternativa si el grupo aún tiene energía."
+      },
+      "review": {
+        "title": "Cuidar la entrada ya comprada",
+        "main": "Entrada de Nintendo a las 10:00–10:30. Museo en Ogura y Fushimi se conectan por la línea JR Nara, con tren local a Inari.",
+        "change": "Dejen la torre de Kioto para quien aún tenga energía. Si quieren descansar juntos, hagan solo los primeros torii de Fushimi y vuelvan con luz.",
+        "sources": [
+          "https://museum.nintendo.com/en/guide/index.html"
+        ]
       }
     },
     {
@@ -544,8 +623,8 @@
       "date": "2027-02-06",
       "label": "Día 5",
       "title": "Ginkaku-ji, Camino del Filósofo y Nanzen-ji",
-      "summary": "Sáb 6 · Mañana en el noreste de Kioto y salida hacia Osaka después de almorzar; sin visitas en Osaka dentro de este bloque.",
-      "note": "El 6 de febrero es sábado, no feriado nacional japonés (el Año Nuevo Lunar no es feriado oficial en Japón). Puede haber más gente por ser fin de semana. Guardar margen para recoger equipaje y tomar el tren a Osaka.",
+      "summary": "Ginkaku-ji al abrir, Camino del Filósofo y Nanzen-ji. Almuerzo y JR a Osaka para la primera tarde por Minami.",
+      "note": "El Camino del Filósofo mide unos 2 km siguiendo el canal. Mantengan 35–50 min de Nanzen-ji a la estación o al hotel, más tiempo para recuperar las maletas.",
       "anchor": "d6",
       "blocks": [
         {
@@ -579,8 +658,15 @@
         {
           "start": "12:30",
           "end": "14:00",
-          "activity": "Almuerzo, equipaje y estación",
+          "activity": "Almuerzo, equipaje y vuelta a la estación",
           "note": "Elegir almuerzo cerca del recorrido o estación, recoger maletas y tomar el tren reservado/servicio elegido a Osaka. Este bloque solo contempla el cierre de la mañana de Kioto.",
+          "period": "Tarde"
+        },
+        {
+          "start": "14:00",
+          "end": "15:30",
+          "activity": "JR Special Rapid Kioto → Osaka",
+          "note": "Unos 30 min en tren. El bloque incluye margen de estación y conexión con el sector de alojamiento. La tarde sigue en Kansai, día 1.",
           "period": "Tarde"
         }
       ],
@@ -592,7 +678,411 @@
       "planB": {
         "title": "Mañana breve antes de Osaka",
         "text": "Visiten Ginkaku-ji al abrir y caminen solo el tramo inicial del Camino del Filósofo. Dejen Nanzen-ji para otro viaje si prefieren almorzar temprano y trasladarse sin prisa."
+      },
+      "legTimes": [
+        "5–10 min · a pie",
+        "25–40 min · a pie por el canal"
+      ],
+      "review": {
+        "title": "Terminar Kioto con un circuito que no retrocede",
+        "main": "Ginkaku-ji abre a las 09:00 en invierno. Sigan unos 2 km junto al canal hacia Nanzen-ji. Después de almorzar, equipaje y JR a Osaka.",
+        "change": "Si quieren llegar antes a Osaka, acorten el paseo en el canal y salten Nanzen-ji. Si prefieren Kioto con pausa, Kuromon es la primera visita que cae en Minami.",
+        "sources": [
+          "https://kyoto.travel/en/travel-inspiration/kyoto-shrines-and-temples-open-to-morning-prayers-and-visits/",
+          "https://ja.kyoto.travel/flower/momiji/single.php?flower_id=1184",
+          "https://www.westjr.co.jp/global/common/tag/access/en_202003JWRP-A3_02-02-01.pdf"
+        ]
+      },
+      "nextDay": "kansai-1"
+    },
+    {
+      "id": "kansai-1",
+      "dest": [
+        "nara",
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "2027-02-06",
+      "label": "Día 1",
+      "title": "Llegada a Osaka y Minami",
+      "summary": "Primera tarde en Osaka · Kuromon si llegan a tiempo, Shinsaibashi, Orange Street y Dōtonbori.",
+      "note": "La mañana es de Kioto. El primer bloque en Osaka es flexible: si las maletas o el tren se demoran, vayan directamente a Shinsaibashi y Dōtonbori. Las tiendas de Kuromon tienen horarios distintos.",
+      "anchor": "day1",
+      "blocks": [
+        {
+          "start": "15:30",
+          "end": "16:30",
+          "activity": "Kuromon (si todavía hay puestos abiertos)",
+          "note": "Visita corta. Si prefieren ver el mercado en funcionamiento, cámbienlo al desayuno de otro día.",
+          "period": "Tarde"
+        },
+        {
+          "start": "16:45",
+          "end": "17:45",
+          "activity": "Shinsaibashi",
+          "note": "Tiendas y paseo cubierto.",
+          "period": "Tarde"
+        },
+        {
+          "start": "18:00",
+          "end": "18:50",
+          "activity": "Orange Street y Horie",
+          "note": "Vitrinear ropa, segunda mano y objetos; volver por la zona de Amerikamura.",
+          "period": "Noche"
+        },
+        {
+          "start": "19:05",
+          "end": "21:00",
+          "activity": "Dōtonbori y cena",
+          "note": "Paseo por el canal. Hozenji Yokochō está cerca y permite apartarse de la vía más concurrida.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "kansai-kuromon",
+        "kansai-shinsaibashi",
+        "kansai-orange",
+        "kansai-dotonbori"
+      ],
+      "planB": {
+        "title": "Cena y luces en Minami",
+        "text": "Si llegan tarde, elijan Dōtonbori más una vuelta por Hozenji. Shinsaibashi y Horie quedan para el miércoles o un rato de compras."
+      },
+      "legTimes": [
+        "15–20 min · a pie",
+        "8–12 min · a pie",
+        "10–15 min · a pie"
+      ],
+      "review": {
+        "title": "Llegada y vitrineo sin cambiar de barrio",
+        "main": "Kuromon → Shinsaibashi → Horie → Dōtonbori. Aproximadamente 2,2 km en línea recta sumando tramos; 35–50 min de caminata entre paradas, aparte de tiendas, equipaje y cena.",
+        "change": "Si llegan pasadas las 16:30, prioricen Horie o Shinsaibashi y cierren en Dōtonbori. Dejen el mercado para otra mañana y sumen Hozenji si les queda cerca. En otra mañana, Den Den Town queda junto a Kuromon y sirve para manga, juegos y figuras.",
+        "sources": [
+          "https://www.osaka-info.jp/en/spot/kuromon-market/",
+          "https://www.osaka-info.jp/en/spot/dotonbori/",
+          "https://osaka-info.jp/en/spot/nippombashi-denden-town/"
+        ]
       }
+    },
+    {
+      "id": "kansai-2",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "2027-02-07",
+      "label": "Día 2",
+      "title": "Nara y Osaka Sur",
+      "summary": "Parque de Nara y Tōdai-ji · vuelta por Tennoji y Shinsekai si el grupo aún tiene energía.",
+      "note": "Dejen la mañana y el almuerzo para Nara. Vuelvan antes si quieren Shinsekai. Para alargar Nara con Nigatsudō, Kasuga Taisha o Naramachi, dejen Osaka Sur como extra.",
+      "anchor": "day2",
+      "blocks": [
+        {
+          "start": "08:30",
+          "end": "10:00",
+          "activity": "Tren hacia Nara y acceso al parque",
+          "note": "Desde Namba, Kintetsu-Nara es un acceso práctico. La ruta final depende de la base.",
+          "period": "Mañana"
+        },
+        {
+          "start": "10:00",
+          "end": "11:00",
+          "activity": "Parque de Nara",
+          "note": "Paseo en dirección al Gran Buda.",
+          "period": "Mañana"
+        },
+        {
+          "start": "11:00",
+          "end": "12:20",
+          "activity": "Tōdai-ji y Nigatsudō si alcanzan",
+          "note": "Sala del Gran Buda 08:00–17:00 en invierno.",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:20",
+          "end": "15:00",
+          "activity": "Almuerzo y paseo por Nara",
+          "note": "Elegir un extra: Naramachi o Kasuga Taisha. Si eligen Kasuga, puede ocupar el bloque de Osaka Sur.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "15:00",
+          "end": "16:30",
+          "activity": "Regreso hacia Tennoji",
+          "note": "Prever 60–90 min desde el entorno de Tōdai-ji según estación, caminatas y conexión.",
+          "period": "Tarde"
+        },
+        {
+          "start": "16:30",
+          "end": "18:00",
+          "activity": "Shinsekai",
+          "note": "Paseo, primeras luces y cena temprana si les apetece.",
+          "period": "Tarde"
+        },
+        {
+          "start": "18:20",
+          "end": "20:00",
+          "activity": "Abeno Harukas o cena por Tennoji",
+          "note": "Mirador opcional. Elijan un solo mirador de pago en Osaka si también consideran Umeda.",
+          "period": "Noche"
+        }
+      ],
+      "places": [
+        "kansai-nara",
+        "kansai-todai",
+        "kansai-shinsekai",
+        "kansai-abeno"
+      ],
+      "planB": {
+        "title": "Nara sin correr",
+        "text": "Tras Tōdai-ji, hagan Nigatsudō o Kasuga Taisha. Vuelvan a su sector de Osaka solo para cenar."
+      },
+      "legTimes": [
+        "15–25 min · a pie dentro del parque",
+        "60–90 min · tren y caminatas",
+        "15–20 min · a pie"
+      ],
+      "review": {
+        "title": "Nara tiene suficiente para un día completo",
+        "main": "El Gran Buda, el parque y Nigatsudō ya forman un buen recorrido. Si toman el tren a Tennoji, Shinsekai y Abeno quedan a unos 15–20 min a pie entre sí.",
+        "change": "Escoger Kasuga Taisha o Naramachi si quieren más Nara; cambien Osaka Sur por eso. Para sumar Sumiyoshi, pueden usarlo en vez de Abeno, dejando el miércoles más libre para el tren. Si quieren el Año Nuevo Lunar en Kobe, intercambien Nara al lunes 8 y vayan a Nankinmachi el domingo 7.",
+        "sources": [
+          "https://www.todaiji.or.jp/haikan/",
+          "https://www.visitnara.jp/venues/A01059/",
+          "https://www.visitnara.jp/venues/A00487/",
+          "https://www.nankinmachi.or.jp/index.php/news/detail/171"
+        ]
+      }
+    },
+    {
+      "id": "kansai-3",
+      "dest": [
+        "minoh",
+        "kobe"
+      ],
+      "map": "kansai",
+      "date": "2027-02-08",
+      "label": "Día 3",
+      "title": "Minoh y Kobe",
+      "summary": "Katsuo-ji y cascadas por la mañana · Kobe Harborland y Chinatown por la tarde.",
+      "note": "Es el día más exigente de Kansai. De las cascadas a Harborland hay unos 33 km en línea recta. Con accesos, caminata y transbordos, reserven 90–130 min. Si el sendero no está en buenas condiciones, elijan Katsuo-ji con acceso por bus o recorran Osaka centro.",
+      "anchor": "day3",
+      "blocks": [
+        {
+          "start": "08:00",
+          "end": "09:30",
+          "activity": "Traslado a Katsuo-ji",
+          "note": "Base → Minoh-Kayano → bus. Confirmar horarios de ida y regreso.",
+          "period": "Mañana"
+        },
+        {
+          "start": "09:30",
+          "end": "10:45",
+          "activity": "Templo Katsuo-ji",
+          "note": "Paseo de los daruma y jardines.",
+          "period": "Mañana"
+        },
+        {
+          "start": "10:45",
+          "end": "12:45",
+          "activity": "Cascadas de Minoh y pausa",
+          "note": "La conexión a pie depende de la ruta abierta y el estado del sendero. Dejar margen y no acortar por atajos sin verificar.",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:45",
+          "end": "15:00",
+          "activity": "Almuerzo corto y conexión hacia Kobe",
+          "note": "La caminata de salida y los transbordos ocupan buena parte del bloque; si se atrasan, acorten Minoh.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "15:00",
+          "end": "17:30",
+          "activity": "Kobe Harborland y Meriken Park",
+          "note": "Puerto y paseo por el frente marítimo.",
+          "period": "Tarde"
+        },
+        {
+          "start": "17:50",
+          "end": "20:00",
+          "activity": "Nankinmachi y cena",
+          "note": "Regreso a Osaka después de cenar.",
+          "period": "Tarde"
+        }
+      ],
+      "places": [
+        "kansai-katsuo",
+        "kansai-minoh",
+        "kansai-harborland",
+        "kansai-chinatown"
+      ],
+      "planB": {
+        "title": "Osaka centro en vez de la excursión",
+        "text": "Castillo al abrir, Tenmangū, almuerzo y tiendas de Nakazakichō, y atardecer en Umeda. Es la mejor alternativa de interior si llueve."
+      },
+      "legTimes": [
+        "70–100 min · sendero, si está abierto",
+        "90–130 min · salida a estación y tren",
+        "20–30 min · a pie"
+      ],
+      "review": {
+        "title": "Decidir si quieren excursión o el Osaka que falta",
+        "main": "Minoh → Kobe tiene ≈33 km en línea recta y requiere 90–130 min con conexiones. Si vale la pena Kobe, hagan Katsuo-ji o las cascadas, no necesariamente los dos.",
+        "change": "Si les interesa el festival, hagan Kobe el domingo 7 y Nara el lunes 8; Minoh queda como opción. Si prefieren Osaka centro el lunes, hagan Castillo 09:00 → Tenmangū hacia las 11:15 → Nakazakichō y almuerzo → Umeda al atardecer. Presupuesten 20–35 min por tramo con caminatas o metro.",
+        "sources": [
+          "https://discover.osaka-info.jp/en/spots/katsuoji",
+          "https://www.osakacastle.net/pdf/leaflet/english_202604.pdf",
+          "https://www.city.kobe.lg.jp/documents/13257/20190606142201.pdf",
+          "https://www.nankinmachi.or.jp/index.php/news/detail/171"
+        ]
+      }
+    },
+    {
+      "id": "kansai-4",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "2027-02-09",
+      "label": "Día 4",
+      "title": "Universal Studios Japan",
+      "summary": "Día completo para Universal · organizar Nintendo World, Harry Potter y pausas según las entradas.",
+      "note": "El calendario oficial consultado aún mostraba diciembre y enero, así que la apertura, cierre y tarifa del 9 de febrero quedan por confirmar. Revisen el Studio Pass para seis y la forma de acceder a Super Nintendo World.",
+      "anchor": "day4",
+      "blocks": [
+        {
+          "start": "07:30",
+          "end": "09:00",
+          "activity": "Traslado a Universal City y llegada a la entrada",
+          "note": "Hora de salida orientativa: llegar entre 45 y 60 min antes de la apertura cuando se publique.",
+          "period": "Mañana"
+        },
+        {
+          "start": "09:00",
+          "end": "12:30",
+          "activity": "Primer bloque de atracciones",
+          "note": "Priorizar el turno de Super Nintendo World si lo consiguen. Algunos accesos se gestionan en la app oficial del parque.",
+          "period": "Mañana",
+          "window": "Apertura por confirmar"
+        },
+        {
+          "start": "12:30",
+          "end": "14:00",
+          "activity": "Almuerzo y descanso",
+          "note": "Acuerden punto de encuentro si se separan.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "14:00",
+          "end": "19:00",
+          "activity": "Harry Potter, espectáculos y compras",
+          "note": "Orden según turnos y tiempo de espera. La hora de salida es flexible.",
+          "period": "Tarde",
+          "window": "Tarde · según cierre"
+        }
+      ],
+      "places": [
+        "kansai-usj"
+      ],
+      "planB": {
+        "title": "Dos zonas y pausas",
+        "text": "Prioricen dos áreas y un almuerzo largo. Mantengan tiempo para la vuelta a Osaka antes del tren del día siguiente."
+      },
+      "legTimes": [],
+      "review": {
+        "title": "Asegurar el parque antes de moverlo de día",
+        "main": "Verifiquen apertura, Studio Pass y acceso a Super Nintendo World. Vinculen los seis pases en la app oficial si quieren optar juntos al acceso de zona.",
+        "change": "Si el parque se cambia al lunes 8, trasladen Minoh/Kobe o el circuito urbano al martes 9. Eviten usar el 10 para el parque, porque ese día también viajan.",
+        "sources": [
+          "https://www.usj.co.jp/web/ja/jp/park-guide/schedule/park-hour",
+          "https://www.usj.co.jp/web/en/us/enjoy/numbered-ticket"
+        ]
+      }
+    },
+    {
+      "id": "kansai-5",
+      "dest": [
+        "osaka"
+      ],
+      "map": "kansai",
+      "date": "2027-02-10",
+      "label": "Día 5",
+      "title": "Bahía de Osaka y tren a Tokio",
+      "summary": "Kaiyukan y Tempozan por la mañana · Sumiyoshi opcional · Shinkansen en la tarde o noche.",
+      "note": "La salida a Tokio es flexible y todavía no tiene hora. Usen el horario real del tren para decidir si cabe Sumiyoshi y cuándo volver por el equipaje. Como referencia, un Nozomi entre Shin-Osaka y Tokio tarda alrededor de 2 h 20–30 min según servicio, más accesos.",
+      "anchor": "day5",
+      "blocks": [
+        {
+          "start": "09:00",
+          "end": "10:00",
+          "activity": "Traslado a Osaka-ko y entrada al acuario",
+          "note": "Este bloque se desplaza si el calendario de Kaiyukan indica otra apertura o un turno distinto.",
+          "period": "Mañana"
+        },
+        {
+          "start": "10:00",
+          "end": "12:15",
+          "activity": "Kaiyukan",
+          "note": "Dejar 2 h aproximadamente; confirmar apertura y entrada con hora.",
+          "period": "Mañana"
+        },
+        {
+          "start": "12:15",
+          "end": "13:45",
+          "activity": "Almuerzo en Tempozan y noria opcional",
+          "note": "Noria y acuario quedan al lado. Si hay fila, basta caminar por el puerto.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "13:45",
+          "end": "14:45",
+          "activity": "Traslado hacia Sumiyoshi · opcional",
+          "note": "Reservar 40–60 min de zona a zona. Saltarlo si saldrán temprano hacia Shin-Osaka.",
+          "period": "Mediodía"
+        },
+        {
+          "start": "14:45",
+          "end": "15:45",
+          "activity": "Sumiyoshi Taisha y su puente · opcional",
+          "note": "Ambos están juntos. Hacerlo solo si el tren y la recogida de equipaje dejan margen.",
+          "period": "Tarde"
+        },
+        {
+          "start": "",
+          "end": "",
+          "activity": "Equipaje → Shin-Osaka → Tokio",
+          "note": "Contar 60–90 min para recuperar equipaje y llegar al andén desde el último paseo, según la base. Reservar seis asientos y decidir si conviene Shinagawa o Tokyo Station.",
+          "period": "Tarde–noche",
+          "window": "Tarde–noche · hora por definir"
+        }
+      ],
+      "places": [
+        "kansai-aquarium",
+        "kansai-tempozan",
+        "kansai-sumiyoshi",
+        "kansai-bridge"
+      ],
+      "planB": {
+        "title": "Solo bahía antes del tren",
+        "text": "Acuario y almuerzo en Tempozan. Si la salida se adelanta, vayan directo por el equipaje. Umeda puede reemplazar la bahía si prefieren quedarse cerca de Shin-Osaka."
+      },
+      "legTimes": [
+        "3–8 min · a pie",
+        "40–60 min · transporte y caminata",
+        "3–8 min · a pie"
+      ],
+      "review": {
+        "title": "Fijar primero la salida a Tokio",
+        "main": "Kaiyukan y Tempozan están juntos. Sumiyoshi está a ≈7,4 km en línea recta desde Tempozan y requiere unos 40–60 min. Con un tren tarde, cabe con holgura solo si dejan margen para equipaje y andén.",
+        "change": "Si el tren sale temprano, hagan solo la bahía. Si prefieren un último día urbano, Castillo de Osaka y Umeda son el reemplazo, con la estación de salida más a mano. Dejen tarde libre si ya hicieron las visitas.",
+        "sources": [
+          "https://www.kaiyukan.com/info/hours/",
+          "https://global.jr-central.co.jp/en/info/timetable/",
+          "https://smart-ex.jp/en/entraining/oversized-baggage/"
+        ]
+      },
+      "nextDay": "tokio-6"
     },
     {
       "id": "tokio-6",
@@ -650,7 +1140,16 @@
         "title": "Jardín, café y un solo sector",
         "text": "Almuercen, recorran el jardín por la entrada de Shinjuku y descansen en un café. Por la noche elijan entre Golden Gai y Omoide Yokocho."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Proteger la mañana libre",
+        "main": "Júntense a las 12:00 en Shinjuku y mantengan Gyoen a las 13:30. Por la noche, los microbares funcionan mejor si pueden dividirse 3 y 3. El 11 feb es feriado.",
+        "change": "Para liberar el 15 feb completo, hagan Pokémon Center a las 10:00 en Ikebukuro y salgan hacia Shinjuku a más tardar a las 11:15. Presupuesten 30–45 min puerta a puerta desde Sunshine City.",
+        "sources": [
+          "https://www.env.go.jp/garden/shinjukugyoen/english/",
+          "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+        ]
+      }
     },
     {
       "id": "tokio-7",
@@ -701,7 +1200,17 @@
         "title": "Una visita de arte",
         "text": "Elijan un museo y almuercen cerca. City View puede ser una segunda parada si queda tiempo y visibilidad."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Concentrar arte y torre en la misma zona",
+        "main": "Elijan Mori + City View o NACT + Borderless. Los recintos quedan vecinos, pero visitar los tres hace pesada la jornada.",
+        "change": "Si quieren Tokyo Tower, pásenla del 17 al 12 feb. Desde Borderless son ≈0,6 km en línea recta y 10–15 min a pie, frente a 45–60 min desde Warner. Pueden sumar Zōjō-ji como paseo si todavía hay luz.",
+        "sources": [
+          "https://www.nact.jp/english/",
+          "https://www.mori.art.museum/en/",
+          "https://www.teamlab.art/e/tokyo/"
+        ]
+      }
     },
     {
       "id": "tokio-8",
@@ -744,7 +1253,15 @@
         "title": "Ghibli y una pausa",
         "text": "Mantengan la entrada al museo si la tienen. Después almuercen en Kichijoji y hagan un tramo corto junto al estanque de Inokashira."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Anclar Mitaka a la entrada de Ghibli",
+        "main": "Ghibli → parque → Kichijoji funciona sin volver sobre los pasos. Cuiden el turno de entrada, y dejen parque y tiendas para después.",
+        "change": "Si se agota el sábado 13, prueben domingo 14 e intercambien Ueno/Akihabara. Si no hay entrada, Kichijoji o una jornada vintage en Shimokitazawa funciona sola.",
+        "sources": [
+          "https://www.ghibli-museum.jp/en/tickets/"
+        ]
+      }
     },
     {
       "id": "tokio-9",
@@ -795,7 +1312,16 @@
         "title": "Un museo y una pausa",
         "text": "Elijan un museo de Ueno y almuerzo en Ameyoko. Akihabara puede quedar como una vuelta breve de tarde."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Adelantar Akihabara si les interesan las tiendas",
+        "main": "Hagan un museo principal en Ueno y almuerzo en Ameyoko. Salgan hacia Akihabara a las 15:30–16:00 para no comprimir tiendas y arcades.",
+        "change": "Si prefieren barrio antiguo, Yanaka o Nezu reemplaza el segundo museo. Solo unir con Asakusa si están dispuestos a perder el Museo Samurái y el paseo largo del Sumida.",
+        "sources": [
+          "https://www.tnm.jp/?lang=en",
+          "https://www.gotokyo.org/en/destinations/northern-tokyo/yanaka-and-nezu/index.html"
+        ]
+      }
     },
     {
       "id": "tokio-10",
@@ -837,7 +1363,16 @@
         "title": "Todo bajo techo",
         "text": "Quédense en Sunshine City para Pokémon Center, almuerzo y una sola actividad adicional. El acuario queda como opción si el grupo tiene ganas."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Dejar Ikebukuro libre después de almorzar",
+        "main": "Pokémon y almuerzo juntos. Desde las 14:00, cada uno elige manga, acuario, mirador, compras o regreso al hotel. Encuentro de tarde, por ejemplo 18:30 en Sunshine City.",
+        "change": "Si adelantan Pokémon al 11 feb, liberen el 15 entero. Puede quedar para gustos distintos o como respaldo de Fuji, sujeto al operador.",
+        "sources": [
+          "https://sunshinecity.jp/en/",
+          "https://www.pokemon.co.jp/shop/en/pokecen/megatokyo/"
+        ]
+      }
     },
     {
       "id": "tokio-11",
@@ -847,13 +1382,13 @@
       "map": "tokio",
       "date": "2027-02-16",
       "title": "Fuji y Kawaguchiko",
-      "summary": "Bus, lago y miradores · según clima",
+      "summary": "Tour a Fuji por definir · lago, miradores y plan según visibilidad",
       "blocks": [
         {
           "start": "07:00",
           "end": "11:30",
-          "activity": "Excursión al monte Fuji en bus desde Shinjuku",
-          "note": "Bus web ¥2.000 por tramo (¥4.000 ida/vuelta); reservar seis asientos, tarifa de mostrador ¥4.400 ida/vuelta.",
+          "activity": "Salida hacia Fuji y Kawaguchiko · referencia del tour",
+          "note": "El grupo está evaluando un tour privado. Punto de encuentro y hora los confirma el operador. Bus desde Shinjuku como alternativa.",
           "period": "Mañana"
         },
         {
@@ -873,8 +1408,8 @@
         {
           "start": "17:00",
           "end": "20:00",
-          "activity": "Bus de regreso y cena cerca de la base",
-          "note": "Reservar también el regreso; considerar posibles demoras de tráfico.",
+          "activity": "Regreso a Tokio y cena cerca de la base",
+          "note": "Bloque flexible según operador, ruta y tráfico.",
           "period": "Noche"
         }
       ],
@@ -887,7 +1422,15 @@
         "title": "Alternativa si el Fuji no se ve",
         "text": "Si llevan adelante la salida, hagan un paseo corto junto al lago y una pausa caliente. Si prefieren cambiar el día, usen un panorama pendiente de Tokio que no dependa del cielo despejado."
       },
-      "phase": "tokio-2"
+      "phase": "tokio-2",
+      "review": {
+        "title": "Cotizar el tour de Fuji para seis",
+        "main": "Pidan total, seis plazas de pasajeros, peajes, recogida, cancelación y plan con mala visibilidad. El lago y un mirador bastan para hacer buenas pausas.",
+        "change": "Intercambien 15 y 16 solo si el operador acepta. Si se cae Fuji, elijan Shimokitazawa para ropa usada, Jimbōchō para libros o Nakano para figuras. El 17 queda cerca de Warner.",
+        "sources": [
+          "https://bus.fujikyu.co.jp/highway/detail/id/1/"
+        ]
+      }
     },
     {
       "id": "tokio-12",
@@ -937,130 +1480,15 @@
         "title": "Solo el Studio Tour",
         "text": "Mantengan el horario del Studio Tour y hagan la visita con pausas. Dejen Tokyo Tower como extra si les queda energía al salir."
       },
-      "phase": "tokio-2"
-    },
-    {
-      "id": "kansai-1",
-      "dest": [
-        "nara",
-        "osaka"
-      ],
-      "map": "kansai",
-      "date": "",
-      "label": "Día 1 · Fecha por confirmar",
-      "title": "Nara y Minami",
-      "summary": "Parque de Nara y Tōdai-ji; después Mercado Kuromon, Shinsaibashi, Orange Street y Dōtonbori.",
-      "note": "El mapa no indica horarios.",
-      "anchor": "day1",
-      "blocks": [],
-      "places": [
-        "kansai-nara",
-        "kansai-todai",
-        "kansai-kuromon",
-        "kansai-shinsaibashi",
-        "kansai-orange",
-        "kansai-dotonbori"
-      ],
-      "planB": {
-        "title": "Una zona para caminar menos",
-        "text": "Elijan Tōdai-ji y el Parque de Nara, o un paseo por Kuromon y Dōtonbori en Osaka si prefieren pasar el día en una sola zona."
-      }
-    },
-    {
-      "id": "kansai-2",
-      "dest": [
-        "osaka"
-      ],
-      "map": "kansai",
-      "date": "",
-      "label": "Día 2 · Fecha por confirmar",
-      "title": "Kita y Osaka Sur",
-      "summary": "Castillo de Osaka, Nakazakichō, Umeda Sky Building y, según el resumen, Shinsekai y Abeno Harukas. Tenmangū aparece en la ruta azul.",
-      "note": "Hay diferencias entre las rutas de colores y el resumen; confirmar el orden.",
-      "anchor": "day2",
-      "blocks": [],
-      "places": [
-        "kansai-castle",
-        "kansai-nakazakicho",
-        "kansai-umeda",
-        "kansai-tenmangu",
-        "kansai-shinsekai",
-        "kansai-abeno"
-      ],
-      "planB": {
-        "title": "Castillo y una segunda parada",
-        "text": "Recorran el castillo y el parque, y elijan Umeda o Nakazakichō. Si se quedan al norte, Shinsekai y Abeno pueden quedar como opciones para otro momento."
-      }
-    },
-    {
-      "id": "kansai-3",
-      "dest": [
-        "minoh",
-        "kobe"
-      ],
-      "map": "kansai",
-      "date": "",
-      "label": "Día 3 · Fecha por confirmar",
-      "title": "Minoh y Kobe",
-      "summary": "Katsuo-ji, cascadas de Minoh, Kobe Harborland y Chinatown.",
-      "note": "No se indican horarios.",
-      "anchor": "day3",
-      "blocks": [],
-      "places": [
-        "kansai-katsuo",
-        "kansai-minoh",
-        "kansai-harborland",
-        "kansai-chinatown",
-        "kansai-kobe"
-      ],
-      "planB": {
-        "title": "Un solo sector",
-        "text": "Elijan Katsuo-ji y un tramo tranquilo de Minoh, o concéntrense en Harborland y Chinatown si prefieren un paseo urbano con menos traslados."
-      }
-    },
-    {
-      "id": "kansai-4",
-      "dest": [
-        "osaka"
-      ],
-      "map": "kansai",
-      "date": "",
-      "label": "Día 4 · Fecha por confirmar",
-      "title": "Universal Studios Japan",
-      "summary": "Día completo en Universal Studios Japan.",
-      "note": "El resumen de la derecha asigna el parque al día 4.",
-      "anchor": "day4",
-      "blocks": [],
-      "places": [
-        "kansai-usj"
-      ],
-      "planB": {
-        "title": "Un día de parque con pausas",
-        "text": "Escojan dos áreas del parque, dejen tiempo para comer y ajusten el cierre según cómo esté el grupo."
-      }
-    },
-    {
-      "id": "kansai-5",
-      "dest": [
-        "osaka"
-      ],
-      "map": "kansai",
-      "date": "",
-      "label": "Día 5 · Fecha por confirmar",
-      "title": "Bahía de Osaka y templos",
-      "summary": "Acuario Kaiyukan, noria Tempozan y Sumiyoshi Taisha, según la ruta y el resumen.",
-      "note": "No se indican horarios.",
-      "anchor": "day5",
-      "blocks": [],
-      "places": [
-        "kansai-aquarium",
-        "kansai-tempozan",
-        "kansai-sumiyoshi",
-        "kansai-bridge"
-      ],
-      "planB": {
-        "title": "Acuario y bahía",
-        "text": "Mantengan el acuario como actividad principal y caminen por Tempozan. Si quieren acortar, dejen fuera la noria o el santuario."
+      "phase": "tokio-2",
+      "review": {
+        "title": "Dejar aire al salir de Warner",
+        "main": "Guarden 4–5 h incluyendo almuerzo y tienda. La tarde flexible sirve para descansar, pasear cerca o terminar compras en Shinjuku.",
+        "change": "Muevan Tokyo Tower al día de Roppongi si es prioridad. Si no consiguen Warner, liberen la jornada para ropa vintage o manga en vez de dispersar al grupo.",
+        "sources": [
+          "https://www.wbstudiotour.jp/en/tickets/",
+          "https://www.wbstudiotour.jp/en/plan-your-visit/getting-here/"
+        ]
       }
     }
   ],
@@ -2638,7 +3066,10 @@
       "hotspot": {
         "x": 1190,
         "y": 1070
-      }
+      },
+      "blocks": [
+        3
+      ]
     },
     {
       "id": "kioto-tower",
@@ -2690,7 +3121,10 @@
       "hotspot": {
         "x": 1910,
         "y": 305
-      }
+      },
+      "blocks": [
+        4
+      ]
     },
     {
       "id": "kioto-station",
@@ -2745,7 +3179,10 @@
       "hotspot": {
         "x": 1870,
         "y": 280
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kioto-nintendo",
@@ -2798,7 +3235,10 @@
       "hotspot": {
         "x": 335,
         "y": 1080
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kioto-kiyomizu",
@@ -2850,7 +3290,10 @@
       "hotspot": {
         "x": 1168,
         "y": 870
-      }
+      },
+      "blocks": [
+        0
+      ]
     },
     {
       "id": "kioto-yasaka",
@@ -2905,7 +3348,10 @@
       "hotspot": {
         "x": 1290,
         "y": 575
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kioto-gion",
@@ -2960,7 +3406,10 @@
       "hotspot": {
         "x": 1330,
         "y": 570
-      }
+      },
+      "blocks": [
+        6
+      ]
     },
     {
       "id": "kioto-pontocho",
@@ -3015,7 +3464,10 @@
       "hotspot": {
         "x": 1035,
         "y": 590
-      }
+      },
+      "blocks": [
+        6
+      ]
     },
     {
       "id": "kioto-toji",
@@ -3030,12 +3482,13 @@
       "anchor": "toji",
       "optional": false,
       "when": "4 feb",
-      "tip": "Con tiempo acotado, vean la pagoda desde el exterior y revisen qué pabellones están incluidos en la entrada del día.",
+      "tip": "El 4 feb pueden entrar al primer nivel de la pagoda en la apertura especial de invierno a las 08:30. Dejen margen para continuar a Arashiyama.",
       "admission": {
-        "label": "Entradas a pabellones de Tō-ji",
-        "note": "El precio depende de las salas visitadas y de los períodos de apertura especial."
+        "label": "Apertura de invierno de la pagoda",
+        "amount": 1200,
+        "note": "Adulto; incluye la admisión general durante el programa de invierno."
       },
-      "infoSource": "https://toji.or.jp/admission/",
+      "infoSource": "https://kyoto.travel/en/travel-inspiration/winter-openings/",
       "photos": [
         {
           "file": "media/places/kioto-toji-1.webp",
@@ -3060,14 +3513,17 @@
       ],
       "streetRegion": "kioto",
       "visitInfo": {
-        "hours": "Recinto 5:00–17:00. Kondo/Kōdō: 8:00–17:00; última entrada 16:30.",
+        "hours": "Apertura especial de invierno 08:30–17:00, ingreso hasta 16:30, del 8 ene al 18 mar de 2027.",
         "booking": "Acceso general al recinto gratuito; salas interiores y aperturas especiales tienen tarifa. Programa de apertura interior de la pagoda de febrero 2027 aún por confirmar.",
         "advice": "Este día hay varios traslados; limitar Tō-ji a una visita de alrededor de una hora. El mercado Kōbō-ichi es el día 21, no el 4."
       },
       "hotspot": {
         "x": 540,
         "y": 900
-      }
+      },
+      "blocks": [
+        0
+      ]
     },
     {
       "id": "kioto-arashiyama",
@@ -3122,7 +3578,10 @@
       "hotspot": {
         "x": 185,
         "y": 648
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kioto-kinkaku",
@@ -3174,7 +3633,10 @@
       "hotspot": {
         "x": 492,
         "y": 292
-      }
+      },
+      "blocks": [
+        6
+      ]
     },
     {
       "id": "kioto-sanjusangen",
@@ -3274,7 +3736,10 @@
       "hotspot": {
         "x": 830,
         "y": 755
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kioto-imperial",
@@ -3376,7 +3841,10 @@
       "hotspot": {
         "x": 610,
         "y": 560
-      }
+      },
+      "blocks": [
+        3
+      ]
     },
     {
       "id": "kioto-ginkaku",
@@ -3429,7 +3897,10 @@
       "hotspot": {
         "x": 1296,
         "y": 320
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kioto-filosofo",
@@ -3479,12 +3950,15 @@
       "hotspot": {
         "x": 1165,
         "y": 360
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kansai-nara",
       "dest": "nara",
-      "day": "kansai-1",
+      "day": "kansai-2",
       "map": "kansai",
       "title": "Parque de Nara",
       "category": "Parques y naturaleza",
@@ -3523,12 +3997,15 @@
         34.685,
         135.85
       ],
-      "streetRegion": "nara"
+      "streetRegion": "nara",
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kansai-todai",
       "dest": "nara",
-      "day": "kansai-1",
+      "day": "kansai-2",
       "map": "kansai",
       "title": "Tōdai-ji",
       "category": "Templos y santuarios",
@@ -3572,7 +4049,10 @@
         "hours": "En invierno (noviembre–marzo), Gran Salón del Buda 8:00–17:00.",
         "booking": "Gran Salón ¥800 adulto; pase combinado con Museo Tōdai-ji ¥1.200. Sin reserva; audioguía ¥500 y grupos de 10+ deben reservarla.",
         "advice": "El parque es gratis; compra las galletas shika senbei solo si quieren dar de comer a los ciervos y sigan las indicaciones locales."
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kansai-kuromon",
@@ -3615,7 +4095,10 @@
         34.665278,
         135.506944
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": [
+        0
+      ]
     },
     {
       "id": "kansai-shinsaibashi",
@@ -3658,7 +4141,10 @@
         34.6725,
         135.5
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kansai-orange",
@@ -3704,6 +4190,9 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Barrios y paseos"
+      ],
+      "blocks": [
+        2
       ]
     },
     {
@@ -3750,12 +4239,15 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Bares y noche"
+      ],
+      "blocks": [
+        3
       ]
     },
     {
       "id": "kansai-castle",
       "dest": "osaka",
-      "day": "kansai-2",
+      "day": "kansai-3-alternativa",
       "map": "kansai",
       "title": "Castillo de Osaka",
       "category": "Arquitectura y patrimonio",
@@ -3763,8 +4255,8 @@
       "description": "Castillo de Osaka con fosos, murallas y un museo dentro de la torre principal.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "castle",
-      "optional": false,
-      "when": "Día 2",
+      "optional": true,
+      "when": "Alternativa de Osaka centro",
       "photos": [
         {
           "file": "media/osaka.jpg",
@@ -3802,12 +4294,13 @@
         "hours": "Museo de la torre 9:00–18:00; última entrada 17:30; cerrado 28/12–1/1.",
         "booking": "Adulto ¥1.200. El parque exterior se recorre gratis; el museo no requiere reserva normal.",
         "advice": "El acceso desde estación incluye bastante caminata por el parque; dejar margen antes del cierre del museo."
-      }
+      },
+      "blocks": []
     },
     {
       "id": "kansai-nakazakicho",
       "dest": "osaka",
-      "day": "kansai-2",
+      "day": "kansai-3-alternativa",
       "map": "kansai",
       "title": "Nakazakichō",
       "category": "Barrios y paseos",
@@ -3815,8 +4308,8 @@
       "description": "Barrio de calles pequeñas con cafés, tiendas independientes y casas de baja altura.",
       "note": "Día 2, sector Kita y central.",
       "anchor": "nakazakicho",
-      "optional": false,
-      "when": "Día 2",
+      "optional": true,
+      "when": "Alternativa de Osaka centro",
       "tip": "Reserven el paseo para una pausa entre el castillo y Umeda. Algunas tiendas tienen horarios propios.",
       "admission": {
         "label": "Paseo por el sector",
@@ -3848,12 +4341,13 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Comida y mercados"
-      ]
+      ],
+      "blocks": []
     },
     {
       "id": "kansai-umeda",
       "dest": "osaka",
-      "day": "kansai-2",
+      "day": "kansai-3-alternativa",
       "map": "kansai",
       "title": "Umeda Sky Building",
       "category": "Torres y miradores",
@@ -3861,8 +4355,8 @@
       "description": "Dos torres unidas en altura con el observatorio Kuchu Teien y vistas hacia Umeda.",
       "note": "Día 2, según el resumen de Kita y Osaka Sur.",
       "anchor": "umeda",
-      "optional": false,
-      "when": "Día 2",
+      "optional": true,
+      "when": "Alternativa de Osaka centro",
       "tip": "Suban si la visibilidad acompaña. Si van a escoger un solo mirador del día, compárenlo con Abeno Harukas.",
       "admission": {
         "label": "Mirador Kuchu Teien",
@@ -3900,12 +4394,13 @@
         "hours": "Mirador Kuchu Teien suele abrir 9:30–22:30; última entrada 22:00. Confirmar calendario.",
         "booking": "Adulto alrededor de ¥2.000; tarifa y disponibilidad exactas se revisan en el sitio oficial. Reservar solo si el día/paquete elegido lo exige.",
         "advice": "La hora de puesta de sol puede tener más demanda; consideren llegar con margen."
-      }
+      },
+      "blocks": []
     },
     {
       "id": "kansai-tenmangu",
       "dest": "osaka",
-      "day": "kansai-2",
+      "day": "kansai-3-alternativa",
       "map": "kansai",
       "title": "Osaka Tenmangū",
       "category": "Templos y santuarios",
@@ -3913,8 +4408,8 @@
       "description": "Santuario de Osaka dedicado a Sugawara no Michizane y vinculado a la festividad Tenjin Matsuri.",
       "note": "Día 2, marcado en la ruta azul central.",
       "anchor": "tenmangu",
-      "optional": false,
-      "when": "Día 2",
+      "optional": true,
+      "when": "Alternativa de Osaka centro",
       "tip": "Combínenlo con una pausa corta por Tenjinbashisuji si ya están en el sector norte.",
       "admission": {
         "label": "Paseo por el sector",
@@ -3943,7 +4438,8 @@
         34.696025,
         135.512619
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": []
     },
     {
       "id": "kansai-shinsekai",
@@ -3989,6 +4485,9 @@
       "streetRegion": "osaka",
       "otherCategories": [
         "Comida y mercados"
+      ],
+      "blocks": [
+        5
       ]
     },
     {
@@ -4002,7 +4501,7 @@
       "description": "Rascacielos de Tennoji con el mirador Harukas 300, comercio y accesos próximos a la estación.",
       "note": "El resumen lo incluye en el día 2; el mapa usa otros colores para Osaka Sur.",
       "anchor": "abeno",
-      "optional": false,
+      "optional": true,
       "when": "Día 2 / sur",
       "tip": "Si ya subieron a Umeda, pueden quedarse en el barrio y evaluar otro mirador según el clima.",
       "admission": {
@@ -4041,7 +4540,10 @@
         "hours": "Mirador Harukas 300: normalmente 9:00–22:00; última entrada 21:30. Revisar horarios del día.",
         "booking": "Tarifa adulto cambia según modalidad y fecha; comprobar valor vigente en la web oficial antes de fijar presupuesto.",
         "advice": "No confundir la entrada al mirador con el acceso a tiendas/restaurantes del edificio."
-      }
+      },
+      "blocks": [
+        6
+      ]
     },
     {
       "id": "kansai-katsuo",
@@ -4090,7 +4592,10 @@
         "hours": "Horario y días de apertura varían; última entrada 30 minutos antes del cierre. Revisar el día elegido.",
         "booking": "Adulto ¥500. El templo recomienda comprar ticket web para evitar la fila de boletería. La reserva de estacionamiento es solo relevante si van en bus/auto.",
         "advice": "Está fuera del centro de Osaka; antes de combinarlo con Kobe, comprueben tiempos del transporte público y clima."
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kansai-minoh",
@@ -4133,7 +4638,10 @@
         34.853889,
         135.471944
       ],
-      "streetRegion": "minoh"
+      "streetRegion": "minoh",
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kansai-harborland",
@@ -4179,6 +4687,9 @@
       "streetRegion": "kobe",
       "otherCategories": [
         "Compras"
+      ],
+      "blocks": [
+        4
       ]
     },
     {
@@ -4225,6 +4736,9 @@
       "streetRegion": "kobe",
       "otherCategories": [
         "Barrios y paseos"
+      ],
+      "blocks": [
+        5
       ]
     },
     {
@@ -4268,7 +4782,11 @@
         34.682639,
         135.186694
       ],
-      "streetRegion": "kobe"
+      "streetRegion": "kobe",
+      "blocks": [
+        4,
+        5
+      ]
     },
     {
       "id": "kansai-usj",
@@ -4318,7 +4836,13 @@
         "hours": "Horario cambia por fecha; consultar calendario del día en la web oficial.",
         "booking": "Pase de un día adulto desde ¥8.400, con precio dinámico; fecha de visita obligatoria. Express Pass se paga aparte. Comprar con anticipación: la venta abre aproximadamente 3 meses antes.",
         "advice": "Instalen la app oficial antes de entrar; registren las entradas para pedir área temporizada (p. ej. Super Nintendo World) si se usa ese día."
-      }
+      },
+      "blocks": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "kansai-aquarium",
@@ -4368,7 +4892,10 @@
         "hours": "Horario de apertura cambia por fecha; verificar el calendario del acuario antes de ir.",
         "booking": "La tarifa del Kaiyukan cambia según el día; consultar calendario oficial para el valor del grupo y comprar online si hay franja de entrada disponible.",
         "advice": "Una visita completa suele llevar varias horas; la noria Tempozan se paga aparte."
-      }
+      },
+      "blocks": [
+        1
+      ]
     },
     {
       "id": "kansai-tempozan",
@@ -4412,7 +4939,10 @@
         34.656166,
         135.431031
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kansai-sumiyoshi",
@@ -4425,7 +4955,7 @@
       "description": "Santuario sintoísta de Osaka conocido por el estilo de sus pabellones y su puente arqueado de entrada.",
       "note": "Día 5, según la ruta naranja y el resumen de la bahía.",
       "anchor": "sumiyoshi",
-      "optional": false,
+      "optional": true,
       "when": "Día 5",
       "tip": "Paseen primero por el recinto y el puente. Si las escaleras se sienten incómodas, busquen el acceso lateral.",
       "admission": {
@@ -4455,7 +4985,10 @@
         34.612797,
         135.492942
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": [
+        4
+      ]
     },
     {
       "id": "kansai-bridge",
@@ -4468,7 +5001,7 @@
       "description": "El puente rojo Sorihashi cruza el estanque en la entrada de Sumiyoshi Taisha.",
       "note": "Día 5, como parte de la visita al santuario.",
       "anchor": "bridge",
-      "optional": false,
+      "optional": true,
       "when": "Día 5",
       "tip": "Se puede apreciar desde la orilla. Si cruzan la pendiente, caminen despacio, especialmente con lluvia.",
       "admission": {
@@ -4498,7 +5031,10 @@
         34.612389,
         135.493778
       ],
-      "streetRegion": "osaka"
+      "streetRegion": "osaka",
+      "blocks": [
+        4
+      ]
     },
     {
       "id": "kansai-nakanoshima",
@@ -4604,7 +5140,7 @@
       "category": "Festivales y eventos",
       "icon": "⛩️",
       "description": "Santuario en el noreste de Kioto, conocido por su celebración de Setsubun y el ritual Tsuina.",
-      "note": "Martes 2: ceremonia Tsuina publicada para las 18:00.",
+      "note": "Martes 2: reservar la tarde para Tsuina. Las 18:00 son una referencia por confirmar.",
       "anchor": "yoshida",
       "optional": false,
       "when": "2 feb",
@@ -4617,7 +5153,7 @@
       "visitInfo": {
         "hours": "El acto principal de Setsubun se anuncia para la tarde del 2 de febrero; el programa público también contempla actividades el 3 y el 4 es el día posterior.",
         "booking": "Acceso al festival gratuito y sin reserva individual. Puede haber filas, controles de circulación y aforo.",
-        "advice": "El horario publicado indica Tsuina a las 18:00 el martes 2. Llegar antes y revisar cambios de la organización."
+        "advice": "Llegar antes y verificar con el santuario la hora de la ceremonia para 2027."
       },
       "photos": [
         {
@@ -4640,6 +5176,9 @@
       },
       "otherCategories": [
         "Templos y santuarios"
+      ],
+      "blocks": [
+        5
       ]
     },
     {
@@ -4684,7 +5223,10 @@
       "hotspot": {
         "x": 1390,
         "y": 760
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kioto-yasaka-shrine",
@@ -4731,6 +5273,9 @@
       },
       "otherCategories": [
         "Templos y santuarios"
+      ],
+      "blocks": [
+        4
       ]
     },
     {
@@ -4775,7 +5320,10 @@
       "hotspot": {
         "x": 1450,
         "y": 575
-      }
+      },
+      "blocks": [
+        5
+      ]
     },
     {
       "id": "kioto-tenryuji",
@@ -4819,7 +5367,10 @@
       "hotspot": {
         "x": 238,
         "y": 668
-      }
+      },
+      "blocks": [
+        2
+      ]
     },
     {
       "id": "kioto-ryoanji",
@@ -4863,7 +5414,10 @@
       "hotspot": {
         "x": 310,
         "y": 495
-      }
+      },
+      "blocks": [
+        4
+      ]
     },
     {
       "id": "kioto-nanzenji",
@@ -4907,7 +5461,10 @@
       "hotspot": {
         "x": 1480,
         "y": 450
-      }
+      },
+      "blocks": [
+        3
+      ]
     }
   ],
   "maps": [
@@ -4944,7 +5501,7 @@
     {
       "id": "kansai",
       "name": "Osaka, Nara, Kobe y Minoh",
-      "dates": "Fechas por confirmar",
+      "dates": "6 – 10 feb",
       "file": "maps/osaka-nara-kobe.html",
       "dest": [
         "osaka",
@@ -4977,7 +5534,7 @@
       "id": "osaka",
       "name": "Osaka",
       "jp": "大阪",
-      "date": "Fechas por confirmar",
+      "date": "6 – 10 feb",
       "image": "media/osaka.jpg",
       "caption": "Castillo de Osaka",
       "position": "center 40%"
@@ -4986,7 +5543,7 @@
       "id": "nara",
       "name": "Nara",
       "jp": "奈良",
-      "date": "Día 1 en Kansai",
+      "date": "7 feb · propuesta",
       "image": "media/nara.jpg",
       "caption": "Ciervos del Parque de Nara",
       "position": "center"
@@ -4995,7 +5552,7 @@
       "id": "kobe",
       "name": "Kobe",
       "jp": "神戸",
-      "date": "Día 3 en Kansai",
+      "date": "8 feb · propuesta",
       "image": "media/kobe.jpg",
       "caption": "Puerto de Kobe",
       "position": "center"
@@ -5004,7 +5561,7 @@
       "id": "minoh",
       "name": "Minoh",
       "jp": "箕面",
-      "date": "Día 3 en Kansai",
+      "date": "8 feb · propuesta",
       "image": "media/minoh.jpg",
       "caption": "Cascada de Minoh",
       "position": "center"

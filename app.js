@@ -1,6 +1,7 @@
-import './offline.js?v=51'
-import { findPlaces } from './place-search.js?v=51'
-import { mountStreetMap, renderStreetMap } from './street-maps.js?v=51'
+import './offline.js?v=52'
+import { blockTime, describeLeg, routeStops } from './trip-schedule.js?v=52'
+import { findPlaces } from './place-search.js?v=52'
+import { mountStreetMap, renderStreetMap } from './street-maps.js?v=52'
 import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
 import { evaluateYen } from './yen-calculator.js'
 import { mountPocket, renderPocket, showDayTickets } from './pocket.js'
@@ -59,8 +60,10 @@ const placesOf = day => day.places.map(id => byPlace.get(id))
 const itineraryGroups = () => trip.maps.flatMap(map => map.phases?.length
   ? map.phases.map(phase => ({...phase,map,days:trip.days.filter(day => day.phase === phase.id)}))
   : [{id:map.id,name:map.name,map,days:trip.days.filter(day => day.map === map.id)}])
+  .filter(group => group.days.length)
+  .sort((a,b) => a.days[0].date.localeCompare(b.days[0].date))
 const itineraryGroupOf = day => day.phase ?? day.map
-const mapAnchorForDay = day => day.dest.includes('tokio') ? `dia-${Number(day.id.split('-').at(-1))}` : day.anchor
+const mapAnchorForDay = day => 'jornada-' + day.id
 const mapAnchorForPlace = place => 'lugar-' + place.id
 const placeCategories = place => [place.category,...(place.otherCategories ?? [])]
 const statusOf = place => state.marks[place.id] ?? 'pending'
@@ -117,7 +120,7 @@ function matchRoute() {
   if (section === 'plano' && byMap.has(id)) return {section,id,anchor}
   if (section === 'a-mano') return {section,id,anchor}
   if (section === 'preparar' && id === 'precios') return {section:'calculadora'}
-  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','calculadora','vuelos','creditos'].includes(section) ? {section,id} : {section:'inicio',id:''}
+  return ['inicio','itinerario','mapas','mapa-calles','traducir','preparar','calculadora','vuelos','creditos','variantes'].includes(section) ? {section,id} : {section:'inicio',id:''}
 }
 
 function homePage() {
@@ -171,7 +174,8 @@ function homePage() {
 
 function blockHTML(block, controls = '') {
   return `<li class="block">
-    <p><time datetime="${safe(block.start)}">${safe(block.start)}</time>–<time datetime="${safe(block.end)}">${safe(block.end)}</time></p>
+    <p>${block.window || !block.start || !block.end ? safe(blockTime(block)) :
+      `<time datetime="${safe(block.start)}">${safe(block.start)}</time>–<time datetime="${safe(block.end)}">${safe(block.end)}</time>`}</p>
     <div><h3>${safe(block.activity)}</h3>${block.note ? `<p class="muted small">${safe(block.note)}</p>` : ''}${controls}</div>
   </li>`
 }
@@ -179,16 +183,20 @@ function dayOverview(day, order) {
   if (!day.blocks?.length) return `<div class="day-overview day-overview-pending" aria-label="Resumen del día"><span>🗓️ Fechas y horarios por confirmar</span><span>Las paradas están en el mapa y el orden puede cambiar.</span></div>`
   const blocks = order.map(index => day.blocks[index]).filter(Boolean)
   const start = blocks[0]?.start, end = blocks.at(-1)?.end
+  const window = end ? [start,end].filter(Boolean).join('–') : [start,'salida flexible'].filter(Boolean).join(' · ')
   const keyBlocks = blocks.filter(block => /reserva|reservar|entrada|programa publicado|ceremonia|actuación|actuacion|última entrada|ultima entrada|salir a más tardar|salir a mas tardar|comprar seis|tour/i.test(`${block.activity} ${block.note ?? ''}`))
   const keyNames = [...new Set(keyBlocks.map(block => block.activity.replace(/\s*\([^)]*\)\s*/g,' ').trim()))].slice(0,2)
   return `<section class="day-overview" aria-label="Resumen rápido del día">
-    <div class="day-overview-facts"><span>🕒 <b>${safe(start)}–${safe(end)}</b></span><span>📍 <b>${blocks.length} tramos</b></span>${keyBlocks.length ? `<span>🎟️ <b>${keyBlocks.length} punto${keyBlocks.length===1?'':'s'} clave${keyBlocks.length===1?'':'s'}</b></span>` : ''}</div>
+    <div class="day-overview-facts"><span>🕒 <b>${safe(window)}</b></span><span>📍 <b>${blocks.length} bloques</b></span>${keyBlocks.length ? `<span>🎟️ <b>${keyBlocks.length} punto${keyBlocks.length===1?'':'s'} clave${keyBlocks.length===1?'':'s'}</b></span>` : ''}</div>
     ${keyNames.length ? `<details><summary>Horarios y reservas clave</summary><ul>${keyNames.map(name=>`<li>${safe(name)}</li>`).join('')}</ul></details>` : ''}
   </section>`
 }
 function placePlanWindow(place, day) {
   const blocks = (place.blocks ?? []).map(index=>day?.blocks?.[index]).filter(Boolean)
   if (!blocks.length) return ''
+  if (blocks.some(block => block.window || !block.start || !block.end)) {
+    return `<p class="place-plan-window"><b>En el plan familiar.</b> ${safe(blocks.map(blockTime).filter(Boolean).join(' · '))}</p>`
+  }
   const total = blocks.reduce((sum,block)=>{
     const [sh,sm]=block.start.split(':').map(Number),[eh,em]=block.end.split(':').map(Number)
     return sum + Math.max(0,eh*60+em-(sh*60+sm))
@@ -196,17 +204,30 @@ function placePlanWindow(place, day) {
   const duration = total >= 60 ? `${Math.floor(total/60)} h${total%60 ? ` ${total%60} min` : ''}` : `${total} min`
   return `<p class="place-plan-window"><b>En el plan familiar.</b> ${safe(blocks[0].start)}–${safe(blocks.at(-1).end)} · ${safe(duration)} asignados.</p>`
 }
+function itineraryLegs(day) {
+  const stops = routeStops(day,byPlace)
+  if (stops.length < 2) return ''
+  return `<details class="drawer day-legs"><summary>Distancias y traslados entre paradas</summary>
+    <p class="small muted">Estimaciones orientativas. Las distancias en línea recta describen la separación en el mapa. Los tiempos pueden variar por accesos, esperas y ritmo del grupo.</p>
+    <ol class="route-list">${stops.slice(1).map((place,index) => `
+      <li><b>${safe(stops[index].title)} → ${safe(place.title)}</b>
+        <span class="small muted">${safe(describeLeg(day,index,stops))}</span></li>`).join('')}</ol>
+  </details>`
+}
+
 function itineraryPage(id) {
   const active = byDay.get(id) ?? today() ?? trip.days[0]
   const currentMap = byMap.get(active.map)
   const activeGroup = itineraryGroupOf(active)
+  const next = trip.days[trip.days.indexOf(active) + 1]
   const days = trip.days.filter(day => itineraryGroupOf(day) === activeGroup)
   const order = state.orders[active.id] ?? active.blocks.map((_,index) => index)
   const places = placesOf(active)
   const editing = editingOrder === active.id
   return `<div class="wrap">
-    ${pageHead('Enero y febrero · 2027','Itinerario','Consulta el horario por día. Las fechas sin confirmar siguen en el orden del mapa familiar.')}
-    <nav class="tabs" aria-label="Fases y destinos del itinerario">${itineraryGroups().filter(group => group.days.length).map(group =>
+    ${pageHead('Enero y febrero · 2027','Itinerario','Horarios en Japón. Revisa el plan de cada día, los tiempos entre paradas y las alternativas.')}
+    <div class="actions trip-review-actions">${btn('Revisión y variantes','#variantes')}</div>
+    <nav class="tabs" aria-label="Fases y destinos del itinerario">${itineraryGroups().map(group =>
       `<a class="btn tab" href="#itinerario/${group.days[0].id}"${group.id === activeGroup ? ' aria-current="page"' : ''}>${safe(group.name)}</a>`
     ).join('')}</nav>
     <div class="itinerary">
@@ -218,6 +239,7 @@ function itineraryPage(id) {
         <p class="kicker">${safe(dayLabel(active))}${currentDay(active) ? ' · Hoy' : ''}</p>
         <h2 id="dia-titulo">${safe(active.title)}</h2><p>${safe(active.summary)}</p>
         ${active.note ? `<p class="muted small">${safe(active.note)}</p>` : ''}
+        ${active.nextDay ? btn('Continuar con el siguiente bloque','#itinerario/'+active.nextDay) : ''}
         ${active.base ? `<p class="muted small">${safe(active.base)}</p>` : ''}
         ${dayOverview(active,order)}
         ${active.planB ? `<details class="drawer day-variants">
@@ -232,15 +254,47 @@ function itineraryPage(id) {
             <button class="btn" type="button" data-move="-1" data-index="${index}" data-day="${active.id}"${position === 0 ? ' disabled' : ''} aria-label="Subir ${safe(active.blocks[index].activity)}">↑</button>
             <button class="btn" type="button" data-move="1" data-index="${index}" data-day="${active.id}"${position === order.length-1 ? ' disabled' : ''} aria-label="Bajar ${safe(active.blocks[index].activity)}">↓</button>
           </div>` : '')).join('')}</ol>` : ''}
+        ${itineraryLegs(active)}
         ${places.length ? `<h3>Lugares del día</h3><div class="place-pills">${places.map(place => `
           <button class="btn" type="button" data-place="${place.id}">
             <span aria-hidden="true">${safe(place.icon)}</span> ${safe(place.title)}
           </button>`).join('')}</div>` : ''}
-        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,mapAnchorForDay(active)),'primary-button')}${today() && today().id !== active.id ? btn(currentDay(today()) ? 'Ir a hoy' : 'Ir al próximo día','#itinerario/'+today().id) : ''}
+        <div class="actions">${btn('Abrir mapa ilustrado',mapHref(currentMap,mapAnchorForDay(active)),'primary-button')}${next && !active.nextDay ? btn('Día siguiente','#itinerario/'+next.id) : ''}
+          ${active.review ? btn('Ver variantes de este día','#variantes/'+active.id) : ''}
           <a class="btn" data-day-tickets="${safe(active.id)}" href="#a-mano/entradas/${safe(active.id)}" hidden></a>
         </div>
       </article>
     </div>
+  </div>`
+}
+
+function reviewPage(id) {
+  return `<div class="wrap">
+    ${pageHead('Japón 2027','Revisión y variantes','Opciones para conversar en familia. Los horarios y recorridos del itinerario son el punto de partida.')}
+    <section class="card trip-decisions" aria-labelledby="review-priorities">
+      <h2 id="review-priorities">Qué decidir primero</h2>
+      <ol class="route-list">
+        <li><b>Trenes y equipaje</b><span>El 2 feb, Nozomi a Kioto por confirmar; el 6, JR hacia Osaka tras almorzar; el 10, Nozomi a Tokio por la tarde o noche. Para los dos Shinkansen, reserven juntos y midan las maletas. Elijan una estación de llegada cerca de la base.</span>${out('Horarios JR Central','https://global.jr-central.co.jp/en/info/timetable/')} ${out('Equipaje en SmartEX','https://smart-ex.jp/en/entraining/oversized-baggage/')}</li>
+        <li><b>Entradas con fecha</b><span>Nintendo en Kioto figura comprado. Antes de intercambiar días, revisen seis cupos para DisneySea, Shibuya Sky, Planets, Ghibli, USJ y Warner. El horario de febrero de USJ y el turno del acuario se comprueban al aparecer en sus calendarios.</span>${btn('Entradas y direcciones','#a-mano/entradas')}</li>
+        <li><b>Descanso y compras</b><span>Primera opción: 1 feb por la tarde en Ginza, 11 feb por la mañana libre y 15 feb por la tarde en Ikebukuro. Para liberar el 15 entero, adelanten Pokémon a la mañana del 11 y mantengan el almuerzo de Shinjuku.</span></li>
+        <li><b>Festival de Año Nuevo Lunar en Kobe</b><span>Nankinmachi anunció el domingo 7 de febrero. Para ir, cambien Nara al lunes 8 y usen el domingo para Kobe, con Minoh como opción para otro día. Los actos específicos se publicarán más adelante.</span>${out('Anuncio de Nankinmachi','https://www.nankinmachi.or.jp/index.php/news/detail/171')}</li>
+        <li><b>Qué falta si quieren completar el viaje</b><span>El Castillo de Osaka es la visita grande que compite con Minoh y Kobe. En Nara cabe Nigatsudō o Kasuga Taisha si recortan Osaka Sur. En Tokio, la selección del museo de Ueno y el tour de Fuji necesitan una decisión del grupo.</span></li>
+      </ol>
+    </section>
+    ${itineraryGroups().map(group => `<section class="section variants-group">
+      <div class="section-head"><h2>${safe(group.name)}</h2><span class="small muted">${safe(group.dates ?? group.map.dates)}</span></div>
+      ${group.days.filter(day=>day.review).map(day => `<details class="drawer variant-card" id="revision-${safe(day.id)}"${id===day.id?' open':''}>
+        <summary>${safe(dayLabel(day))} · ${safe(day.title)}</summary>
+        <div class="variant-content">
+          <h3>${safe(day.review.title)}</h3>
+          <p>${safe(day.review.main)}</p>
+          <p><b>Si quieren variar.</b> ${safe(day.review.change)}</p>
+          ${itineraryLegs(day)}
+          <div class="actions">${btn('Abrir itinerario','#itinerario/'+day.id,'primary-button')}${btn('Abrir mapa',mapHref(group.map,mapAnchorForDay(day)))}</div>
+          ${day.review.sources?.length ? `<p class="small muted">Fuentes de referencia ${day.review.sources.map((url,index)=>`<a href="${safe(url)}" target="_blank" rel="noopener noreferrer" aria-label="Fuente ${index+1} · ${safe(day.title)}">${index+1} ↗</a>`).join(' · ')}</p>` : ''}
+        </div>
+      </details>`).join('')}
+    </section>`).join('')}
   </div>`
 }
 
@@ -501,7 +555,7 @@ function creditsPage() {
   return `<div class="wrap"><div class="section">
     ${pageHead('Japón 2027','Fuentes y créditos','El programa del viaje puede cambiar. Revisa los avisos y sitios oficiales antes de reservar.')}
     <div class="grid two">
-      <section class="card"><h3>Itinerario familiar</h3><p>Tokio conserva sus dos fases en el itinerario y reúne los días 1–12 en un solo mapa interactivo. Kioto y Kansai incorporan el programa de los HTML familiares. El bloque de Kansai conserva cinco jornadas numeradas, con fechas y algunos tramos por confirmar.</p></section>
+      <section class="card"><h3>Itinerario familiar</h3><p>Tokio conserva sus dos fases en el itinerario y reúne los días 1–12 en un solo mapa interactivo. Kioto y Kansai incorporan el programa de los HTML familiares. El bloque de Kansai va del 6 al 10 de febrero. Los tiempos propuestos y las variantes están en Revisión y variantes.</p></section>
       <section class="card"><h3>Fotografías</h3><ul>${photoCredit.map(([author,file,license,path]) => `<li>
         <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener noreferrer">${safe(author)}</a> ·
         <a href="https://creativecommons.org/${path.startsWith('zero') ? 'publicdomain' : 'licenses'}/${path}/" target="_blank" rel="noopener noreferrer">${safe(license)}</a>. Tamaño optimizado; recorte en pantalla.</li>`).join('')}</ul></section>
@@ -521,13 +575,13 @@ function render(fromNavigation = false) {
   cleanPage = undefined
   document.body.dataset.screen = section
   const scrollTop = document.querySelector('.day-list')?.scrollLeft ?? 0
-  const nav = {'mapa-calles':'mapas','a-mano':'inicio'}[section] ?? section
+  const nav = {'mapa-calles':'mapas','a-mano':'inicio',variantes:'itinerario'}[section] ?? section
   document.querySelectorAll('[data-nav]').forEach(link => {
     if (link.dataset.nav === nav) link.setAttribute('aria-current','page')
     else link.removeAttribute('aria-current')
   })
   const views = {inicio:homePage,itinerario:itineraryPage,mapas:mapPage,'mapa-calles':renderStreetMap,
-    traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,vuelos:flightPage,creditos:creditsPage,'a-mano':renderPocket}
+    traducir:() => renderTranslation(trip.phrases.length),preparar:preparePage,calculadora:calculatorPage,vuelos:flightPage,creditos:creditsPage,variantes:reviewPage,'a-mano':renderPocket}
   root.innerHTML = section === 'plano' ? mapViewer(id,anchor) : views[section](id) + foot
   if (section === 'mapa-calles') cleanPage = mountStreetMap(root,trip,id,openPlace)
   if (section === 'traducir') cleanPage = mountTranslation(root,trip.phrases,id === 'local' ? 'local' : undefined)
@@ -550,6 +604,7 @@ function render(fromNavigation = false) {
     root.focus({preventScroll:true})
     window.scrollTo(0,0)
   }
+  if (section === 'variantes' && id) document.getElementById('revision-'+id)?.scrollIntoView({block:'start'})
   if (section === 'preparar' && id) {
     const panel = document.getElementById(id)
     if (panel?.classList.contains('setting')) {

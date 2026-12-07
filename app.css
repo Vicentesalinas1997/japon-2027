@@ -134,6 +134,16 @@ main:focus { outline:none; }
 .day-overview-facts { display:flex; flex-wrap:wrap; gap:.45rem .85rem; font-size:.84rem; }
 .day-overview-facts span { white-space:nowrap; }
 .day-overview details { margin-top:.5rem; font-size:.84rem; }
+.trip-review-actions { margin-block:.4rem .85rem; }
+.route-list { margin:.45rem 0; padding-left:1.22rem; display:grid; gap:.5rem; }
+.route-list span { display:block; }
+.route-list li .btn { margin-top:.35rem; }
+.trip-decisions,.variant-card { scroll-margin-top:calc(73px + env(safe-area-inset-top)); }
+.trip-decisions h2,.variant-content h3 { margin:0 0 .45rem; }
+.variant-card { margin:.55rem 0; }
+.variant-content { padding:0 .9rem .65rem; }
+.variant-content p { margin:.45rem 0 .65rem; }
+.variant-content p a { padding:.35rem; }
 .day-overview details ul { margin:.35rem 0 0; padding-left:1.1rem; }
 .day-overview-pending { display:grid; gap:.2rem; font-size:.84rem; }
 .day-overview-pending span:first-child { font-weight:800; }
