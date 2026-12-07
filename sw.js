@@ -42,11 +42,13 @@ async function pruneTools() {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return
   const url = new URL(event.request.url)
+  // A map can open directly on a selected day or place with the same saved HTML.
+  url.hash = ''
+  const requested = url.href
   const query = url.search
   url.search = ''
-  url.hash = ''
   const key = assets.get(url.href === root ? index : url.href)
-  if (!key || (query && event.request.url !== key && !(url.href === root && query === '?v=' + JAPON_OFFLINE.release))) return
+  if (!key || (query && requested !== key && !(url.href === root && query === '?v=' + JAPON_OFFLINE.release))) return
   event.respondWith((async () => {
     const storage = await caches.open(cache)
     const saved = await storage.match(key)
