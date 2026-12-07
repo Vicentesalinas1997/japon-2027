@@ -1,4 +1,4 @@
-import './offline.js'
+import './offline.js?v=49'
 import { mountStreetMap, renderStreetMap } from './street-maps.js'
 import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
 import { evaluateYen } from './yen-calculator.js'
@@ -256,7 +256,7 @@ function mapPage(id) {
     <section class="map-section grid ${maps.length === 1 ? 'one' : 'two'}" aria-label="Planos">${maps.map(map => `<article class="card map-card">
       ${mapCover(map.id)}
       <p class="kicker">${safe(map.dates)}</p><h3>${safe(map.name)}</h3>
-      <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(map.file)}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
+      <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(absolute(map.file))}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
     </article>`).join('')}</section>
     <section class="section" aria-labelledby="lugares-titulo">
       <div class="section-head"><h2 id="lugares-titulo">Lugares</h2></div>
@@ -279,7 +279,7 @@ function mapCover(id) {
   if (!illustrated) return `<div class="cover"><img src="media/map-${id}.jpg" alt="" loading="lazy"></div>`
   const [base, left, right] = illustrated
   return `<div class="cover cartographic-cover ${base}">
-    <img src="media/${base}-atlas-base.svg" alt="" loading="lazy">
+    <img src="${safe(absolute(`media/${base}-atlas-base.svg`))}" alt="" loading="lazy">
     <span class="cover-art ${left}" aria-hidden="true"></span>
     <span class="cover-art ${right}" aria-hidden="true"></span>
   </div>`
@@ -472,8 +472,9 @@ function preparePage() {
         <p id="offline-status" class="small" role="status"></p>
         <progress id="offline-progress" aria-label="Archivos guardados" max="1" value="0"></progress>
         <div class="actions"><button class="btn primary-button" type="button" data-action="download">Descargar para usar sin señal</button>
-        <button class="btn" type="button" data-action="verify">Verificar descarga</button></div>
-        <p class="small muted">${JAPON_OFFLINE.size} · Tres mapas, itinerario y fotos.</p>`)}
+        <button class="btn" type="button" data-action="verify">Verificar descarga</button>
+        <button class="btn" type="button" data-action="check-update">Buscar actualización</button></div>
+        <p class="small muted">${JAPON_OFFLINE.size} · Tres mapas, itinerario y fotos · Versión ${JAPON_OFFLINE.release}</p>`)}
       ${setting('instalar','Instalar en el celular',`<ol>
         <li><b>iPhone.</b> Abre el enlace en Safari y toca <b>Compartir → Agregar a inicio</b>. Activa <b>Abrir como app web</b> si aparece.</li>
         <li><b>Android.</b> En Chrome, toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
@@ -515,8 +516,7 @@ function creditsPage() {
 function mapViewer(id, anchor) {
   const map = byMap.get(id)
   const fragment = /^[a-z0-9-]+$/i.test(anchor) ? '#' + anchor : ''
-  return `<div class="map-viewer"><iframe src="${safe(map.file + fragment)}" title="Plano de ${safe(map.name)}"></iframe>
-    <a href="#mapas" class="btn leave-map" aria-label="Volver a los mapas de Japón 2027">← Guía</a></div>`
+  return `<div class="map-viewer"><iframe src="${safe(absolute(map.file) + fragment)}" title="Plano de ${safe(map.name)}"></iframe></div>`
 }
 
 function render(fromNavigation = false) {
@@ -579,7 +579,7 @@ function updateOffline() {
   }
 }
 const offlinePaths = [...JAPON_OFFLINE.shell,...JAPON_OFFLINE.extras]
-const absolute = path => new URL(path,document.baseURI).href
+const absolute = path => JAPON_OFFLINE.assetURL(path, document.baseURI)
 
 async function verifyOffline(showResult = false) {
   if (!offline.available || offline.busy) return
@@ -638,9 +638,11 @@ function watchForUpdate(registration) {
   registration.addEventListener('updatefound', watchInstalling)
   watchInstalling()
   showWaiting()
-  window.addEventListener('online', () => registration.update().catch(() => {}))
+  const check = () => registration.update().catch(() => {})
+  check()
+  window.addEventListener('online', check)
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && navigator.onLine) registration.update().catch(() => {})
+    if (!document.hidden && navigator.onLine) check()
   })
 }
 function applyUpdate(button) {
@@ -648,6 +650,24 @@ function applyUpdate(button) {
   button.disabled = true
   button.textContent = 'Abriendo…'
   pendingWorker.postMessage({type:'APPLY_UPDATE'})
+}
+async function checkGuideUpdate(button) {
+  if (!navigator.onLine || !('serviceWorker' in navigator)) {
+    message('Abre la guía con conexión para buscar actualizaciones.')
+    return
+  }
+  button.disabled = true
+  try {
+    const registration = await navigator.serviceWorker.getRegistration()
+    if (!registration) throw new Error('Sin registro')
+    await registration.update()
+    if (registration.waiting) registration.waiting.postMessage({type:'APPLY_UPDATE'})
+    message(registration.installing || registration.waiting ? 'Descargando la actualización…' : 'La guía está al día.')
+  } catch {
+    message('No se pudo comprobar la actualización. Vuelve a probar con conexión.')
+  } finally {
+    button.disabled = false
+  }
 }
 async function downloadOffline() {
   if (!offline.available || offline.busy) return
@@ -793,6 +813,7 @@ document.addEventListener('click',event => {
     const handlers = {
       download:downloadOffline,
       verify:() => verifyOffline(true),
+      'check-update':() => checkGuideUpdate(button),
       export:saveExport,
       import:() => document.querySelector('#import-file').click(),
       install:() => installPrompt?.prompt(),
@@ -892,8 +913,9 @@ window.addEventListener('appinstalled',() => {
   if (button) button.hidden = true
 })
 
+setupOffline()
 try {
-  const response = await fetch('./data/trip.json')
+  const response = await fetch(absolute('./data/trip.json'))
   if (!response.ok) throw new Error('No se encontró el itinerario.')
   trip = await response.json()
   const byId = items => new Map(items.map(value => [value.id,value]))
@@ -904,7 +926,6 @@ try {
   state = readState()
   document.documentElement.dataset.theme = state.theme
   render()
-  setupOffline()
 } catch (error) {
   root.innerHTML = '<div class="wrap section"><h1>Guía temporalmente inaccesible</h1><p>Abre el sitio desde Safari o Chrome y, con conexión, vuelve a cargar para guardar la guía.</p></div>'
   console.error(error)

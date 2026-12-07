@@ -33,7 +33,7 @@
   let selectedDay
   let pointerStart
   let suppressUntil = 0
-  let firstResize = true
+  let viewPreset = 'start'
   const pointers = new Map()
   const mapPositions = new Map()
   const legacy = new Map()
@@ -182,13 +182,23 @@
     }).join('')
     world.style.width = width+'px'
     world.style.height = height+'px'
-    const background = layout.base ? '<img class="atlas-base" src="'+layout.base+'" alt="" draggable="false">' : ''
-    world.innerHTML = background+'<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'
+    world.innerHTML = '<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'
       +labels+routes+'<g class="leaders">'+leaders.join('')+'</g></svg>'
       +(layout.vignettes || []).map(vignette).join('')
       +'<span class="garden-detail blossoms" aria-hidden="true"></span><span class="garden-detail blossoms other" aria-hidden="true"></span>'
       +'<span class="north" aria-hidden="true">↑ <b>N</b></span>'+markers
       +(tokyo?'<button type="button" class="fuji-marker" data-extra="fuji" data-marker-day="11">'+artwork({title:'Fuji'})+'<span><b>Fuji y Kawaguchiko</b><small>Excursión · día 11</small></span></button>':'')
+    const background = new Image()
+    background.className = 'atlas-base'
+    background.alt = ''
+    background.draggable = false
+    background.addEventListener('error', () => {
+      const error = $('#error')
+      error.textContent = 'El fondo geográfico no se pudo cargar. Abre la guía con conexión para actualizar el mapa.'
+      error.hidden = false
+    })
+    background.src = JAPON_OFFLINE.assetURL(layout.base, document.baseURI)
+    world.prepend(background)
   }
 
   function applyView() {
@@ -206,13 +216,22 @@
     const scale = $('#scale')
     scale.innerHTML = '<span style="width:'+km*view.z*(perDegree/111.2)+'px"></span>'+(km<1?km*1000+' m':km+' km aprox.')
   }
-  function reset(fill = false) {
-    minZoom = Math.min(stage.clientWidth/width,stage.clientHeight/height)
-    const cover = Math.max(stage.clientWidth/width,stage.clientHeight/height)
-    view = {x:0,y:0,z:fill ? Math.min(cover,minZoom*3.1) : minZoom}
+  function reset(preset = 'start') {
+    const w = stage.clientWidth
+    const h = stage.clientHeight
+    if (!w || !h) return
+    viewPreset = preset
+    minZoom = Math.min(w/width,h/height)
+    const cover = Math.max(w/width,h/height)
+    const portrait = preset === 'start' && w/h < .9 && layout.portrait
+    const [cx,cy] = portrait ? project(portrait.center) : [width/2,height/2]
+    const fullZoom = Math.min(cover,minZoom*3.1)
+    const z = portrait?.width ? Math.min(fullZoom,w/portrait.width) : portrait || preset === 'fill' ? fullZoom : minZoom
+    view = {x:(width/2-cx)*z,y:(height/2-cy)*z,z}
     applyView()
   }
   function zoom(factor,x=stage.clientWidth/2,y=stage.clientHeight/2) {
+    viewPreset = null
     const ox = x-stage.clientWidth/2
     const oy = y-stage.clientHeight/2
     const z = Math.max(minZoom*.8,Math.min(minZoom*15,view.z*factor))
@@ -249,6 +268,7 @@
     const xs = points.map(p=>p[0]), ys = points.map(p=>p[1])
     const [left,right,top,bottom] = [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
     const z = Math.min(minZoom*4.6, Math.min(stage.clientWidth/(right-left+210), stage.clientHeight/(bottom-top+200)))
+    viewPreset = null
     view = {z,x:(width/2-(left+right)/2)*z,y:(height/2-(top+bottom)/2)*z}
     applyView()
   }
@@ -375,7 +395,7 @@
     if (action.view==='in') zoom(1.35)
     if (action.view==='out') zoom(1/1.35)
     if (action.view==='places') openPanel(true,'places')
-    if (action.view==='fit'||action.view==='fill') reset(action.view==='fill')
+    if (action.view==='fit'||action.view==='fill') reset(action.view)
     if (action.view==='clear') selectDay(null)
   })
   toggle.addEventListener('click',()=>openPanel(true,section==='places'?'days':section))
@@ -394,6 +414,7 @@
     const directions={ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]}
     if(directions[event.key]) {
       event.preventDefault()
+      viewPreset = null
       view.x+=directions[event.key][0]; view.y+=directions[event.key][1]; applyView()
     } else if (event.key==='+'||event.key==='-') { event.preventDefault(); zoom(event.key==='+'?1.35:1/1.35) }
   })
@@ -421,6 +442,7 @@
     pointers.set(event.pointerId,current)
     if(!pointerStart.moved&&Math.hypot(current.x-pointerStart.x,current.y-pointerStart.y)<5) return
     pointerStart.moved=true
+    viewPreset = null
     if(!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId)
     if(pairBefore) {
       const pair=midpoint([...pointers.values()])
@@ -445,13 +467,14 @@
   new ResizeObserver(()=>{
     const next=Math.min(stage.clientWidth/width,stage.clientHeight/height)
     if(!next) return
-    if(firstResize) { firstResize=false; reset() }
-    else {
-      const ratio = next/minZoom
-      view = {x:view.x*ratio,y:view.y*ratio,z:view.z*ratio}
-      minZoom=next
-      applyView()
+    if (viewPreset) {
+      reset(viewPreset)
+      return
     }
+    const ratio = next/minZoom
+    view = {x:view.x*ratio,y:view.y*ratio,z:view.z*ratio}
+    minZoom = next
+    applyView()
   }).observe(stage)
 
   function goToHash() {
@@ -467,7 +490,7 @@
       if (!tokyo) show(day.title,dayContent(day))
     }
   }
-  fetch('../data/trip.json').then(response=>{
+  fetch(JAPON_OFFLINE.assetURL('../data/trip.json', document.baseURI)).then(response=>{
     if(!response.ok) throw new Error('trip')
     return response.json()
   }).then(trip=>{
@@ -501,5 +524,14 @@
     requestAnimationFrame(goToHash)
     window.addEventListener('hashchange',goToHash)
   }).catch(()=>{$('#error').hidden=false})
-  if(window.self!==window.top) document.body.classList.add('embedded')
+  if (window.self === window.top && 'serviceWorker' in navigator) {
+    const workers = navigator.serviceWorker
+    const previous = workers.controller
+    workers.addEventListener('controllerchange', () => {
+      if (previous && workers.controller && previous !== workers.controller) location.reload()
+    })
+    workers.register('../sw.js', {updateViaCache:'none'})
+      .then(registration => registration.update())
+      .catch(() => {})
+  }
 })()

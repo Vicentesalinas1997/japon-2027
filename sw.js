@@ -1,15 +1,18 @@
-importScripts('./offline.js?v=48')
+importScripts('./offline.js?v=49')
 
 const {cache, shell, extras} = JAPON_OFFLINE
 const resolve = path => new URL(path, self.registration.scope).href
-const assets = new Set([...shell, ...extras].map(resolve))
+const assets = new Map([...shell, ...extras].map(path => [resolve(path), JAPON_OFFLINE.assetURL(path, self.registration.scope)]))
 const root = resolve('./')
 const index = resolve('./index.html')
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cache).then(storage => storage.addAll(
-    [...assets].map(url => new Request(url, {cache:'reload'}))
-  )))
+  event.waitUntil((async () => {
+    const storage = await caches.open(cache)
+    // Activate only after the updated shell, data and illustrated maps are all saved.
+    await storage.addAll([...assets.values()].map(url => new Request(url, {cache:'reload'})))
+    await self.skipWaiting()
+  })())
 })
 self.addEventListener('message', event => {
   if (event.data?.type === 'APPLY_UPDATE') event.waitUntil(self.skipWaiting())
@@ -28,8 +31,8 @@ async function pruneTools() {
   const name = 'japon-2027-tools-v1'
   if (!await caches.has(name)) return
   const core = await caches.open(cache)
-  const regions = await (await core.match(resolve('./data/street-maps.json'))).json()
-  const translator = await (await core.match(resolve('./data/translator.json'))).json()
+  const regions = await (await core.match(assets.get(resolve('./data/street-maps.json')))).json()
+  const translator = await (await core.match(assets.get(resolve('./data/translator.json')))).json()
   const records = [...regions.flatMap(region=>region.files),...translator.runtime,...Object.values(translator.models).flatMap(model=>model.files)]
   const current = new Set(records.map(record=>resolve(record.path ?? record.url)))
   const downloads = await caches.open(name)
@@ -39,9 +42,11 @@ async function pruneTools() {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return
   const url = new URL(event.request.url)
+  const query = url.search
+  url.search = ''
   url.hash = ''
-  const key = url.href === root ? index : url.href
-  if (!assets.has(key)) return
+  const key = assets.get(url.href === root ? index : url.href)
+  if (!key || (query && event.request.url !== key && !(url.href === root && query === '?v=' + JAPON_OFFLINE.release))) return
   event.respondWith((async () => {
     const storage = await caches.open(cache)
     const saved = await storage.match(key)

@@ -6,7 +6,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1c6087;outline-offset:2px}
 #atlas{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,#fffaed,#efdfbd)}
-#stage{position:absolute;inset:61px 0 62px;overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+#stage{position:absolute;inset:calc(65px + env(safe-area-inset-top)) 0 calc(61px + env(safe-area-inset-bottom));overflow:hidden;touch-action:none;cursor:grab;user-select:none}
 #stage:active{cursor:grabbing}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;border:2px solid #9b7256;border-radius:25px;background:radial-gradient(circle at 29% 31%,#fff8e4,#f7eace 77%);box-shadow:0 7px 24px #79563735;overflow:hidden}
 #world:after{content:"";position:absolute;inset:7px;border:1px solid #ac896768;border-radius:19px;pointer-events:none}
@@ -14,7 +14,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .atlas-base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
 .map-vignette{position:absolute;display:block;width:var(--size);transform:translate(-50%,-50%);opacity:.69;pointer-events:none}
 .map-vignette .art,.map-vignette svg{display:block;width:100%}
-#atlas-credit{position:absolute;right:10px;bottom:68px;padding:2px 5px;border-radius:4px;background:#fff7e6dd;color:#58483c;font-size:10px;text-decoration:none}
+#atlas-credit{position:absolute;right:10px;bottom:calc(63px + env(safe-area-inset-bottom));padding:2px 5px;border-radius:4px;background:#fff7e6dd;color:#58483c;font-size:10px;text-decoration:none}
 .route-edge,.route-stroke,.route-hit{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .route-edge{stroke:#fff8e7;stroke-width:6.7}
 .route-stroke{stroke:var(--tone);stroke-width:3.4}
@@ -48,7 +48,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 #world[data-selected] .marker.is-selected .pin-order{display:grid;position:absolute;right:-3px;top:6%;place-items:center;width:21px;height:21px;border:2px solid var(--tone);border-radius:100%;background:#fff6e2;color:var(--tone);font:850 11px/1 system-ui}
 #world:not(.zoomed) .secondary:not(:hover):not(:focus-visible):not(.is-selected) .pin-label{visibility:hidden}
 #world[data-selected] :is(.marker,.route,.leaders g,.fuji-marker):not(.is-selected){opacity:.16}
-#selection{position:absolute;z-index:2;top:65px;right:9px;display:flex;align-items:center;max-width:min(400px,calc(100vw - 18px));border:1px solid var(--tone);border-radius:10px;background:#fff9eb;box-shadow:0 2px 8px var(--shade);color:var(--tone)}
+#selection{position:absolute;z-index:2;top:calc(65px + env(safe-area-inset-top));right:9px;display:flex;align-items:center;max-width:min(400px,calc(100vw - 18px));border:1px solid var(--tone);border-radius:10px;background:#fff9eb;box-shadow:0 2px 8px var(--shade);color:var(--tone)}
 #selection-label{display:block;padding:4px 8px 4px 10px;font-size:.81rem;font-weight:800}
 #selection button{flex:none;width:44px;height:38px;border:0;border-left:1px solid #ded0b3;background:transparent;color:inherit;font:800 1.23rem/1 Georgia,serif}
 .fuji-marker{position:absolute;left:25px;bottom:27px;display:flex;align-items:center;gap:10px;background:#fff4dc;border:2px solid #a98466;border-radius:15px;padding:1px 17px 1px 7px;text-align:left;color:#235650;box-shadow:0 3px 10px #654a3022;z-index:4}
@@ -56,18 +56,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .fuji-marker small,.day-card small{display:block}
 .fuji-marker b{font:800 18px Georgia,serif}
 .fuji-marker small{font-size:13px}
-.atlas-title{position:fixed;top:max(7px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;max-width:calc(100% - 130px)}
+.atlas-title{position:absolute;top:calc(7px + env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:calc(139px + env(safe-area-inset-right));display:flex;align-items:center;gap:8px;min-width:0;height:52px}
 .atlas-title a,#toggle,#controls button,#panel header button,#detail header button{border:1px solid #b18a66;background:#fff6e2;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:800;box-shadow:0 2px 6px #5d38251c}
-.atlas-title a{padding:10px 13px;white-space:nowrap}
-.embedded .atlas-title{left:88px;max-width:calc(100% - 225px)}
-.embedded .atlas-title a{display:none}
-.atlas-title h1{font:800 clamp(16px,3.8vw,26px)/1.02 Georgia,serif;margin:0;color:#684133}
+.atlas-title a{display:grid;place-items:center;min-height:44px;flex:none;padding:0 11px;white-space:nowrap;background:#382c28;color:#fff3e2;border-color:#fff3e2}
+.atlas-title h1{font:800 clamp(15px,3.6vw,26px)/1.02 Georgia,serif;margin:0;color:#684133}
 .atlas-title p{font-size:.73rem;font-weight:650;color:#694f41;margin:2px 0 0}
-#toggle{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));min-height:44px;padding:4px 12px;z-index:2}
-#controls{position:absolute;display:flex;gap:4px;left:50%;bottom:max(7px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px;border:1px solid #c4a27b;border-radius:14px;background:#f5e8cf;box-shadow:0 4px 15px var(--shade)}
+#toggle{position:absolute;top:calc(11px + env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));min-height:44px;padding:4px 12px;z-index:2}
+#controls{position:absolute;display:flex;gap:4px;left:50%;bottom:calc(7px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:4px;border:1px solid #c4a27b;border-radius:14px;background:#f5e8cf;box-shadow:0 4px 15px var(--shade)}
 #controls button{min-height:44px;min-width:43px;padding:0 9px;white-space:nowrap;font-size:.84rem;box-shadow:none}
 #controls button:nth-child(-n+2){font-size:1.18rem}
-#scale{position:absolute;left:12px;bottom:70px;font-size:10px;display:grid;color:#594438;pointer-events:none}
+#scale{position:absolute;left:12px;bottom:calc(65px + env(safe-area-inset-bottom));font-size:10px;display:grid;color:#594438;pointer-events:none}
 #scale span{display:block;height:5px;border:solid #594438;border-width:0 1px 1px}
 #error{position:absolute;top:42%;left:50%;transform:translateX(-50%);width:min(90%,360px);padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
 #shade{position:fixed;inset:0;border:0;background:#36251f55;z-index:3}
@@ -135,9 +133,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 }
 @media(max-width:480px){
   #toggle{max-width:111px;line-height:1.1;padding:4px 7px}
-  .embedded .atlas-title{left:75px;max-width:calc(100% - 184px)}
+  .atlas-title{right:calc(119px + env(safe-area-inset-right))}
+  .atlas-title a{padding-inline:8px}
+  .atlas-title p{font-size:.65rem}
   #controls button{padding-inline:7px}
   #panel header h2{font-size:1.25rem}
-  #selection{top:62px}
 }
 @media(prefers-reduced-motion:reduce){#atlas,#panel{transition:none}}

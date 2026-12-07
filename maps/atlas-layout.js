@@ -56,7 +56,7 @@ const atlasLayouts = {
   },
   kioto: {
     title: 'Kioto', subtitle: '2 – 6 feb · 2027', bounds: [34.877,135.651,35.057,135.822],
-    base: '../media/kyoto-atlas-base.svg',
+    base: '../media/kyoto-atlas-base.svg', portrait: {center:[34.967,135.739], width:560},
     labels: [
       ['ARASHIYAMA',35.040,135.674],['HIGASHIYAMA',34.985,135.807],['CENTRO',35.029,135.746],
       ['FUSHIMI',34.938,135.773],['OGURA',34.882,135.771],['UJI',34.891,135.820],
@@ -76,7 +76,7 @@ const atlasLayouts = {
   },
   kansai: {
     title: 'Osaka, Nara, Kobe y Minoh', subtitle: '5 días · febrero 2027', bounds: [34.588,135.135,34.904,135.904],
-    base: '../media/kansai-atlas-base.svg',
+    base: '../media/kansai-atlas-base.svg', portrait: {center:[34.746,135.501]},
     labels: [
       ['KOBE',34.723,135.198],['MINOH',34.889,135.465],['OSAKA',34.749,135.534],
       ['NARA',34.719,135.839],['Bahía de Osaka',34.608,135.270,'water'],
