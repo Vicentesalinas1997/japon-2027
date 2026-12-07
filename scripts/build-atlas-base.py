@@ -170,7 +170,7 @@ def build():
         outline = unary_union(coverage).buffer(-5)
         mask_path = ''.join(path(p.exterior.coords, close=True) for p in parts(outline, 'Polygon'))
         svg += ['<defs><filter id="soft-edge"><feGaussianBlur stdDeviation="11"/></filter>',
-                '<mask id="coverage" maskUnits="userSpaceOnUse" width="100%" height="100%">',
+                '<mask id="coverage" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">',
                 f'<path fill="white" filter="url(#soft-edge)" d="{mask_path}"/></mask></defs>',
                 '<g mask="url(#coverage)">']
     for name, color, area, tolerance in (
