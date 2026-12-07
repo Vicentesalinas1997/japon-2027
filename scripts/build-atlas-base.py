@@ -35,7 +35,7 @@ lat_center, lon_center = (south + north) / 2, (west + east) / 2
 aspect = cos(radians(lat_center))
 scale = min((WIDTH - 135) / ((east - west) * aspect), (HEIGHT - 108) / (north - south))
 frame = box(0, 0, WIDTH, HEIGHT)
-zoom = 12 if region == 'kansai' else 13
+zoom = 13
 count = 2**zoom
 
 def tile_x(longitude):
@@ -173,18 +173,26 @@ def build():
                 '<mask id="coverage" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">',
                 f'<path fill="white" filter="url(#soft-edge)" d="{mask_path}"/></mask></defs>',
                 '<g mask="url(#coverage)">']
+    if region == 'tokio':
+        soil, green, water, bank = '#e4d5b6', '#bfce9a', '#a6cdd6', ''
+        road, street, rail, river = '#be9a70', '#c6ac88', '#847f73', '#80aebc'
+    else:
+        soil, green, water = '#e2cfac', '#c6d4a1', '#9fcbd6'
+        bank = ' stroke="#7eaab6" stroke-width=".65" stroke-opacity=".78"'
+        road, street, rail, river = '#a68259', '#bc9e76', '#737470', '#72a8bb'
     for name, color, area, tolerance in (
-        ('urban','#e4d5b6',10,.65),('green','#bfce9a',3,.65),('water','#a6cdd6',2,.52),
+        ('urban',soil,10,.65),('green',green,3,.65),('water',water,2,.52),
     ):
         data = polygon_data(groups[name],area,tolerance)
-        svg.append(f'<path id="{name}" fill="{color}" fill-rule="evenodd" d="{data}"/>')
+        shore = bank if name == 'water' else ''
+        svg.append(f'<path id="{name}" fill="{color}" fill-rule="evenodd"{shore} d="{data}"/>')
     svg.append('<clipPath id="water-clip"><use href="#water" clip-rule="evenodd"/></clipPath>')
     svg.append(f'<rect width="{WIDTH}" height="{HEIGHT}" fill="url(#ripples)" clip-path="url(#water-clip)"/>')
     for name, color, weight, length, tolerance, extra in (
-        ('stream','#80aebc',1.0,4,.55,''),
-        ('minor','#c6ac88',.55,7,.85,'stroke-opacity=".60"'),
-        ('main','#be9a70',1.08,7,.7,'stroke-opacity=".66"'),
-        ('rail','#847f73',.74,12,.75,'stroke-opacity=".54" stroke-dasharray="3 3"'),
+        ('stream',river,1.0,4,.55,''),
+        ('minor',street,.55,7,.85,'stroke-opacity=".60"'),
+        ('main',road,1.08,7,.7,'stroke-opacity=".66"'),
+        ('rail',rail,.74,12,.75,'stroke-opacity=".54" stroke-dasharray="3 3"'),
     ):
         data = line_data(groups[name],length,tolerance)
         svg.append(f'<path fill="none" stroke="{color}" stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round" {extra} d="{data}"/>')

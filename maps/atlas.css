@@ -25,6 +25,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{o
 .leaders path{fill:none;stroke:var(--tone);stroke-dasharray:2 3;opacity:.72}
 .leaders circle{fill:var(--tone);stroke:#fff7e7;stroke-width:1.7}
 .area-label{font:800 16px/1 Georgia,serif;letter-spacing:2.2px;fill:#625948;opacity:.76;text-anchor:middle;paint-order:stroke;stroke:#f7e8ca;stroke-width:3px}
+.area-water,.area-land{font:italic 700 15px Georgia,serif;letter-spacing:.65px}
+.area-water{fill:#366276;stroke:#e0edf0;opacity:.91}
+.area-land{fill:#5e6947;stroke:#e7eacb;opacity:.86}
 .art{display:inline-block;width:4rem;aspect-ratio:1;flex:none;background-image:url('../media/atlas-illustrations.webp');background-size:600% 300%;background-position:calc(var(--col, 5)*20%) calc(var(--row, 2)*50%);background-repeat:no-repeat}
 .original-usj{background-image:url('../media/map-kansai.jpg');background-size:875% auto;background-position:2.2% 31.6%;clip-path:inset(0 0 18% 0 round 27%);mix-blend-mode:multiply}
 .garden-detail{position:absolute;pointer-events:none;width:126px;height:126px;background:url('../media/atlas-illustrations.webp') 100% 100%/600% 300%;opacity:.72;top:-20px;left:-15px;transform:rotate(-12deg)}

@@ -143,6 +143,17 @@ main:focus { outline:none; }
 .place-location .btn { flex:none; min-height:42px; }
 .map-card .cover { height:clamp(140px,17vw,220px); overflow:hidden; margin:-1.08rem -1.2rem .9rem; border-radius:14px 14px 0 0; background:#eee0c7; }
 .map-card img { width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+.map-card .cartographic-cover { position:relative; background:#f5e9cf; }
+.map-card .cartographic-cover img { object-position:center 49%; }
+.cartographic-cover .cover-art {
+  position:absolute; width:clamp(52px,18%,105px); aspect-ratio:1;
+  background:url('media/atlas-illustrations.webp') var(--tile)/600% 300%;
+  filter:drop-shadow(0 2px 1px #fff3d6);
+}
+.cartographic-cover .temple { --tile:0% 0%; top:18%; left:34%; }
+.cartographic-cover .gate { --tile:20% 0%; bottom:6%; right:24%; }
+.cartographic-cover .castle { --tile:40% 0%; top:14%; left:46%; }
+.cartographic-cover .waterfront { --tile:100% 50%; bottom:8%; left:29%; }
 .map-card h3 { margin:.3rem 0 0; font-size:1.22rem; }
 .map-section { margin-block:1.2rem 1.7rem; }
 .filters { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:.7rem; align-items:end; }

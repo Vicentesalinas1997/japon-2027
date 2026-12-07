@@ -174,9 +174,11 @@
         +artwork(place)+'<span class="pin-day">'+day.number+'</span><span class="pin-order" aria-hidden="true">'+stop+'</span>'
         +'<span class="pin-label">'+esc(shortLabels[place.id] || short(place).replace(/^(Estación |Mercado exterior de |Jardines )/,''))+'</span></button>'
     }).join('')
-    const labels = layout.labels.map(([name,...coords]) => {
-      const [x,y] = project(coords)
-      return '<text x="'+x+'" y="'+y+'" class="area-label">'+esc(name)+'</text>'
+    const labels = layout.labels.map(([name,lat,lon,terrain,angle]) => {
+      const [x,y] = project([lat,lon])
+      const rotation = angle ? ' transform="rotate('+angle+' '+x+' '+y+')"' : ''
+      const style = terrain ? ' area-'+terrain : ''
+      return '<text x="'+x+'" y="'+y+'" class="area-label'+style+'"'+rotation+'>'+esc(name)+'</text>'
     }).join('')
     world.style.width = width+'px'
     world.style.height = height+'px'

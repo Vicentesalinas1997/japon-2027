@@ -254,7 +254,7 @@ function mapPage(id) {
     <nav class="tabs" aria-label="Filtrar por destino">${[['','Todos'],...trip.destinations.map(city => [city.id,city.name])].map(([key,title]) =>
       `<a class="btn tab" href="#mapas${key ? '/'+key : ''}"${key === filters.city ? ' aria-current="page"' : ''}>${safe(title)}</a>`).join('')}</nav>
     <section class="map-section grid ${maps.length === 1 ? 'one' : 'two'}" aria-label="Planos">${maps.map(map => `<article class="card map-card">
-      <div class="cover"><img src="media/map-${map.id}.jpg" alt="" loading="lazy"></div>
+      ${mapCover(map.id)}
       <p class="kicker">${safe(map.dates)}</p><h3>${safe(map.name)}</h3>
       <div class="actions">${btn('Abrir plano interactivo',mapHref(map),'primary-button')}<a class="standalone-link small" href="${safe(map.file)}" target="_blank" rel="noopener noreferrer">Abrir aparte ↗</a></div>
     </article>`).join('')}</section>
@@ -270,6 +270,20 @@ function mapPage(id) {
     </section>
   </div>`
 }
+
+function mapCover(id) {
+  const illustrated = {
+    kioto: ['kyoto', 'temple', 'gate'],
+    kansai: ['kansai', 'castle', 'waterfront']
+  }[id]
+  if (!illustrated) return `<div class="cover"><img src="media/map-${id}.jpg" alt="" loading="lazy"></div>`
+  const [base, left, right] = illustrated
+  return `<div class="cover cartographic-cover ${base}">
+    <img src="media/${base}-atlas-base.svg" alt="" loading="lazy">
+    <span class="cover-art ${left}" aria-hidden="true"></span>
+    <span class="cover-art ${right}" aria-hidden="true"></span>
+  </div>`
+}
 function renderPlaces() {
   const list = document.querySelector('#results')
   if (!list) return
@@ -282,11 +296,15 @@ function renderPlaces() {
       (!term || keyFor([place.title,place.description,day?.title,byCity.get(place.dest).name].join(' ')).includes(term))
   })
   document.querySelector('#results-count').textContent = `${items.length} ${items.length === 1 ? 'lugar' : 'lugares'}`
-  list.innerHTML = items.map(place => `<article class="card place-card">
-    <button class="place-open" type="button" data-place="${place.id}">${tag(place.icon)}<span>
-    <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(dayLabel(byDay.get(place.day)))}</small></span></button>
-    <button class="star" type="button" data-fav="${place.id}" aria-label="Favorito · ${safe(place.title)}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'}</button>
-  </article>`).join('') || '<p class="muted">No encontramos lugares con esos filtros.</p>'
+  list.innerHTML = items.map(place => {
+    const day = byDay.get(place.day)
+    const schedule = day ? dayLabel(day) : place.when || 'Día por definir'
+    return `<article class="card place-card">
+      <button class="place-open" type="button" data-place="${place.id}">${tag(place.icon)}<span>
+      <strong>${safe(place.title)}</strong><small class="muted">${safe(byCity.get(place.dest).name)} · ${safe(schedule)}</small></span></button>
+      <button class="star" type="button" data-fav="${place.id}" aria-label="Favorito · ${safe(place.title)}" aria-pressed="${favorite(place)}">${favorite(place) ? '★' : '☆'}</button>
+    </article>`
+  }).join('') || '<p class="muted">No encontramos lugares con esos filtros.</p>'
 }
 
 function googleMap(place) {
@@ -310,7 +328,7 @@ function openPlace(place, restore) {
   if (!place) return
   activePlace = place
   const day = byDay.get(place.day)
-  const blocks = place.blocks?.map(index => day.blocks[index]) ?? []
+  const blocks = (place.blocks ?? []).map(index => day?.blocks?.[index]).filter(Boolean)
   const map = byMap.get(place.map)
   const photos = place.photos ?? []
   const section = [byCity.get(place.dest).name,day ? dayLabel(day) : place.when,place.category].filter(Boolean).join(' · ')
