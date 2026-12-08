@@ -1,7 +1,7 @@
-import './offline.js?v=53'
-import { blockTime, describeLeg, routeStops } from './trip-schedule.js?v=53'
-import { findPlaces } from './place-search.js?v=53'
-import { mountStreetMap, renderStreetMap } from './street-maps.js?v=53'
+import './offline.js?v=54'
+import { blockTime, describeLeg, routeStops } from './trip-schedule.js?v=54'
+import { findPlaces } from './place-search.js?v=54'
+import { mountStreetMap, renderStreetMap } from './street-maps.js?v=54'
 import { mountTranslation, renderTranslation, speakLocally } from './translation.js'
 import { evaluateYen } from './yen-calculator.js'
 import { mountPocket, renderPocket, showDayTickets } from './pocket.js'
@@ -274,7 +274,7 @@ function reviewPage(id) {
     <section class="card trip-decisions" aria-labelledby="review-priorities">
       <h2 id="review-priorities">Qué decidir primero</h2>
       <ol class="route-list">
-        <li><b>Trenes y equipaje</b><span>El 2 feb, Nozomi a Kioto por confirmar; el 6, JR hacia Osaka tras almorzar; el 10, regreso a Kioto al final del día como conexión prevista; el 11, Shinkansen Kioto → Tokio por la mañana y llegada cerca del almuerzo, con tren por definir. Para los dos Shinkansen, reserven juntos y midan las maletas. Elijan una estación de llegada cerca de la base.</span>${out('Horarios JR Central','https://global.jr-central.co.jp/en/info/timetable/')} ${out('Equipaje en SmartEX','https://smart-ex.jp/en/entraining/oversized-baggage/')}</li>
+        <li><b>Trenes y equipaje</b><span>El 2 feb, Nozomi a Kioto por confirmar. El 6, JR hacia Osaka tras almorzar. El jueves 11, un solo Shinkansen temprano hacia Tokio, con llegada cerca del almuerzo y estación de salida por definir. Para los dos Shinkansen, reserven juntos y midan las maletas.</span>${out('Horarios JR Central','https://global.jr-central.co.jp/en/info/timetable/')} ${out('Equipaje en SmartEX','https://smart-ex.jp/en/entraining/oversized-baggage/')}</li>
         <li><b>Entradas con fecha</b><span>Nintendo en Kioto figura comprado. Antes de intercambiar días, revisen seis cupos para DisneySea, Shibuya Sky, Planets, Ghibli, USJ y Warner. El horario de febrero de USJ y el turno del acuario se comprueban al aparecer en sus calendarios.</span>${btn('Entradas y direcciones','#a-mano/entradas')}</li>
         <li><b>Descanso y compras</b><span>Dejen libres la tarde del 1 feb en Ginza y la del 15 en Ikebukuro. El 11 es día de tren y llegada: almuerzo cerca de la base, jardín si queda tiempo y cena en Shinjuku.</span></li>
         <li><b>Festival de Año Nuevo Lunar en Kobe</b><span>El Año Nuevo Lunar en China cae el sábado 6. Ese día, quédense en Osaka al llegar: paseo y cena en Minami, o las luces del Castillo de Osaka como alternativa. Nankinmachi anunció su festival para el domingo 7 y del 11 al 14. Para ir el 7, pueden cambiar Nara al lunes 8.</span>${out('Anuncio de Nankinmachi','https://www.nankinmachi.or.jp/index.php/news/detail/171')} ${out('Luces del Castillo de Osaka','https://osaka-info.jp/en/event/osaka-castle-illuminage2026/')}</li>

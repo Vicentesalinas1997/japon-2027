@@ -1,6 +1,6 @@
 // Shared by the app and the classic service worker. Increment with every release.
 globalThis.JAPON_OFFLINE = {
-  release: '53',
+  release: '54',
   get cache() { return 'japon-2027-beta-' + this.release },
   assetURL(path, base) {
     const url = new URL(path, base)

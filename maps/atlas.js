@@ -1,7 +1,7 @@
-import '../offline.js?v=53'
-import { findPlaces } from '../place-search.js?v=53'
-import { atlasLayouts } from './atlas-layout.js?v=53'
-import { blockTime, describeLeg as legEstimate, routeStops } from '../trip-schedule.js?v=53'
+import '../offline.js?v=54'
+import { findPlaces } from '../place-search.js?v=54'
+import { atlasLayouts } from './atlas-layout.js?v=54'
+import { blockTime, describeLeg as legEstimate, routeStops } from '../trip-schedule.js?v=54'
 
 (() => {
   const $ = selector => document.querySelector(selector)
@@ -373,7 +373,7 @@ import { blockTime, describeLeg as legEstimate, routeStops } from '../trip-sched
     const legs = legButtons(day)
     return '<p class="eyebrow">'+esc('Día '+day.number+' · '+date(day))+'</p><p>'+esc(day.summary || '')+'</p>'+plan
       +(legs?'<h3>Tramos</h3><p class="map-method">Las líneas unen las paradas en orden. Los tiempos son de referencia e incluyen traslados cuando se indica.</p>'+legs:'')
-      +(day.review?'<p><a href="../?v=53#variantes/'+esc(day.id)+'" target="_top">Ver ajustes y variantes ↗</a></p>':'')
+      +(day.review?'<p><a href="../?v=54#variantes/'+esc(day.id)+'" target="_top">Ver ajustes y variantes ↗</a></p>':'')
       +(day.planB?'<h3>'+esc(day.planB.title)+'</h3><p>'+esc(day.planB.text)+'</p>':'')
   }
   function showFuji(day) {

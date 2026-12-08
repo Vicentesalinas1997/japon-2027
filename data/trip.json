@@ -848,7 +848,7 @@
       "review": {
         "title": "Nara tiene suficiente para un día completo",
         "main": "El Gran Buda, el parque y Nigatsudō ya forman un buen recorrido. Si toman el tren a Tennoji, Shinsekai y Abeno quedan a unos 15–20 min a pie entre sí.",
-        "change": "Escoger Kasuga Taisha o Naramachi si quieren más Nara; cambien Osaka Sur por eso. Para sumar Sumiyoshi, pueden usarlo en vez de Abeno, dejando el miércoles más libre para volver a Kioto. Si quieren el Año Nuevo Lunar en Kobe, intercambien Nara al lunes 8 y vayan a Nankinmachi el domingo 7.",
+        "change": "Escoger Kasuga Taisha o Naramachi si quieren más Nara; cambien Osaka Sur por eso. Para sumar Sumiyoshi, pueden usarlo en vez de Abeno, dejando el miércoles más libre para la bahía. Si quieren el Año Nuevo Lunar en Kobe, intercambien Nara al lunes 8 y vayan a Nankinmachi el domingo 7.",
         "sources": [
           "https://www.todaiji.or.jp/haikan/",
           "https://www.visitnara.jp/venues/A01059/",
@@ -1011,9 +1011,9 @@
       "map": "kansai",
       "date": "2027-02-10",
       "label": "Día 5",
-      "title": "Bahía de Osaka y regreso a Kioto",
-      "summary": "Kaiyukan y Tempozan por la mañana · Sumiyoshi opcional · tren a Kioto al final del día.",
-      "note": "Dispondrán del miércoles en Osaka. El regreso a Kioto al final del día queda como conexión prevista para tomar el Shinkansen del jueves desde allí. Quedan por definir el horario, el equipaje y el alojamiento de esa noche.",
+      "title": "Bahía de Osaka y tarde flexible",
+      "summary": "Día completo en Osaka · Kaiyukan, Tempozan y Sumiyoshi opcional.",
+      "note": "Dejen la tarde flexible para Sumiyoshi, una pausa o compras. La salida a Tokio es el jueves temprano, con estación y hora por definir.",
       "anchor": "day5",
       "blocks": [
         {
@@ -1041,23 +1041,23 @@
           "start": "13:45",
           "end": "14:45",
           "activity": "Traslado hacia Sumiyoshi · opcional",
-          "note": "Prever 40–60 min entre Tempozan y Sumiyoshi. Pueden omitir el tramo para tener una tarde más tranquila antes de volver a Kioto.",
+          "note": "Prever 40–60 min entre Tempozan y Sumiyoshi. La tarde también puede quedarse en la bahía.",
           "period": "Mediodía"
         },
         {
           "start": "14:45",
           "end": "15:45",
           "activity": "Sumiyoshi Taisha y su puente · opcional",
-          "note": "Visita opcional. Reserven margen para volver por las maletas antes del tren a Kioto.",
+          "note": "Santuario y puente quedan juntos. Visita opcional según cómo vaya el grupo.",
           "period": "Tarde"
         },
         {
-          "start": "",
-          "end": "",
-          "activity": "Equipaje → estación de Osaka → Kioto",
-          "note": "El JR Special Rapid demora aproximadamente 30 min entre Osaka (Umeda) y Kioto, más los accesos. Ajusten según la base y la hora a la que quieran llegar.",
-          "period": "Tarde–noche",
-          "window": "Tarde–noche · hora por definir"
+          "start": "17:30",
+          "end": "20:00",
+          "window": "Desde las 17:30 · flexible",
+          "activity": "Cena en Osaka y preparar el equipaje",
+          "note": "Pueden cenar cerca del alojamiento y dejar listas las maletas para salir temprano el jueves.",
+          "period": "Tarde–noche"
         }
       ],
       "places": [
@@ -1067,8 +1067,8 @@
         "kansai-bridge"
       ],
       "planB": {
-        "title": "Una tarde tranquila antes de Kioto",
-        "text": "Hagan acuario y Tempozan. Después, café o un paseo breve por Umeda antes de recoger las maletas y tomar el JR a Kioto."
+        "title": "Bahía y cierre tranquilo",
+        "text": "Hagan el acuario y Tempozan. Después, café, compras cerca de la base o una cena tranquila en Osaka."
       },
       "legTimes": [
         "3–8 min · a pie",
@@ -1076,12 +1076,12 @@
         "3–8 min · a pie"
       ],
       "review": {
-        "title": "Aprovechar Osaka y dejar listo el tren del día siguiente",
-        "main": "Kaiyukan y Tempozan están juntos. Sumiyoshi está a ≈7,4 km en línea recta desde Tempozan y requiere unos 40–60 min. El regreso a Kioto se deja para el final del día, con hora flexible.",
-        "change": "Para un cierre urbano pueden cambiar la bahía por Castillo de Osaka y Umeda. Si alargan la tarde, dejen Sumiyoshi como opcional y definan antes dónde van a recoger las maletas.",
+        "title": "Aprovechar el último día completo en Osaka",
+        "main": "Kaiyukan y Tempozan están juntos. Sumiyoshi está a ≈7,4 km en línea recta desde Tempozan y requiere unos 40–60 min. El resto de la tarde queda flexible.",
+        "change": "Si prefieren un cierre urbano, cambien la bahía por Castillo de Osaka y Umeda. Pueden cenar cerca de la base y preparar las maletas para el tren del jueves.",
         "sources": [
           "https://www.kaiyukan.com/info/hours/",
-          "https://www.westjr.co.jp/global/common/tag/access/en_202003JWRP-A3_02-02-01.pdf"
+          "https://www.osakacastle.net/english/"
         ]
       },
       "nextDay": "tokio-6"
@@ -1094,14 +1094,14 @@
       "map": "tokio",
       "date": "2027-02-11",
       "title": "Llegada a Tokio y Shinjuku flexible",
-      "summary": "Shinkansen desde Kioto por la mañana · llegada cerca del almuerzo · jardín opcional y cena en Shinjuku.",
+      "summary": "Shinkansen temprano · estación de salida por definir · llegada a Tokio cerca del almuerzo.",
       "blocks": [
         {
           "start": "",
           "end": "",
-          "window": "Mañana · hora por definir",
-          "activity": "Shinkansen Kioto → Tokio",
-          "note": "Nozomi como referencia: alrededor de 2 h 15 min según el servicio y la estación. Revisen Shinagawa o Tokyo Station según la base y reserven seis asientos juntos cuando definan el tren.",
+          "window": "Temprano · hora por definir",
+          "activity": "Shinkansen a Tokio",
+          "note": "Si salen desde Osaka, pueden tomar un Nozomi directo desde Shin-Osaka. El tren para en Kioto y continúa a Tokio en el mismo servicio. Si ese día les queda más cómodo abordar en Kioto, también pueden salir desde allí.",
           "period": "Mañana"
         },
         {
@@ -1150,7 +1150,7 @@
       "phase": "tokio-2",
       "review": {
         "title": "Dejar margen después del tren",
-        "main": "Salgan de Kioto por la mañana para llegar a Tokio cerca del almuerzo. El feriado del 11 aconseja margen para el tren y las estaciones. Al llegar, prioricen equipaje, almuerzo y cena en el mismo entorno.",
+        "main": "El jueves temprano tienen un solo viaje a Tokio, con llegada prevista cerca del almuerzo. La estación de salida depende de dónde estén esa mañana. El feriado del 11 aconseja dejar margen para el tren y las estaciones.",
         "change": "Si pueden estar en Gyoen antes de las 15:30, hagan un paseo corto. Si se atrasa la llegada, cambien el jardín por café o descanso y mantengan la cena en Shinjuku. Para Pokémon, Gyoen o compras largas, elijan otro día según la prioridad de cada uno.",
         "sources": [
           "https://global.jr-central.co.jp/en/info/timetable/",
@@ -1158,7 +1158,7 @@
           "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
         ]
       },
-      "note": "El 11 de febrero es feriado nacional en Japón. La hora del tren está por definir. Desde Shinagawa o Tokyo Station, presupuesten 30–60 min para llegar al sector del alojamiento y dejar equipaje, según la base."
+      "note": "El 11 de febrero es feriado nacional en Japón. La estación de salida y la hora del tren están por definir. Desde Shinagawa o Tokyo Station, dejen margen para llegar al alojamiento y guardar el equipaje."
     },
     {
       "id": "tokio-7",
@@ -2331,7 +2331,7 @@
         }
       ],
       "description": "Jardín nacional con un sector tradicional japonés, grandes praderas e invernadero.",
-      "tip": "Visita opcional después de llegar desde Kioto. Si llegan con tiempo y quieren entrar al invernadero, pónganlo al principio y verifiquen su último acceso.",
+      "tip": "Visita opcional tras llegar a Tokio. Si llegan con tiempo y quieren entrar al invernadero, pónganlo al principio y verifiquen su último acceso.",
       "infoSource": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
       "admission": {
         "label": "Entrada general",
