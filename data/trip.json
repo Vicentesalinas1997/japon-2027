@@ -624,7 +624,7 @@
       "label": "Día 5",
       "title": "Ginkaku-ji, Camino del Filósofo y Nanzen-ji",
       "summary": "Ginkaku-ji al abrir, Camino del Filósofo y Nanzen-ji. Almuerzo y JR a Osaka para la primera tarde por Minami.",
-      "note": "El Camino del Filósofo mide unos 2 km siguiendo el canal. Mantengan 35–50 min de Nanzen-ji a la estación o al hotel, más tiempo para recuperar las maletas.",
+      "note": "El Camino del Filósofo mide unos 2 km siguiendo el canal. Mantengan 35–50 min de Nanzen-ji a la estación o al hotel, más tiempo para recuperar las maletas. El sábado 6 coincide con el Año Nuevo Lunar en China. Reserven margen extra para estación y maletas por el fin de semana y mantengan flexible la llegada a Osaka.",
       "anchor": "d6",
       "blocks": [
         {
@@ -690,7 +690,8 @@
         "sources": [
           "https://kyoto.travel/en/travel-inspiration/kyoto-shrines-and-temples-open-to-morning-prayers-and-visits/",
           "https://ja.kyoto.travel/flower/momiji/single.php?flower_id=1184",
-          "https://www.westjr.co.jp/global/common/tag/access/en_202003JWRP-A3_02-02-01.pdf"
+          "https://www.westjr.co.jp/global/common/tag/access/en_202003JWRP-A3_02-02-01.pdf",
+          "https://www.nankinmachi.or.jp/index.php/news/detail/171"
         ]
       },
       "nextDay": "kansai-1"
@@ -698,7 +699,6 @@
     {
       "id": "kansai-1",
       "dest": [
-        "nara",
         "osaka"
       ],
       "map": "kansai",
@@ -706,14 +706,14 @@
       "label": "Día 1",
       "title": "Llegada a Osaka y Minami",
       "summary": "Primera tarde en Osaka · Kuromon si llegan a tiempo, Shinsaibashi, Orange Street y Dōtonbori.",
-      "note": "La mañana es de Kioto. El primer bloque en Osaka es flexible: si las maletas o el tren se demoran, vayan directamente a Shinsaibashi y Dōtonbori. Las tiendas de Kuromon tienen horarios distintos.",
+      "note": "El sábado 6 es Año Nuevo Lunar en China. Coincide con fin de semana en Osaka: dejen margen para el tren, el equipaje y las filas. Al llegar, mantengan la tarde en Minami y dejen Kuromon para otra mañana si los puestos ya cierran.",
       "anchor": "day1",
       "blocks": [
         {
           "start": "15:30",
           "end": "16:30",
           "activity": "Kuromon (si todavía hay puestos abiertos)",
-          "note": "Visita corta. Si prefieren ver el mercado en funcionamiento, cámbienlo al desayuno de otro día.",
+          "note": "Los puestos tienen horarios propios. Si llegan tarde, partan por Shinsaibashi o Horie y dejen Kuromon para otra mañana.",
           "period": "Tarde"
         },
         {
@@ -734,7 +734,7 @@
           "start": "19:05",
           "end": "21:00",
           "activity": "Dōtonbori y cena",
-          "note": "Paseo por el canal. Hozenji Yokochō está cerca y permite apartarse de la vía más concurrida.",
+          "note": "Paseo por el canal y Hozenji Yokochō. Para seis un sábado, conviene elegir un restaurante con opción de reservar o cenar temprano.",
           "period": "Noche"
         }
       ],
@@ -746,7 +746,7 @@
       ],
       "planB": {
         "title": "Cena y luces en Minami",
-        "text": "Si llegan tarde, elijan Dōtonbori más una vuelta por Hozenji. Shinsaibashi y Horie quedan para el miércoles o un rato de compras."
+        "text": "Si llegan tarde, hagan una vuelta breve por Hozenji y cenen en Dōtonbori. Si prefieren una sola actividad especial, Osaka Castle Illuminage es una alternativa de pago en el jardín Nishinomaru: 17:00–22:00, último acceso 21:00."
       },
       "legTimes": [
         "15–20 min · a pie",
@@ -755,18 +755,21 @@
       ],
       "review": {
         "title": "Llegada y vitrineo sin cambiar de barrio",
-        "main": "Kuromon → Shinsaibashi → Horie → Dōtonbori. Aproximadamente 2,2 km en línea recta sumando tramos; 35–50 min de caminata entre paradas, aparte de tiendas, equipaje y cena.",
-        "change": "Si llegan pasadas las 16:30, prioricen Horie o Shinsaibashi y cierren en Dōtonbori. Dejen el mercado para otra mañana y sumen Hozenji si les queda cerca. En otra mañana, Den Den Town queda junto a Kuromon y sirve para manga, juegos y figuras.",
+        "main": "Para el sábado de llegada, mantengan Minami. Kuromon → Shinsaibashi → Horie → Dōtonbori son ≈2,2 km en línea recta al sumar los tramos y 35–50 min a pie entre paradas, más tiendas y cena.",
+        "change": "Si llegan tarde, hagan Shinsaibashi o Horie y cierren por Dōtonbori y Hozenji. Osaka Castle Illuminage está anunciado para el sábado 6 (17:00–22:00, último acceso 21:00); puede reemplazar el paseo largo en Minami. Para celebrar el Año Nuevo Lunar, el festival anunciado en Nankinmachi, Kobe, es el domingo 7: pueden cambiar Nara al lunes 8.",
         "sources": [
           "https://www.osaka-info.jp/en/spot/kuromon-market/",
           "https://www.osaka-info.jp/en/spot/dotonbori/",
-          "https://osaka-info.jp/en/spot/nippombashi-denden-town/"
+          "https://osaka-info.jp/en/spot/nippombashi-denden-town/",
+          "https://osaka-info.jp/en/event/osaka-castle-illuminage2026/",
+          "https://www.nankinmachi.or.jp/index.php/news/detail/171"
         ]
       }
     },
     {
       "id": "kansai-2",
       "dest": [
+        "nara",
         "osaka"
       ],
       "map": "kansai",
@@ -845,7 +848,7 @@
       "review": {
         "title": "Nara tiene suficiente para un día completo",
         "main": "El Gran Buda, el parque y Nigatsudō ya forman un buen recorrido. Si toman el tren a Tennoji, Shinsekai y Abeno quedan a unos 15–20 min a pie entre sí.",
-        "change": "Escoger Kasuga Taisha o Naramachi si quieren más Nara; cambien Osaka Sur por eso. Para sumar Sumiyoshi, pueden usarlo en vez de Abeno, dejando el miércoles más libre para el tren. Si quieren el Año Nuevo Lunar en Kobe, intercambien Nara al lunes 8 y vayan a Nankinmachi el domingo 7.",
+        "change": "Escoger Kasuga Taisha o Naramachi si quieren más Nara; cambien Osaka Sur por eso. Para sumar Sumiyoshi, pueden usarlo en vez de Abeno, dejando el miércoles más libre para volver a Kioto. Si quieren el Año Nuevo Lunar en Kobe, intercambien Nara al lunes 8 y vayan a Nankinmachi el domingo 7.",
         "sources": [
           "https://www.todaiji.or.jp/haikan/",
           "https://www.visitnara.jp/venues/A01059/",
@@ -1008,9 +1011,9 @@
       "map": "kansai",
       "date": "2027-02-10",
       "label": "Día 5",
-      "title": "Bahía de Osaka y tren a Tokio",
-      "summary": "Kaiyukan y Tempozan por la mañana · Sumiyoshi opcional · Shinkansen en la tarde o noche.",
-      "note": "La salida a Tokio es flexible y todavía no tiene hora. Usen el horario real del tren para decidir si cabe Sumiyoshi y cuándo volver por el equipaje. Como referencia, un Nozomi entre Shin-Osaka y Tokio tarda alrededor de 2 h 20–30 min según servicio, más accesos.",
+      "title": "Bahía de Osaka y regreso a Kioto",
+      "summary": "Kaiyukan y Tempozan por la mañana · Sumiyoshi opcional · tren a Kioto al final del día.",
+      "note": "Dispondrán del miércoles en Osaka. El regreso a Kioto al final del día queda como conexión prevista para tomar el Shinkansen del jueves desde allí. Quedan por definir el horario, el equipaje y el alojamiento de esa noche.",
       "anchor": "day5",
       "blocks": [
         {
@@ -1038,21 +1041,21 @@
           "start": "13:45",
           "end": "14:45",
           "activity": "Traslado hacia Sumiyoshi · opcional",
-          "note": "Reservar 40–60 min de zona a zona. Saltarlo si saldrán temprano hacia Shin-Osaka.",
+          "note": "Prever 40–60 min entre Tempozan y Sumiyoshi. Pueden omitir el tramo para tener una tarde más tranquila antes de volver a Kioto.",
           "period": "Mediodía"
         },
         {
           "start": "14:45",
           "end": "15:45",
           "activity": "Sumiyoshi Taisha y su puente · opcional",
-          "note": "Ambos están juntos. Hacerlo solo si el tren y la recogida de equipaje dejan margen.",
+          "note": "Visita opcional. Reserven margen para volver por las maletas antes del tren a Kioto.",
           "period": "Tarde"
         },
         {
           "start": "",
           "end": "",
-          "activity": "Equipaje → Shin-Osaka → Tokio",
-          "note": "Contar 60–90 min para recuperar equipaje y llegar al andén desde el último paseo, según la base. Reservar seis asientos y decidir si conviene Shinagawa o Tokyo Station.",
+          "activity": "Equipaje → estación de Osaka → Kioto",
+          "note": "El JR Special Rapid demora aproximadamente 30 min entre Osaka (Umeda) y Kioto, más los accesos. Ajusten según la base y la hora a la que quieran llegar.",
           "period": "Tarde–noche",
           "window": "Tarde–noche · hora por definir"
         }
@@ -1064,8 +1067,8 @@
         "kansai-bridge"
       ],
       "planB": {
-        "title": "Solo bahía antes del tren",
-        "text": "Acuario y almuerzo en Tempozan. Si la salida se adelanta, vayan directo por el equipaje. Umeda puede reemplazar la bahía si prefieren quedarse cerca de Shin-Osaka."
+        "title": "Una tarde tranquila antes de Kioto",
+        "text": "Hagan acuario y Tempozan. Después, café o un paseo breve por Umeda antes de recoger las maletas y tomar el JR a Kioto."
       },
       "legTimes": [
         "3–8 min · a pie",
@@ -1073,13 +1076,12 @@
         "3–8 min · a pie"
       ],
       "review": {
-        "title": "Fijar primero la salida a Tokio",
-        "main": "Kaiyukan y Tempozan están juntos. Sumiyoshi está a ≈7,4 km en línea recta desde Tempozan y requiere unos 40–60 min. Con un tren tarde, cabe con holgura solo si dejan margen para equipaje y andén.",
-        "change": "Si el tren sale temprano, hagan solo la bahía. Si prefieren un último día urbano, Castillo de Osaka y Umeda son el reemplazo, con la estación de salida más a mano. Dejen tarde libre si ya hicieron las visitas.",
+        "title": "Aprovechar Osaka y dejar listo el tren del día siguiente",
+        "main": "Kaiyukan y Tempozan están juntos. Sumiyoshi está a ≈7,4 km en línea recta desde Tempozan y requiere unos 40–60 min. El regreso a Kioto se deja para el final del día, con hora flexible.",
+        "change": "Para un cierre urbano pueden cambiar la bahía por Castillo de Osaka y Umeda. Si alargan la tarde, dejen Sumiyoshi como opcional y definan antes dónde van a recoger las maletas.",
         "sources": [
           "https://www.kaiyukan.com/info/hours/",
-          "https://global.jr-central.co.jp/en/info/timetable/",
-          "https://smart-ex.jp/en/entraining/oversized-baggage/"
+          "https://www.westjr.co.jp/global/common/tag/access/en_202003JWRP-A3_02-02-01.pdf"
         ]
       },
       "nextDay": "tokio-6"
@@ -1091,42 +1093,47 @@
       ],
       "map": "tokio",
       "date": "2027-02-11",
-      "title": "Shinjuku",
-      "summary": "Almuerzo, jardín y microbares",
+      "title": "Llegada a Tokio y Shinjuku flexible",
+      "summary": "Shinkansen desde Kioto por la mañana · llegada cerca del almuerzo · jardín opcional y cena en Shinjuku.",
       "blocks": [
         {
-          "start": "08:00",
-          "end": "12:00",
-          "activity": "Mañana libre",
-          "note": "",
+          "start": "",
+          "end": "",
+          "window": "Mañana · hora por definir",
+          "activity": "Shinkansen Kioto → Tokio",
+          "note": "Nozomi como referencia: alrededor de 2 h 15 min según el servicio y la estación. Revisen Shinagawa o Tokyo Station según la base y reserven seis asientos juntos cuando definan el tren.",
           "period": "Mañana"
         },
         {
-          "start": "12:00",
-          "end": "13:30",
-          "activity": "Almuerzo en Shinjuku",
-          "note": "Base 2 sugerida: Shinjuku/Okubo; esta jornada empieza después de almuerzo, como pidieron.",
+          "start": "",
+          "end": "",
+          "window": "Al llegar · mediodía",
+          "activity": "Equipaje y almuerzo cerca de la base",
+          "note": "Llegada a Tokio prevista cerca del almuerzo. Coman donde les quede práctico una vez que dejen las maletas.",
           "period": "Mediodía"
         },
         {
-          "start": "13:30",
-          "end": "16:00",
-          "activity": "Jardín Shinjuku Gyoen",
-          "note": "Última entrada a las 16:00; el jardín cierra a las 16:30. Es feriado japonés.",
+          "start": "14:15",
+          "end": "15:45",
+          "window": "14:15–15:45 · si hay margen",
+          "activity": "Shinjuku Gyoen · opcional",
+          "note": "Intenten llegar a la entrada antes de las 15:30. El último ingreso es a las 16:00 y el jardín cierra a las 16:30. Si se hace tarde, quédense con el plan de café o descanso.",
           "period": "Tarde"
         },
         {
-          "start": "16:00",
+          "start": "15:45",
           "end": "18:30",
-          "activity": "Café, descanso y paseo por Shinjuku",
-          "note": "Dejar pausa antes de la noche.",
+          "window": "Tarde libre",
+          "activity": "Café, paseo corto o descanso",
+          "note": "Pueden quedarse cerca del alojamiento o dar una vuelta por el este de Shinjuku.",
           "period": "Tarde"
         },
         {
           "start": "19:00",
           "end": "22:00",
-          "activity": "Cena y microbares: Omoide Yokocho o Golden Gai",
-          "note": "Locales chicos: seis personas quizás deban dividirse; revisar cover charge y efectivo.",
+          "window": "Desde las 19:00 · orientativo",
+          "activity": "Cena y microbares en Shinjuku",
+          "note": "Elijan Omoide Yokochō o Golden Gai según cómo esté el grupo. Si los locales son chicos, pueden dividirse después de cenar.",
           "period": "Noche"
         }
       ],
@@ -1137,19 +1144,21 @@
       ],
       "base": "Alojamiento por definir",
       "planB": {
-        "title": "Jardín, café y un solo sector",
-        "text": "Almuercen, recorran el jardín por la entrada de Shinjuku y descansen en un café. Por la noche elijan entre Golden Gai y Omoide Yokocho."
+        "title": "Llegada con calma",
+        "text": "Si el tren, el almuerzo o las maletas toman más tiempo, hagan café o descanso y júntense a cenar. Gyoen puede quedar para otra tarde en Tokio."
       },
       "phase": "tokio-2",
       "review": {
-        "title": "Proteger la mañana libre",
-        "main": "Júntense a las 12:00 en Shinjuku y mantengan Gyoen a las 13:30. Por la noche, los microbares funcionan mejor si pueden dividirse 3 y 3. El 11 feb es feriado.",
-        "change": "Para liberar el 15 feb completo, hagan Pokémon Center a las 10:00 en Ikebukuro y salgan hacia Shinjuku a más tardar a las 11:15. Presupuesten 30–45 min puerta a puerta desde Sunshine City.",
+        "title": "Dejar margen después del tren",
+        "main": "Salgan de Kioto por la mañana para llegar a Tokio cerca del almuerzo. El feriado del 11 aconseja margen para el tren y las estaciones. Al llegar, prioricen equipaje, almuerzo y cena en el mismo entorno.",
+        "change": "Si pueden estar en Gyoen antes de las 15:30, hagan un paseo corto. Si se atrasa la llegada, cambien el jardín por café o descanso y mantengan la cena en Shinjuku. Para Pokémon, Gyoen o compras largas, elijan otro día según la prioridad de cada uno.",
         "sources": [
-          "https://www.env.go.jp/garden/shinjukugyoen/english/",
+          "https://global.jr-central.co.jp/en/info/timetable/",
+          "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
           "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
         ]
-      }
+      },
+      "note": "El 11 de febrero es feriado nacional en Japón. La hora del tren está por definir. Desde Shinagawa o Tokyo Station, presupuesten 30–60 min para llegar al sector del alojamiento y dejar equipaje, según la base."
     },
     {
       "id": "tokio-7",
@@ -1367,7 +1376,7 @@
       "review": {
         "title": "Dejar Ikebukuro libre después de almorzar",
         "main": "Pokémon y almuerzo juntos. Desde las 14:00, cada uno elige manga, acuario, mirador, compras o regreso al hotel. Encuentro de tarde, por ejemplo 18:30 en Sunshine City.",
-        "change": "Si adelantan Pokémon al 11 feb, liberen el 15 entero. Puede quedar para gustos distintos o como respaldo de Fuji, sujeto al operador.",
+        "change": "Si prefieren dedicar el 15 a descansar o dejarlo de respaldo para Fuji, Pokémon e Ikebukuro quedan como salida voluntaria. Si el tour cambia de día, revisen el intercambio 15–16 con el operador.",
         "sources": [
           "https://sunshinecity.jp/en/",
           "https://www.pokemon.co.jp/shop/en/pokecen/megatokyo/"
@@ -2261,7 +2270,7 @@
       ],
       "optional": false,
       "description": "El entorno de Shinjuku Station reúne restaurantes, grandes tiendas y calles muy concurridas.",
-      "tip": "Almuercen del lado este o sureste si después van hacia Shinjuku Gyoen. Elijan un punto de encuentro claro fuera de la estación.",
+      "tip": "Almuercen cerca del alojamiento, o del lado este o sureste de Shinjuku si alcanzan a ir al jardín.",
       "admission": {
         "label": "Paseo por el sector",
         "amount": 0,
@@ -2322,7 +2331,7 @@
         }
       ],
       "description": "Jardín nacional con un sector tradicional japonés, grandes praderas e invernadero.",
-      "tip": "Después del almuerzo, entren por la puerta Shinjuku. Si les interesa el invernadero, pásenlo al inicio del recorrido.",
+      "tip": "Visita opcional después de llegar desde Kioto. Si llegan con tiempo y quieren entrar al invernadero, pónganlo al principio y verifiquen su último acceso.",
       "infoSource": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
       "admission": {
         "label": "Entrada general",
@@ -2332,7 +2341,7 @@
       "visitInfo": {
         "hours": "En invierno (1/10–3/14): 9:00–16:30; última entrada 16:00. Cierra los lunes salvo excepciones festivas.",
         "booking": "No se necesita reservar para la visita normal. Entrada adulta ¥500 (¥3.000 para seis); revisen el calendario oficial antes de salir.",
-        "advice": "El 11/02 cae jueves y el horario de invierno permite la visita hasta las 16:00 de última entrada."
+        "advice": "El 11 de febrero es feriado nacional. Intenten llegar antes de las 15:30 para una visita corta; último ingreso 16:00 y cierre 16:30."
       }
     },
     {
